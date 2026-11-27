@@ -56,7 +56,7 @@ Motywu o tej samej nazwie nie da się wgrać drugi raz, a aktywnego nie da się 
 3. Moduł zaktualizujesz, wgrywając paczkę z jego wydania w **Moduły › Menedżer modułów › Załaduj moduł**; PrestaShop sam uruchomi aktualizację.
 4. Własne zmiany trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
 
-Wersje modułów w paczce: [README.md](README.md#modules-in-release-210).
+Wersje modułów w paczce: [README.md](README.md#modules-in-release-100).
 
 Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
 

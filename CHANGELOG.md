@@ -3,7 +3,7 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
-## [2.1.0] - 2026-11-27
+## [1.0.0] - 2026-11-27
 
 ### Added
 

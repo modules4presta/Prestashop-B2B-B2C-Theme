@@ -78,7 +78,7 @@ A theme with the same name cannot be uploaded again, and the active theme cannot
 3. Update a module by uploading its release zip in **Modules › Module Manager › Upload a module**; PrestaShop runs its upgrade.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 2.1.0
+### Modules in release 1.0.0
 
 | Module | Version | Module | Version |
 |---|---|---|---|
