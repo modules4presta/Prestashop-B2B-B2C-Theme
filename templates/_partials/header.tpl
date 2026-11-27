@@ -185,12 +185,12 @@
               </div>
             </div>
           {else}
-            <a class="hd-tool" href="{$urls.pages.authentication}?back={$urls.current_url|urlencode}" rel="nofollow">
+            <a class="hd-tool" href="{$urls.pages.authentication}?back={$urls.current_url|urlencode}" rel="nofollow" aria-label="{l s='Sign in' d='Shop.Theme.Actions'}">
               {include file='_partials/icon.tpl' icon='user' icon_size=22}
               <span class="hd-lbl">{l s='Sign in' d='Shop.Theme.Actions'}</span>
             </a>
             {if $hd.wishlist_url}
-              <a class="hd-tool hd-tool--desk" href="{$urls.pages.authentication}?back={$hd.wishlist_url|urlencode}" rel="nofollow">
+              <a class="hd-tool hd-tool--desk" href="{$urls.pages.authentication}?back={$hd.wishlist_url|urlencode}" rel="nofollow" aria-label="{l s='Favourites' d='Shop.Theme.Global'}">
                 {include file='_partials/icon.tpl' icon='heart' icon_size=22}
                 <span class="hd-lbl">{l s='Favourites' d='Shop.Theme.Global'}</span>
               </a>

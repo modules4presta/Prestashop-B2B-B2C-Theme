@@ -10,7 +10,7 @@
 {$mcLogged = (bool) $mc}
 <div id="_desktop_ps_shoppingcart" class="hd-cartw">
 <div class="hd-pop hd-cart blockcart cart-preview" data-refresh-url="{$refresh_url}">
-  <button class="hd-tool hd-cartb" type="button" aria-expanded="false" aria-controls="m4p-cartp" aria-haspopup="dialog">
+  <button class="hd-tool hd-cartb" type="button" aria-expanded="false" aria-controls="m4p-cartp" aria-haspopup="dialog" aria-label="{l s='Cart' d='Shop.Theme.Checkout'}">
     {include file='_partials/icon.tpl' icon='shopping-cart' icon_size=22}
     {if $mcLogged && $cart.products_count > 0}<span class="hd-cnt">{$cart.products|count}</span>{/if}
     <span class="hd-lbl">
