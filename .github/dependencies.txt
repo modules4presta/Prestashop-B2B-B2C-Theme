@@ -4,7 +4,7 @@
 m4p_core v1.26.1
 m4p_megamenu v2.2.1
 m4p_searchsuggest v1.0.0
-m4p_heroslider v1.2.0
+m4p_heroslider v1.2.1
 m4p_homeintro v1.2.0
 m4p_homefeatures v2.0.0
 m4p_homecategories v2.0.4
