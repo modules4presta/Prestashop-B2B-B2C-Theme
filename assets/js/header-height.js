@@ -12,10 +12,19 @@
   var header = document.getElementById('header');
   var height = header ? Math.round(header.getBoundingClientRect().height) : 0;
 
+  // 100vw minus the page width: browsers that leave the stable gutter out of vw already give 0.
+  function scrollbarWidth() {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;top:0;left:0;width:100vw;height:0;visibility:hidden';
+    document.body.appendChild(probe);
+    var vw = probe.getBoundingClientRect().width;
+    probe.remove();
+    return Math.max(0, vw - document.documentElement.getBoundingClientRect().width);
+  }
+
   function publish() {
     document.documentElement.style.setProperty('--header-h', height + 'px');
-    // clientWidth of <html> reports the full window under overflow-x: clip; its box does not.
-    document.documentElement.style.setProperty('--sbw', Math.max(0, window.innerWidth - document.documentElement.getBoundingClientRect().width) + 'px');
+    document.documentElement.style.setProperty('--sbw', scrollbarWidth() + 'px');
     document.dispatchEvent(new CustomEvent('m4p:header-resize', { detail: { height: height } }));
   }
 
