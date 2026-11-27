@@ -34,7 +34,7 @@
       {$coMark = (isset($m4p_logo_mark) && $m4p_logo_mark) ? $m4p_logo_mark : ''}
       <a class="m4p-co-hd__logo{if $coMark} m4p-co-hd__logo--mark{/if}" href="{$urls.pages.index}">
         <img class="m4p-co-hd__logo-d" src="{$shop.logo_details.src}" alt="{$shop.name|escape:'html':'UTF-8'}" width="{$shop.logo_details.width}" height="{$shop.logo_details.height}">
-        {if $coMark}<img class="m4p-co-hd__logo-m" src="{$coMark|escape:'html':'UTF-8'}" alt="{$shop.name|escape:'html':'UTF-8'}" width="40" height="34">{/if}
+        {if $coMark}<img class="m4p-co-hd__logo-m" src="{$coMark|escape:'html':'UTF-8'}" alt="{$shop.name|escape:'html':'UTF-8'}" width="{$m4p_logo_mark_size.width|default:40|intval}" height="{$m4p_logo_mark_size.height|default:34|intval}">{/if}
       </a>
       <a class="m4p-co-hd__back" href="{$urls.pages.cart}?action=show" aria-label="{l s='Back to the cart' d='Shop.Theme.Checkout'}">
         {include file='_partials/icon.tpl' icon='chevron-left' icon_size=16}<span>{l s='Back to the cart' d='Shop.Theme.Checkout'}</span>

@@ -79,7 +79,7 @@
         <a class="hd-logo{if $hdMark} hd-logo--mark{/if}" href="{$urls.pages.index}">
           <img class="hd-logo-d" src="{$shop.logo_details.src}" alt="{$shop.name|escape:'html':'UTF-8'}" width="{$shop.logo_details.width}" height="{$shop.logo_details.height}">
           {if $hdMark}
-            <img class="hd-logo-m" src="{$hdMark|escape:'html':'UTF-8'}" alt="{$shop.name|escape:'html':'UTF-8'}" width="40" height="34">
+            <img class="hd-logo-m" src="{$hdMark|escape:'html':'UTF-8'}" alt="{$shop.name|escape:'html':'UTF-8'}" width="{$m4p_logo_mark_size.width|default:40|intval}" height="{$m4p_logo_mark_size.height|default:34|intval}">
           {/if}
         </a>
 
