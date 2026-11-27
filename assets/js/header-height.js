@@ -10,21 +10,25 @@
   'use strict';
 
   var header = document.getElementById('header');
-  var height = header ? Math.round(header.getBoundingClientRect().height) : 0;
+  var height = 0;
 
   // 100vw minus the page width: browsers that leave the stable gutter out of vw already give 0.
-  function scrollbarWidth() {
+  // The header is measured with the probe already in place, so both reads share one layout.
+  function measure() {
     var probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;top:0;left:0;width:100vw;height:0;visibility:hidden';
     document.body.appendChild(probe);
+    height = header ? Math.round(header.getBoundingClientRect().height) : 0;
     var vw = probe.getBoundingClientRect().width;
+    var scrollbar = Math.max(0, vw - document.documentElement.getBoundingClientRect().width);
     probe.remove();
-    return Math.max(0, vw - document.documentElement.getBoundingClientRect().width);
+    return scrollbar;
   }
 
   function publish() {
+    var scrollbar = measure();
     document.documentElement.style.setProperty('--header-h', height + 'px');
-    document.documentElement.style.setProperty('--sbw', scrollbarWidth() + 'px');
+    document.documentElement.style.setProperty('--sbw', scrollbar + 'px');
     document.dispatchEvent(new CustomEvent('m4p:header-resize', { detail: { height: height } }));
   }
 
@@ -36,9 +40,7 @@
 
   if (header && 'ResizeObserver' in window) {
     new ResizeObserver(function () {
-      var next = Math.round(header.getBoundingClientRect().height);
-      if (next !== height) {
-        height = next;
+      if (Math.round(header.getBoundingClientRect().height) !== height) {
         publish();
       }
     }).observe(header);

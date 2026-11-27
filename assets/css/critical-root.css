@@ -18,3 +18,6 @@ a.m4p-hc-small-box {
 
 .m4p-icon-sprite{display:none}
 .m4p-icon{display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+html:not(.m4p-css-ready) *, html:not(.m4p-css-ready) *::before, html:not(.m4p-css-ready) *::after { transition: none !important; }
+html:not(.m4p-css-ready) ::details-content { transition: none !important; }

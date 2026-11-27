@@ -19,3 +19,12 @@ All notable changes to this theme are documented in this file. The format follow
 - Template overrides for PrestaShop native modules and for the bundled M4P modules.
 - English and Polish translations.
 - Release package with the M4P modules listed in `.github/dependencies.txt` in `dependencies/modules/`.
+
+### Changed
+
+- The full stylesheets are applied after the first paint without animating the colours the critical CSS leaves out:
+  transitions stay off until they are in place (`load-css.js`, `critical-root.css`).
+- `header-height.js` measures the header and the scrollbar in one layout.
+- `load-css.js`, `header-height.js` and `product-rail.js` carry a file-time version, so a long cache lifetime never
+  serves an old copy.
+- The home critical CSS clips the hero media box, as m4p_heroslider 1.2.1 does.

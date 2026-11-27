@@ -84,10 +84,10 @@
 {/block}
 
 {block name='javascript_head'}
-  <script src="{$urls.theme_assets}js/load-css.js" defer></script>
-  <script src="{$urls.theme_assets}js/header-height.js" defer></script>
+  <script src="{$urls.theme_assets}js/load-css.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/load-css.js')}" defer></script>
+  <script src="{$urls.theme_assets}js/header-height.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/header-height.js')}" defer></script>
   <script src="{$urls.theme_assets}js/header.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/header.js')}" defer></script>
-  <script src="{$urls.theme_assets}js/product-rail.js" defer></script>
+  <script src="{$urls.theme_assets}js/product-rail.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/product-rail.js')}" defer></script>
   <script src="{$urls.theme_assets}js/toast.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/toast.js')}" defer></script>
   {if $page.page_name == 'module-psgdpr-gdpr' && isset($psgdpr_front_controller)}
     <script src="{$urls.theme_assets}js/psgdpr-vars.js?v={filemtime(_PS_THEME_DIR_|cat:'assets/js/psgdpr-vars.js')}" data-front-controller="{$psgdpr_front_controller|escape:'html':'UTF-8'}" data-id-customer="{$psgdpr_id_customer|intval}" defer></script>
