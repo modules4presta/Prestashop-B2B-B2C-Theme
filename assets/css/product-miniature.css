@@ -1,0 +1,751 @@
+/* Product card, grid and list view (the list view toggles .products--list on the wrapper).
+   Registered as `theme-product-miniature` after every theme section. */
+
+.product-miniature {
+  position: relative; /* anchors the wishlist button, which sits outside __top */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+  overflow: hidden;
+  transition: border-color var(--duration);
+  container-type: inline-size;
+}
+
+.product-miniature:hover { border-color: var(--gray-border); }
+
+/* m4p_b2b.css loads after the theme and restyles the card; two classes outrank it without !important. */
+.product-miniature.js-product-miniature {
+  border-color: var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.product-miniature.js-product-miniature:hover {
+  border-color: var(--gray-border);
+  box-shadow: none;
+  transform: none;
+}
+
+.product-miniature__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+}
+
+/* Hummingbird animates every property of these boxes, so the grid/list switch eased the paddings; it is instant. */
+.product-miniature__inner,
+.product-miniature__top {
+  transition: none;
+}
+
+/* The card clips its corners; inner boxes carry no radius of their own (theme and module rules give them 8 px). */
+.product-miniature .product-miniature__inner,
+.product-miniature .product-miniature__top,
+.product-miniature .product-miniature__image-container,
+.product-miniature .product-miniature__image-link {
+  border-radius: 0;
+}
+
+.product-miniature__top { position: relative; flex-shrink: 0; }
+
+.product-miniature__image-container {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--image-bg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.product-miniature__image-link,
+.product-miniature__image-link picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-miniature__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wishlist button — revealed on card hover.
+   Scoped to .product-miniature: the blockwishlist module's own "view list"
+   page (#module-blockwishlist-view) reuses the bare .wishlist-button-add
+   class name for an unrelated "remove from list" button — an unscoped rule
+   here forced opacity:0 on that button with no .product-miniature ancestor
+   ever setting it back to 1, i.e. it was permanently invisible there.
+
+   Geometry is !important on purpose: blockwishlist ships its own
+   `.wishlist-button-add` rules with !important (and a ≤768px one that resets
+   `position` to inherit) — without this the chip falls back into flow as a
+   flex/grid item and stretches to the full column width. */
+/* theme.css sets the button's width, min-width and height to `inherit` with a layered !important
+   that no unlayered rule can beat; the size comes from this display:contents parent instead. */
+.product-miniature__wishlist-slot {
+  display: contents;
+  width: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  height: var(--control-h-sm);
+}
+
+.product-miniature .wishlist-button-add {
+  position: absolute !important;
+  top: var(--spacing-2) !important;
+  right: var(--spacing-2) !important;
+  left: auto !important;
+  z-index: 3;
+  width: var(--control-h-sm) !important;
+  height: var(--control-h-sm) !important;
+  min-width: var(--control-h-sm) !important;
+  max-width: var(--control-h-sm);
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  --bs-border-radius-sm: var(--r-sm); /* blockwishlist reads it in a layered !important radius */
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: rgba(var(--white-rgb),0.90);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  padding: 0 !important;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s, transform 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.product-miniature:hover .wishlist-button-add,
+.product-miniature .wishlist-button-add:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* touch devices never fire :hover — the chip would stay invisible there */
+@media (hover: none) {
+  .product-miniature .wishlist-button-add {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.product-miniature .wishlist-button-add:hover { color: var(--danger-strong); border-color: var(--danger-border); }
+/* custom.js hides the module's Material glyph and adds a sprite heart (see m4pIcon). */
+.wishlist-button-add .material-icons { display: none; }
+.wishlist-button-add.is-in-wishlist { color: var(--danger-strong); }
+.wishlist-button-add.is-in-wishlist .m4p-icon { fill: currentColor; }
+
+/* Product page variant: always-visible white button (no card-hover reveal) */
+.wishlist-button-add.wishlist-button-product {
+  opacity: 1;
+  transform: none;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: var(--shadow-sm);
+}
+
+
+
+/* Flags — <ul class="product-flags"><li class="badge {type}">…</li>; theme.css paints .badge from
+   inside a cascade layer with a layered !important, so colours go through --bs-primary-rgb.
+   Three-class selectors outrank the stale flag rules still inlined from critical-*.css. */
+.product-flags {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Flags follow the status label (label.css, solid flag variants): new = accent, discount = danger, out of stock = ink. */
+:is(.product-miniature, .product__images) .product-flags .badge {
+  --bs-primary-rgb: var(--accent-rgb);
+  display: inline-flex;
+  align-items: center;
+  height: var(--spacing-6);
+  padding: 0 var(--spacing-2) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--accent) !important;
+  color: var(--white) !important;
+  font: var(--fw-semibold) 12.5px / 1 var(--font-body) !important;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+:is(.product-miniature, .product__images) .product-flags .badge:is(.discount, .on-sale) {
+  --bs-primary-rgb: var(--danger-strong-rgb);
+  background: var(--danger-strong) !important;
+}
+
+:is(.product-miniature, .product__images) .product-flags .badge:is(.out-of-stock, .out_of_stock) {
+  --bs-primary-rgb: var(--surface-dark-rgb);
+  background: var(--text) !important;
+}
+
+/* discount badge printed next to the price by the old_price hook */
+.product-miniature .discount-percentage,
+.product-miniature .discount-amount {
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: var(--promo);
+  color: var(--white);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-semibold);
+}
+
+.product-miniature__bottom {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+}
+
+.product-miniature__infos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--spacing-3) 14px 0;
+}
+
+.product-miniature__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1) var(--spacing-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-miniature__reference + .product-miniature__origin {
+  padding-left: var(--spacing-2);
+  border-left: 1px solid var(--border);
+}
+
+.product-miniature__origin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.product-miniature__origin .m4p-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Two lines with a fixed height, so the rows of cards stay even. */
+.product-miniature__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(var(--fs-15) * 1.35 * 2);
+  margin: 0;
+  color: var(--text);
+  font: var(--fw-medium) var(--fs-15) / 1.35 var(--font-body) !important;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.product-miniature__title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.product-miniature__pack {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.product-miniature__prices {
+  display: grid;
+  gap: var(--spacing-1);
+  margin-top: auto;
+  padding-top: var(--spacing-1);
+}
+
+.product-miniature__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--spacing-2);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-miniature__price-main {
+  color: var(--text);
+  font: var(--fw-semibold) 19px / var(--lh-tight) var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.product-miniature__price-unit {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-normal);
+  white-space: nowrap;
+}
+
+.product-miniature__price-note,
+.product-miniature__prices .m4p_pricehistory {
+  margin: 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variant swatches */
+.product-miniature__variants {
+  display: flex;
+  flex-wrap: wrap;
+  /* 10px gap keeps the 16px dots' centres ≥24px apart, satisfying the WCAG 2.5.8
+     target-size spacing exception without enlarging the (intentionally small) dots */
+  gap: 10px;
+}
+
+.product-miniature__variants .color {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--black-rgb),0.12);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Wishlist cards only get translated combination text (no real attribute
+   color hex is available), so show it as a plain label instead of a
+   fabricated swatch dot. */
+.product-miniature__variant-tag {
+  display: inline-block;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: var(--fs-10);
+  line-height: var(--lh-none);
+  text-decoration: none;
+}
+
+/* Reviews — hidden from listing cards */
+.product-list-review { display: none; }
+
+
+.product-miniature__actions {
+  container: m4p-card-actions / inline-size;
+  padding: 10px 14px 14px;
+}
+
+.product-miniature__locked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--spacing-2);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.product-miniature__locked .m4p-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.product-miniature__actions > a.product-miniature__add,
+.product-miniature__actions > a.product-miniature__login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--control-h-sm);
+  height: auto;
+  padding-block: var(--spacing-2);
+  white-space: normal;
+  line-height: var(--lh-tight);
+  border-radius: var(--r-sm);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.product-miniature__form {
+  --m4p-card-step: var(--tap);
+  display: grid;
+  grid-template-columns: calc(var(--m4p-card-step) * 2 + var(--spacing-10)) minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+@media (pointer: fine) {
+  .product-miniature__form { --m4p-card-step: var(--spacing-8); }
+}
+
+/* one class more than the shared stepper rules below */
+.product-miniature .product-miniature__form .quantity-button__group { grid-template-columns: var(--m4p-card-step) minmax(0, 1fr) var(--m4p-card-step); }
+
+.product-miniature .product-miniature__form .quantity-button__group .btn { width: var(--m4p-card-step); }
+
+/* Quantity and "Add" stack below stepper + gap 6 + "Add" with its icon (80):
+   touch 128 + 6 + 80 = 214, mouse 104 + 6 + 80 = 190. */
+@container m4p-card-actions (max-width: 213.98px) {
+  @media not (pointer: fine) {
+    .product-miniature__form { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+@container m4p-card-actions (max-width: 189.98px) {
+  .product-miniature__form { grid-template-columns: minmax(0, 1fr); }
+}
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button { min-width: 0; }
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  flex-wrap: nowrap;
+  height: var(--control-h-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group:focus-within { border-color: var(--accent); }
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .btn:hover:not(:disabled) { background: var(--surface-muted); opacity: 1; }
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .btn .m4p-icon {
+  width: 15px;
+  height: 15px;
+}
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .form-control {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  /* Longhands: a font shorthand with var() and a longhand after it serialize empty in the CSSOM, which drops
+     the font from the critical CSS (tools/critical-css). */
+  font-family: var(--font-body);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .form-control:focus { outline: none; box-shadow: none; }
+
+.product-miniature .product-miniature__add,
+.m4p-deal__form .m4p-deal__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: var(--control-h-sm);
+  min-height: 0;
+  padding: 0 var(--spacing-2);
+  border-color: var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--white);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.product-miniature .product-miniature__add:hover,
+.product-miniature .product-miniature__add:focus-visible,
+.m4p-deal__form .m4p-deal__add:hover,
+.m4p-deal__form .m4p-deal__add:focus-visible {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--white);
+}
+
+.product-miniature__add-text { display: inline; }
+
+/* ══════════════════════════════════════════════════════════════
+   LIST VIEW — .products--list on the grid wrapper
+   ══════════════════════════════════════════════════════════════
+   Same markup as the grid card, re-laid out as a 2×2 CSS grid:
+
+     ┌──────────────┬──────────────────────────────┐
+     │              │  infos (title · price · …)   │  row 1
+     │  thumb       ├──────────────────────────────┤
+     │  (row-span 2)│  actions (full column width) │  row 2
+     └──────────────┴──────────────────────────────┘
+
+   `.product-miniature__bottom` is `display: contents` so its two children
+   (infos, actions) become direct items of this grid — that is what lets the
+   thumb span both rows without touching the .tpl.
+   --list-thumb is the single size knob for the image column. */
+
+body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products.products--list {
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  gap: var(--spacing-3);
+  --list-thumb: 220px;
+}
+
+/* rows don't lift on hover — only the shadow reacts (a moving full-width row
+   reads as a glitch, unlike a small grid tile) */
+.products--list .product-miniature:hover { transform: none; }
+
+.products--list .product-miniature__inner {
+  display: grid;
+  grid-template-columns: var(--list-thumb) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--spacing-5);
+  row-gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  height: auto;
+  position: relative; /* Context for absolute flags and wishlist button */
+}
+
+/* left: the thumb, spanning both rows. It is the positioning context for the
+   flags (.product-miniature__top is position:relative in the base). */
+.products--list .product-miniature__top {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  position: static; /* Let absolute children refer to __inner */
+}
+
+.products--list .product-miniature__top { margin: calc(var(--spacing-4) * -1) 0 calc(var(--spacing-4) * -1) calc(var(--spacing-4) * -1); }
+
+.products--list .product-miniature__image-container {
+  width: 100%;
+  height: 100%;
+  min-height: var(--list-thumb);
+  aspect-ratio: auto;
+  border: 0;
+  border-right: 1px solid var(--border-soft);
+}
+
+.products--list .product-flags {
+  position: absolute;
+  top: var(--spacing-2);
+  left: var(--spacing-2);
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+  max-width: calc(var(--list-thumb) - var(--spacing-4));
+}
+
+.products--list .product-flags .badge {
+  max-width: 100%;
+  white-space: normal;
+  font-size: var(--fs-10) !important;
+  line-height: var(--lh-tight);
+  padding: 3px 8px !important;
+}
+
+/* list view: same round chip, anchored to the thumb (.product-miniature__top is
+   the positioning context in both views). The old rule hid it with a plain
+   `display:none`, which the module's own `display:flex !important` overrode —
+   the button came back, but unstyled and stretched across the copy column. */
+.products--list .product-miniature .wishlist-button-add {
+  top: var(--spacing-4) !important;
+  right: var(--spacing-4) !important;
+}
+
+/* dissolve the wrapper so infos + actions are grid items of __inner */
+.products--list .product-miniature__bottom { display: contents; }
+
+.products--list .product-miniature__infos {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 48px 0 0; /* Wydzielone miejsce 48px po prawej stronie na przycisk wishlist */
+  min-width: 0;
+  gap: var(--spacing-2);
+}
+
+/* the row is wide enough to carry the brand line — no reserved-height
+   placeholder needed, the row height is set by the thumb */
+.products--list .product-miniature__brand-placeholder {
+  height: auto;
+  margin-bottom: 0;
+}
+.products--list .product-miniature__variants-placeholder { display: none; }
+
+/* title: real 2-line clamp instead of the grid card's fixed height — a row has
+   no sibling to align with, so it may be shorter than 2 lines */
+.products--list .product-miniature__title {
+  font-size: var(--fs-16);
+  font-weight: var(--fw-medium) !important;
+  line-height: var(--lh-snug);
+  height: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* prices sit right under the title (the grid card pushes them to its bottom) */
+.products--list .product-miniature__prices { margin-top: 0 !important; }
+
+.products--list .product-miniature__status-omnibus {
+  margin-top: var(--spacing-1) !important;
+  min-height: 0;
+  height: auto !important;
+}
+
+/* actions: second row of the copy column, full width, pinned to its bottom
+   edge — i.e. level with the bottom of the thumb */
+.products--list .product-miniature__actions {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  align-self: end;
+  text-align: initial;
+}
+
+.products--list .product-miniature__form .product-miniature__add { flex: 1 1 auto; }
+
+@media (max-width: 991px) {
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products.products--list {
+    --list-thumb: 168px;
+  }
+
+  .products--list .product-miniature__inner {
+    column-gap: var(--spacing-4);
+  }
+
+  .products--list .product-miniature__title { font-size: var(--fs-15); }
+}
+
+@media (max-width: 767px) {
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products.products--list {
+    --list-thumb: 132px;
+    gap: var(--spacing-2);
+  }
+
+  .products--list .product-miniature__inner {
+    column-gap: var(--spacing-3);
+    row-gap: var(--spacing-2);
+    padding: var(--spacing-3);
+  }
+
+  .products--list .product-flags {
+    top: calc(var(--spacing-3) + var(--spacing-2));
+    left: calc(var(--spacing-3) + var(--spacing-2));
+    transform: none;
+    max-width: calc(var(--list-thumb) - var(--spacing-3));
+  }
+  
+  .products--list .product-flags .badge.out_of_stock {
+    font-size: 8.5px !important;
+    padding: 2px 4px !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em;
+  }
+  
+  .products--list .product-miniature .wishlist-button-add {
+    top: var(--spacing-3) !important;
+    right: var(--spacing-3) !important;
+  }
+}
+
+/* ── Small phones: the grid card's !important type ramp is far too small for a
+   full-width row — restore readable sizes here. ── */
+@media (max-width: 575px) {
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products.products--list {
+    --list-thumb: 150px;
+  }
+
+  .products--list .product-miniature__title {
+    font-size: var(--fs-14) !important;
+    line-height: var(--lh-snug) !important;
+    height: auto !important;
+  }
+  
+  .products--list .product-miniature__infos {
+    padding-right: 40px; /* Nieco mniejszy margines na telefonach, gdzie przycisk może być bliżej krawędzi */
+  }
+  .products--list .product-miniature__brand { font-size: var(--fs-10) !important; }
+
+  .products--list .product-miniature__line:nth-child(1) .product-miniature__price-main,
+  .products--list .product-miniature__line:nth-child(1) .product-miniature__price-secondary {
+    font-size: var(--fs-17) !important;
+  }
+  .products--list .product-miniature__line:nth-child(1) .product-miniature__price-tag,
+  .products--list .product-miniature__line:nth-child(1) .product__b2b-old,
+  .products--list .product-miniature__line:nth-child(2) .product-miniature__price-main,
+  .products--list .product-miniature__line:nth-child(2) .product-miniature__price-secondary,
+  .products--list .product-miniature__line:nth-child(2) .product-miniature__price-tag,
+  .products--list .product-miniature__line:nth-child(2) .product__b2b-old {
+    font-size: var(--fs-12) !important;
+  }
+  .products--list .product-miniature__status-omnibus,
+  .products--list .product-miniature__status-omnibus .m4p_pricehistory,
+  .products--list .product-miniature__status-omnibus .product-miniature__available {
+    font-size: var(--fs-11) !important;
+  }
+
+  /* flags are kept visible below 575px as requested */
+}
+
+/* ≤500px the base rules collapse "Do koszyka" to its icon; in the list that is
+   wanted too — the stepper then gets the width it needs. */
+@media (max-width: 500px) {
+  .products--list .product-miniature__form .quantity-button { flex: 0 1 130px; }
+}
+
+
+/* Quantity of the customer's last order (m4p_homeintro) */
+.product-miniature__last {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--spacing-1) 0 0;
+  color: var(--accent-dark);
+  font-size: var(--fs-13);
+  line-height: var(--lh-snug);
+}
+
+.product-miniature__substitute {
+  white-space: normal;
+  text-align: center;
+}

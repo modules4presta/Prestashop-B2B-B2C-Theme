@@ -1,0 +1,133 @@
+.btn {
+  --bs-btn-padding-x: var(--spacing-6);
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-family: var(--font-body);
+  --bs-btn-font-size: var(--fs-16);
+  --bs-btn-font-weight: var(--fw-semibold);
+  --bs-btn-line-height: var(--lh-tight);
+  --bs-btn-border-radius: var(--r-sm);
+  --bs-btn-border-width: 1.5px;
+  --bs-btn-box-shadow: none;
+  --bs-btn-focus-box-shadow: var(--focus-ring);
+  --bs-btn-disabled-opacity: 0.5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--control-h);
+  transition: color var(--duration) ease, background-color var(--duration) ease, border-color var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.btn-sm {
+  --bs-btn-padding-x: var(--spacing-4);
+  --bs-btn-font-size: var(--fs-15);
+  min-height: var(--control-h-sm);
+}
+
+.btn-lg { --bs-btn-padding-x: var(--spacing-8); --bs-btn-border-radius: var(--r-sm); }
+
+/* Two classes on purpose: m4p_b2b.css loads after the theme and re-skins single-class variants. */
+.btn.btn-primary {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-disabled-color: var(--white);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn.btn-outline-primary {
+  --bs-btn-color: var(--accent);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-disabled-color: var(--accent);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+/* Hover stays dark: m4p_b2b.css forces white text on .btn-secondary:hover. */
+.btn.btn-secondary,
+.btn.btn-outline-secondary,
+.btn.btn-ghost {
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--text);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--text);
+  --bs-btn-hover-border-color: var(--text);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--text);
+  --bs-btn-active-border-color: var(--text);
+  --bs-btn-disabled-color: var(--text-2);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--border);
+}
+
+.btn.btn-danger {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--danger-strong);
+  --bs-btn-border-color: var(--danger-strong);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--danger);
+  --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--danger);
+  --bs-btn-active-border-color: var(--danger);
+  color: var(--bs-btn-color);
+}
+/* A link styled as this button: the global link colour would win over the button's. */
+.btn.btn-danger:hover, .btn.btn-danger:focus-visible { color: var(--bs-btn-hover-color); }
+
+.btn.btn-light {
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: var(--white);
+  --bs-btn-border-color: var(--white);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--surface-muted);
+  --bs-btn-hover-border-color: var(--surface-muted);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--border);
+  --bs-btn-active-border-color: var(--border);
+}
+
+.btn.btn-dark-ghost {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: rgba(var(--white-rgb), 0.4);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--white);
+  --bs-btn-hover-border-color: var(--white);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--on-dark);
+  --bs-btn-active-border-color: var(--on-dark);
+}
+
+.btn.btn-link {
+  --bs-btn-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-hover);
+  --bs-btn-padding-x: 0;
+  min-height: auto;
+}
+
+.btn-close {
+  border-radius: var(--r-sm);
+}
+
+.modal .btn-close {
+  position: absolute;
+  top: var(--spacing-6);
+  right: var(--spacing-6);
+  z-index: 1050;
+}

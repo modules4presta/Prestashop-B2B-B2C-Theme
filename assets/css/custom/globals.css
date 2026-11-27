@@ -1,0 +1,245 @@
+:root {
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-16);
+  --bs-body-line-height: var(--lh-relaxed);
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--bg);
+  --bs-heading-color: var(--text);
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: var(--accent-rgb);
+  --bs-link-color: var(--accent);
+  --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color: var(--accent-hover);
+  --bs-border-color: var(--border);
+  --bs-border-radius-sm: var(--r-xs);
+  --bs-border-radius: var(--r-sm);
+  --bs-border-radius-lg: var(--r-md);
+  --bs-border-radius-xl: var(--r-lg);
+  --bs-border-radius-xxl: var(--r-lg);
+  --bs-focus-ring-color: rgba(var(--accent-rgb), 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scrollbar-gutter: stable;
+  /* clip, not hidden: hidden turns <html> into a scroll container and breaks sticky elements in Safari */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  line-height: var(--lh-relaxed);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); font-weight: var(--fw-extrabold); line-height: 1.06; letter-spacing: var(--ls-display); }
+h2 { font-size: var(--text-h2); line-height: 1.12; }
+h3 { font-size: var(--text-h3); line-height: var(--lh-snug); }
+
+p { text-wrap: pretty; }
+
+a { color: var(--accent); text-decoration: none; transition: color var(--duration) ease; }
+a:hover { color: var(--accent-hover); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: rgba(var(--accent-rgb), 0.16); }
+
+img, svg, video { max-width: 100%; }
+img, video { height: auto; }
+
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lead { font-size: var(--text-lead); font-weight: var(--fw-normal); line-height: var(--lh-relaxed); color: var(--text-4); }
+
+.section { padding-block: var(--section-y); }
+.section--muted { background: var(--surface-muted); }
+.section--dark { background: var(--surface-dark); color: var(--on-dark); }
+.section--dark :is(h1, h2, h3, h4) { color: var(--white); }
+.section--dark .lead { color: var(--on-dark); }
+.section--grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--spacing-4) var(--spacing-16);
+  align-items: end;
+  margin-bottom: var(--spacing-11);
+}
+@media (min-width: 992px) {
+  .section-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+.section-index {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--spacing-6);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--text-2);
+}
+.section-index b { font-weight: var(--fw-bold); color: var(--accent); }
+.section-index::after { content: ""; flex-grow: 1; height: 1px; background: var(--border); }
+.section--dark .section-index { color: var(--on-dark-2); }
+.section--dark .section-index b { color: var(--accent-light); }
+.section--dark .section-index::after { background: var(--dark-line); }
+
+.card-flat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+
+.link-arrow { font-size: var(--fs-15); font-weight: var(--fw-semibold); }
+
+.crumbs,
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1) var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: none;
+  font-size: var(--fs-14);
+  line-height: var(--lh-snug);
+  color: var(--text-2);
+}
+.crumbs li + li::before,
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before { content: "/"; float: none; padding: 0 var(--spacing-2) 0 0; color: var(--text-2); }
+.breadcrumb .breadcrumb-item + .breadcrumb-item { padding-left: 0; }
+.crumbs a,
+.breadcrumb .breadcrumb-link { color: var(--accent); font-weight: var(--fw-normal); }
+.crumbs a:hover,
+.breadcrumb .breadcrumb-link:hover { color: var(--accent-hover); }
+.breadcrumb .breadcrumb-item:last-child span { font-weight: var(--fw-normal); color: var(--text-2); }
+.breadcrumb__wrapper { margin-block: var(--spacing-4) var(--spacing-6); background: none; }
+
+.visually-hidden-focusable:focus { position: fixed; top: var(--spacing-2); left: var(--spacing-2); z-index: 2000; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.m4p-icon-sprite { display: none; }
+
+/* fill/stroke are inherited SVG properties, so they reach the sprite's shapes
+   through <use>; per-shape fill="currentColor" (icon dots) still wins. */
+.m4p-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Animated <details>: the content eases open and shut, the chevron turns with it. Without ::details-content
+   support the content opens at once. */
+.m4p-disclosure { interpolate-size: allow-keywords; }
+.m4p-disclosure::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size calc(var(--duration) * 1.5) var(--ease),
+    content-visibility calc(var(--duration) * 1.5) var(--ease) allow-discrete;
+}
+.m4p-disclosure[open]::details-content { block-size: auto; }
+.m4p-disclosure__chev { flex: none; transition: rotate calc(var(--duration) * 1.5) var(--ease); }
+.m4p-disclosure[open] > summary .m4p-disclosure__chev { rotate: 180deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-disclosure::details-content,
+  .m4p-disclosure__chev { transition: none; }
+}
+
+/* Windows open from --modal-from over --modal-duration and close in two thirds of it (m4p_core, Windows). */
+dialog.m4p-modal,
+dialog.m4p-modal::backdrop {
+  transition:
+    opacity calc(var(--modal-duration) * 2 / 3) var(--ease),
+    transform calc(var(--modal-duration) * 2 / 3) var(--ease),
+    overlay calc(var(--modal-duration) * 2 / 3) allow-discrete,
+    display calc(var(--modal-duration) * 2 / 3) allow-discrete;
+}
+
+dialog.m4p-modal { opacity: 0; transform: var(--modal-from); }
+dialog.m4p-modal::backdrop { opacity: 0; }
+dialog.m4p-modal[open],
+dialog.m4p-modal[open]::backdrop { opacity: 1; transition-duration: var(--modal-duration); transition-timing-function: var(--ease-reveal); }
+dialog.m4p-modal[open] { transform: none; }
+
+@starting-style {
+  dialog.m4p-modal[open] { opacity: 0; transform: var(--modal-from); }
+  dialog.m4p-modal[open]::backdrop { opacity: 0; }
+}
+
+body .m4p-atcff__overlay {
+  align-items: center;
+  background: var(--overlay-bg);
+  backdrop-filter: var(--overlay-blur);
+  transition: opacity var(--modal-duration) var(--ease-reveal), display var(--modal-duration) allow-discrete;
+}
+
+body .m4p-atcff__overlay[hidden] { opacity: 0; transition-duration: calc(var(--modal-duration) * 2 / 3); transition-timing-function: var(--ease); }
+
+body .m4p-atcff__dialog {
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-window);
+  transition: transform var(--modal-duration) var(--ease-reveal);
+}
+
+body .m4p-atcff__overlay[hidden] .m4p-atcff__dialog { transform: var(--modal-from); transition-duration: calc(var(--modal-duration) * 2 / 3); }
+
+@starting-style {
+  body .m4p-atcff__overlay:not([hidden]) { opacity: 0; }
+  body .m4p-atcff__overlay:not([hidden]) .m4p-atcff__dialog { transform: var(--modal-from); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.m4p-modal,
+  dialog.m4p-modal::backdrop,
+  body .m4p-atcff__overlay,
+  body .m4p-atcff__dialog { transition: none; }
+}
+
+/* A line of facts with "|" between them (order number, date, items, payment); on phones one fact per line, no "|". */
+.m4p-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+@media (max-width: 575.98px) {
+  .m4p-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .m4p-meta__sep { display: none; }
+}

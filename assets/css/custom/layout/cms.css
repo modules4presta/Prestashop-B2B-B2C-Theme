@@ -1,0 +1,77 @@
+/* Beautiful CMS Page Titles (Regulamin, etc.) */
+.page-cms .page-header {
+  border-bottom: none;
+  margin-bottom: var(--spacing-8);
+}
+
+.page-cms .page-header .page-title {
+  text-align: center;
+  font-size: var(--fs-40);
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-style: italic;
+  letter-spacing: 1.5px;
+  color: var(--black);
+  margin-top: var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.page-cms .page-header .page-title::after {
+  content: "";
+  display: block;
+  width: var(--spacing-15);
+  height: var(--spacing-1);
+  /* FIXME: was hardcoded var(--primary, #206bc4); --primary is undefined so it
+     always rendered the stray tabler blue. Switched to the brand token — this
+     changes the underline from #206bc4 to --accent (#0b54d6). */
+  background-color: var(--accent);
+  margin: 15px auto 0;
+  border-radius: var(--r-xs);
+}
+
+/* CMS Content Typography and Spacing */
+.page-cms .elementor-widget-heading {
+  margin-top: var(--spacing-14) !important; /* Larger gap between sections */
+  margin-bottom: var(--spacing-2) !important; /* Very small gap between heading and its content */
+}
+
+/* We don't want a massive gap before the very first section */
+.page-cms .elementor-section:first-child .elementor-widget-heading:first-child {
+  margin-top: var(--spacing-4) !important;
+}
+
+.page-cms .elementor-heading-title {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: var(--lh-tight);
+}
+
+.page-cms .elementor-widget-text-editor {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.page-cms .elementor-text-editor p,
+.page-cms .elementor-text-editor li {
+  margin-bottom: 0.4rem !important; /* Tight spacing between paragraphs so they group together visually */
+  line-height: 1.5;
+}
+
+.page-cms .elementor-text-editor ol,
+.page-cms .elementor-text-editor ul {
+  padding-left: var(--spacing-5);
+  margin-bottom: 0 !important;
+}
+
+/* Layout fix for ets_blog comments page */
+#module-ets_blog-comments #main {
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--spacing-8);
+}
+

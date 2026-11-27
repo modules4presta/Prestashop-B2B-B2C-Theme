@@ -1,0 +1,26 @@
+/* Status label: tinted background, dark text. Product flags (--flag-*) are solid. */
+.m4p-label {
+  --label-bg: var(--surface-muted);
+  --label-fg: var(--text);
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: var(--spacing-6);
+  padding: 2px var(--spacing-2);
+  border-radius: var(--r-sm);
+  background: var(--label-bg);
+  color: var(--label-fg);
+  font: var(--fw-semibold) 12.5px / var(--lh-tight) var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.m4p-label--success { --label-bg: var(--success-bg); --label-fg: var(--success); }
+.m4p-label--info { --label-bg: var(--accent-wash); --label-fg: var(--accent-dark); }
+.m4p-label--warning { --label-bg: var(--signal-wash); --label-fg: var(--warn); }
+.m4p-label--danger { --label-bg: var(--danger-bg); --label-fg: var(--danger-strong); }
+.m4p-label--neutral { --label-bg: var(--surface-muted); --label-fg: var(--text); }
+
+.m4p-label--flag-new { --label-bg: var(--accent); --label-fg: var(--white); }
+.m4p-label--flag-discount { --label-bg: var(--danger-strong); --label-fg: var(--white); }
+.m4p-label--flag-out { --label-bg: var(--text); --label-fg: var(--white); }

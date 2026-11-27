@@ -1,0 +1,67 @@
+/* One empty state for cart, search, listings, lists, orders and the blog. */
+.m4p-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-2);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-4);
+  text-align: center;
+  color: var(--text);
+}
+
+.m4p-empty__icon {
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  margin-bottom: var(--spacing-1);
+  border-radius: var(--r-sm);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.m4p-empty__title {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-17) / var(--lh-snug) var(--font-display);
+  letter-spacing: normal;
+  color: var(--text);
+}
+
+.m4p-empty__text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-15);
+  line-height: var(--lh-relaxed);
+}
+
+.m4p-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-2);
+}
+
+/* color: header links inherit theirs (.hd a); the button keeps its own. */
+.m4p-empty__actions .btn {
+  --bs-btn-padding-x: var(--spacing-4);
+  --bs-btn-font-size: var(--fs-15);
+  min-height: var(--control-h-sm);
+  color: var(--bs-btn-color);
+}
+
+.m4p-empty__actions .btn:hover { color: var(--bs-btn-hover-color); }
+
+.m4p-empty--compact {
+  padding: var(--spacing-4) 0;
+}
+
+.m4p-empty--compact .m4p-empty__text { font-size: var(--fs-14); }
+
+@media (max-width: 575.98px) {
+  .m4p-empty__actions .btn { flex: 1 1 100%; }
+}
+
+/* The empty cart carries its own actions; the page's "Continue shopping" would repeat one of them. */
+.cart-grid-body:has(.m4p-empty) .btn-continue-shopping { display: none; }

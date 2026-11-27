@@ -1,0 +1,137 @@
+/* m4p_cookies as a centred modal (theme override of banner.tpl). The module prints its own stylesheet inline in <body>, hence `body` where a module rule competes. */
+body .m4p-cookie-sheet {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+}
+
+.m4p-cookie-sheet::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: var(--overlay-blur);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity calc(var(--modal-duration) * 2 / 3) var(--ease);
+}
+
+.m4p-cookie-sheet.m4p-cookies--visible::before { opacity: 1; transition-duration: var(--modal-duration); }
+
+body:has(.m4p-cookie-sheet.m4p-cookies--visible) { overflow: hidden; }
+
+.m4p-cookie-sheet__panel {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-3);
+  width: min(100%, 720px);
+  max-height: calc(100dvh - var(--spacing-8));
+  padding: var(--spacing-6) var(--spacing-7) var(--spacing-7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
+  color: var(--text);
+  pointer-events: auto;
+  opacity: 0;
+  transform: var(--modal-from);
+  transition: opacity calc(var(--modal-duration) * 2 / 3) var(--ease), transform calc(var(--modal-duration) * 2 / 3) var(--ease);
+}
+
+.m4p-cookie-sheet__panel:focus { outline: 0; }
+
+.m4p-cookies--visible .m4p-cookie-sheet__panel {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--modal-duration);
+  transition-timing-function: var(--ease-reveal);
+}
+
+.m4p-cookie-sheet__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-18);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.m4p-cookie-sheet__text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.m4p-cookie-sheet__text a {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.m4p-cookie-sheet__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m4p-cookie-sheet__list li { border-bottom: 1px solid var(--border-soft); }
+.m4p-cookie-sheet__list li:last-child { border-bottom: 0; }
+
+.m4p-cookie-sheet__cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding-block: var(--spacing-3);
+  cursor: pointer;
+}
+
+.m4p-cookie-sheet__cat:has(input:disabled) { cursor: default; }
+
+.m4p-cookie-sheet__cat-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.m4p-cookie-sheet__cat-title {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+}
+
+.m4p-cookie-sheet__cat-desc {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-snug);
+}
+
+.m4p-cookie-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  padding-top: var(--spacing-1);
+}
+
+.m4p-cookie-sheet__actions .btn {
+  flex: 1 1 auto;
+  min-height: var(--control-h-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  body .m4p-cookie-sheet { padding: var(--spacing-3); }
+  .m4p-cookie-sheet__panel {
+    max-height: calc(100dvh - var(--spacing-6));
+    padding: var(--spacing-5) var(--spacing-4);
+  }
+  .m4p-cookie-sheet__actions .btn { flex-basis: 100%; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-cookie-sheet::before,
+  .m4p-cookie-sheet__panel { transition: none; }
+}

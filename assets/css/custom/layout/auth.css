@@ -1,0 +1,580 @@
+/* 1. Page wrapper & breadcrumb */
+#authentication #wrapper,
+#registration #wrapper,
+#password #wrapper {
+  padding-block: var(--spacing-7) var(--spacing-16);
+}
+
+.auth-layout > .center-column {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.auth-head__title {
+  margin: 6px 0 22px;
+  font-family: var(--font-display);
+  font-size: var(--fs-40);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  letter-spacing: normal;
+  color: var(--text);
+}
+
+.auth-head__breadcrumb {
+  margin-bottom: var(--spacing-2);
+}
+
+#guest-tracking:has(#guestOrderTrackingForm) #wrapper {
+  padding-top: var(--spacing-8) !important;
+  padding-bottom: var(--spacing-6);
+  padding-inline: var(--spacing-4);
+  background: var(--surface);
+}
+
+#authentication .breadcrumb__wrapper,
+#registration .breadcrumb__wrapper,
+#password .breadcrumb__wrapper,
+#guest-tracking .breadcrumb__wrapper {
+  display: none;
+}
+
+#password .breadcrumb__wrapper,
+#guest-tracking:has(#guestOrderTrackingForm) .breadcrumb__wrapper {
+  margin-bottom: var(--spacing-3) !important;
+  padding-bottom: 0 !important;
+}
+
+#password h1.page-title-section,
+#guest-tracking:has(#guestOrderTrackingForm) h1.page-title-section {
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  font-family: var(--font-display);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+/* 3. Main auth card */
+#authentication .page-content,
+#registration .page-content,
+#password .page-content,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  padding: var(--spacing-6);
+  margin: 0 auto var(--spacing-15);
+  max-width: 480px;
+  color: var(--text);
+}
+
+#authentication .page-content,
+#registration .page-content,
+#password .page-content {
+  margin-bottom: 0;
+}
+
+.auth-switch {
+  margin-bottom: var(--spacing-4);
+}
+
+/* 4. Field wrapper, label */
+#authentication .page-content .mb-3,
+#registration .page-content .mb-3,
+#password .page-content .mb-3,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .mb-3 {
+  margin-bottom: var(--spacing-4) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#authentication .page-content .form-label,
+#registration .page-content .form-label,
+#password .page-content .form-label,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .form-label {
+  font-size: 12.5px;
+  font-weight: var(--fw-semibold);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-4);
+  margin-bottom: 7px;
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+/* 6. Password field of the pages not yet on .m4p-password (password-new.tpl) */
+#password .page-content .input-group,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .input-group {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+#password .page-content .input-group .form-control,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .input-group .form-control {
+  width: 100%;
+  padding-right: var(--spacing-12);
+}
+
+#password .page-content .input-group .btn,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .input-group .btn {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: var(--spacing-11);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--r-md);
+  box-shadow: none !important;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* Icon stays put on hover (only the cursor changes) — beats the module's
+   `.btn-primary:hover * { color:#fff !important }` re-skin. */
+#password .page-content .input-group .btn:hover,
+#password .page-content .input-group .btn:hover .material-icons,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .input-group .btn:hover .material-icons {
+  color: var(--text-3) !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+/* 7. Checkboxes / radios (registration, newsletter, "remember") */
+#authentication .page-content .form-check-input,
+#registration .page-content .form-check-input,
+#password .page-content .form-check-input,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .form-check-input {
+  background-color: var(--surface);
+}
+
+#authentication .page-content .form-check-input:checked,
+#registration .page-content .form-check-input:checked,
+#password .page-content .form-check-input:checked,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#authentication .page-content .form-check-label,
+#registration .page-content .form-check-label,
+#password .page-content .form-check-label,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .form-check-label {
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 0;
+}
+
+/* 8. Field hints */
+#authentication .page-content .form-text,
+#registration .page-content .form-text,
+#password .page-content .form-text,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content .form-text {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  margin-top: 6px;
+  display: block;
+}
+
+/* 9. Login form: forgot-password link right under the password field, note under the button */
+.m4p-login .form-label.required::after {
+  content: none;
+}
+
+#authentication .page-content .m4p-login__forgot {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--spacing-7);
+  margin-top: calc(var(--spacing-2) - var(--spacing-4));
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#authentication .page-content .m4p-login__forgot:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#authentication .page-content .m4p-login__forgot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.m4p-login__note {
+  margin: var(--spacing-4) 0 0;
+  font-size: var(--fs-14);
+  color: var(--text-2);
+}
+
+/* 10. Submit CTA */
+#authentication .page-content button[type="submit"].btn-primary,
+#registration .page-content button[type="submit"].btn-primary,
+#password .page-content button[type="submit"].btn-primary,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content button[type="submit"].btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: var(--control-h);
+  font-size: var(--fs-15);
+  margin-top: var(--spacing-3);
+}
+
+/* 11. Hide the separator before the register prompt */
+#authentication .page-content hr,
+#registration .page-content hr,
+#password .page-content hr,
+#guest-tracking:has(#guestOrderTrackingForm) .page-content hr {
+  display: none;
+}
+
+/* 14. Registration (account type of m4p_customerverify): account type rows, company block, name pair, consents */
+.m4p-register [hidden] {
+  display: none !important;
+}
+
+.m4p-register .form-label.required::after,
+.m4p-register .form-check-label.required::after,
+.m4p-register .form-check-label.required::before {
+  content: none;
+}
+
+.m4p-account-type {
+  display: grid;
+  gap: var(--spacing-2);
+  min-width: 0;
+  margin: 0 0 var(--spacing-4);
+  padding: 0;
+  border: 0;
+}
+
+.m4p-account-type__legend {
+  margin-bottom: var(--spacing-2);
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: var(--fw-medium);
+  color: var(--text-2);
+}
+
+.m4p-account-type__option {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: var(--spacing-3) 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-14);
+  cursor: pointer;
+}
+
+.m4p-account-type__option:has(:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+}
+
+.m4p-account-type__option .form-check-input {
+  margin: 3px 0 0;
+}
+
+.m4p-account-type__icon {
+  margin-top: 1px;
+  color: var(--text-2);
+}
+
+.m4p-account-type__option:has(:checked) .m4p-account-type__icon {
+  color: var(--accent);
+}
+
+.m4p-account-type__text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.m4p-account-type__title {
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.m4p-account-type__desc {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.m4p-register__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-3);
+}
+
+.m4p-register .m4p-gus__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.m4p-register .m4p-gus__button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h);
+}
+
+/* Ghost in the accent colour; no .btn-secondary, so b2b-base.css does not force a dark fill on focus. */
+.btn.m4p-gus__button {
+  --bs-btn-color: var(--accent);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-wash);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-wash);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-disabled-color: var(--accent);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--accent);
+  --bs-btn-focus-box-shadow: none;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+}
+
+/* checkout.css shrinks .m4p-gus__row > .btn below 400 px with !important; registration stacks it full width instead. */
+.m4p-register .m4p-gus__row > .btn.m4p-gus__button {
+  padding: 0 var(--spacing-4) !important;
+  font-size: var(--fs-14) !important;
+}
+
+/* checkout.css zeroes the top margin of .m4p-gus__row > .btn; the stacked button keeps the field gap. */
+@media (max-width: 575px) {
+  .m4p-register .m4p-gus__row > .btn.m4p-gus__button {
+    margin-top: var(--spacing-2);
+  }
+}
+
+.btn.m4p-gus__button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.m4p-gus__result {
+  display: grid;
+  gap: var(--spacing-2);
+  width: 100%;
+  margin: var(--spacing-3) 0 0;
+  padding: 14px var(--spacing-4);
+  border-radius: var(--r-md);
+  background: var(--accent-wash);
+}
+
+.m4p-gus__title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-dark);
+}
+
+.m4p-gus__rows {
+  display: grid;
+  margin: 0;
+}
+
+.m4p-gus__rows > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 10px;
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.14);
+  font-size: var(--fs-14);
+}
+
+.m4p-gus__rows > div:last-child {
+  border-bottom: 0;
+}
+
+.m4p-gus__rows dt {
+  font-weight: var(--fw-normal);
+  color: var(--text-2);
+}
+
+.m4p-gus__rows dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.m4p-gus__edit {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.m4p-gus__edit:hover {
+  color: var(--accent-hover);
+}
+
+.m4p-gus__result:last-child {
+  margin-bottom: calc(var(--spacing-3) - var(--spacing-4));
+}
+
+.m4p-register__consents {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+.m4p-register__consents .form-check {
+  margin-bottom: 0;
+}
+
+/* The space under the consents equals the space above them (the field margin, 16 px). */
+#registration .page-content .m4p-register > footer button[type="submit"].btn-primary { margin-top: var(--spacing-4); }
+
+.m4p-register__consents .form-check-label a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.m4p-register__gender [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-6);
+}
+
+.m4p-register__gender .form-check {
+  margin: 0;
+}
+
+.m4p-register .m4p-recaptcha-note {
+  margin: var(--spacing-3) 0 0;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.m4p-register .m4p-recaptcha-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+  .m4p-register__pair,
+  .m4p-register .m4p-gus__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .m4p-register__pair {
+    gap: 0;
+  }
+
+  .m4p-register .m4p-gus__row {
+    display: contents;
+  }
+
+  /* The row dissolves into the field column, so the NIP error sits right under the input, before the button. */
+  .m4p-register .m4p-gus__button {
+    order: 1;
+    width: 100%;
+    margin-top: var(--spacing-2);
+  }
+
+  .m4p-register .m4p-gus__result {
+    order: 2;
+  }
+}
+
+/* 14b. Registration submit button – breathing room from fields above */
+#registration .form-control-submit {
+  margin-top: var(--spacing-4);
+}
+
+/* 14c. Identity page submit button – breathing room from the checkboxes above */
+#identity .form-control-submit {
+  margin-top: var(--spacing-3);
+}
+
+/* 15. Responsive layout for Auth Cards */
+@media (max-width: 767px) {
+  #authentication .page-content,
+  #registration .page-content,
+  #password .page-content,
+  #guest-tracking:has(#guestOrderTrackingForm) .page-content {
+    padding: 18px var(--spacing-4);
+    margin: 0 auto 30px;
+  }
+
+  #authentication #wrapper,
+  #registration #wrapper {
+    padding-top: var(--spacing-5);
+  }
+
+  #authentication .page-content,
+  #registration .page-content {
+    margin-bottom: 0;
+  }
+
+  .auth-head__title {
+    margin-bottom: var(--spacing-4);
+    font-size: var(--fs-30);
+  }
+}
+
+@media (max-width: 575px) {
+  #authentication h1.page-title-section,
+  #registration h1.page-title-section,
+  #password h1.page-title-section,
+  #guest-tracking:has(#guestOrderTrackingForm) h1.page-title-section {
+    font-size: var(--fs-24);
+  }
+}
+
+/* 16. Password pages (forgotten password, new password): steps above the card content, the back link under it */
+.m4p-pw { display: grid; gap: var(--spacing-4); min-width: 0; }
+#password .m4p-pw > .mb-3 { margin-bottom: 0 !important; }
+#password .m4p-pw button[type="submit"].btn-primary { margin-top: 0; }
+.m4p-pw > .m4p-msg { margin: 0; }
+.m4p-pw-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2); margin: 0; padding: 0; list-style: none; }
+.m4p-pw-steps__item { display: grid; gap: 2px; min-width: 0; padding-top: 10px; border-top: 3px solid var(--border); font-size: var(--fs-13); line-height: var(--lh-snug); color: var(--text-2); }
+.m4p-pw-steps__item b { font-weight: var(--fw-semibold); color: var(--text); }
+.m4p-pw-steps__item.is-done { border-top-color: var(--success); }
+.m4p-pw-steps__item.is-current { border-top-color: var(--accent); }
+.m4p-pw__lead { margin: 0; font-size: var(--fs-15); line-height: var(--lh-relaxed); color: var(--text); }
+.m4p-pw__note { margin: 0; font-size: var(--fs-13); line-height: var(--lh-relaxed); color: var(--text-2); }
+.m4p-pw__back { display: inline-flex; align-items: center; gap: var(--spacing-1); justify-self: center; font-size: var(--fs-14); font-weight: var(--fw-semibold); color: var(--accent); text-decoration: none; }
+.m4p-pw__back:hover { color: var(--accent-hover); text-decoration: underline; }
+
+@media (max-width: 575px) {
+  .m4p-pw-steps__item span { display: none; }
+}

@@ -1,0 +1,189 @@
+/* Full width under the header: the home column is centred and padded, the slider breaks out of it. */
+.page-content--home > .m4p-hero {
+  --hero-inline: max(var(--gutter), calc((100vw - var(--sbw, 0px) - var(--container)) / 2 + var(--gutter)));
+  width: calc(100vw - var(--sbw, 0px));
+  margin: -18px calc(50% - 50vw + var(--sbw, 0px) / 2) 0;
+  background: var(--surface-dark);
+}
+
+/* Bottom fade under the controls and a left scrim under the text: eased curves, text on the solid part. */
+.m4p-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 280px;
+  background: linear-gradient(0deg,
+    rgb(var(--scrim-rgb) / var(--scrim-a)) 0%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.738)) 19%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.541)) 34%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.382)) 47%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.278)) 56.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.194)) 65%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.126)) 73%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.075)) 80.2%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.042)) 86.1%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.021)) 91%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.008)) 95.2%, rgb(var(--scrim-rgb) / 0) 100%);
+}
+
+.m4p-hero__caption {
+  padding: var(--spacing-18) var(--hero-inline, var(--gutter)) 140px;
+}
+
+/* Solid under the text, then a long eased fade across the photo: a short fade reads as an edge. */
+.m4p-hero__caption::before {
+  --solid: calc(var(--hero-inline, var(--gutter)) + 24rem);
+  --fade: clamp(28rem, 45vw, 56rem);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgb(var(--scrim-rgb) / var(--scrim-a)) 0, rgb(var(--scrim-rgb) / var(--scrim-a)) var(--solid),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.738)) calc(var(--solid) + var(--fade) * 0.19),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.541)) calc(var(--solid) + var(--fade) * 0.34),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.382)) calc(var(--solid) + var(--fade) * 0.47),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.278)) calc(var(--solid) + var(--fade) * 0.565),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.194)) calc(var(--solid) + var(--fade) * 0.65),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.126)) calc(var(--solid) + var(--fade) * 0.73),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.075)) calc(var(--solid) + var(--fade) * 0.802),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.042)) calc(var(--solid) + var(--fade) * 0.861),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.021)) calc(var(--solid) + var(--fade) * 0.91),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.008)) calc(var(--solid) + var(--fade) * 0.952),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.002)) calc(var(--solid) + var(--fade) * 0.982),
+    rgb(var(--scrim-rgb) / 0) calc(var(--solid) + var(--fade)));
+}
+
+.m4p-hero__text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  max-width: 34rem;
+}
+
+.m4p-hero__kicker {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: var(--r-xs);
+  background: var(--signal);
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.m4p-hero__title {
+  margin: var(--spacing-4) 0 0;
+  color: var(--white);
+  font: var(--fw-semibold) clamp(var(--fs-30), 3.4vw, var(--fs-50)) / 1.06 var(--font-display);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.m4p-hero__lead {
+  max-width: 42ch;
+  margin: var(--spacing-4) 0 0;
+  color: var(--bg);
+  font-size: var(--fs-18);
+  line-height: 1.55;
+}
+
+.m4p-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-8);
+}
+
+/* Two classes: buttons.css and m4p_b2b.css both restyle .btn. */
+.m4p-hero__cta.btn {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+
+  &:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--text);
+  }
+}
+
+.m4p-hero__cta--secondary.btn {
+  border-color: rgba(var(--white-rgb), 0.7);
+  background: transparent;
+  color: var(--white);
+}
+
+.m4p-hero .btn:focus-visible,
+.m4p-hero__button:focus-visible,
+.m4p-hero__step:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.m4p-hero__controls {
+  padding: 0 var(--hero-inline, var(--gutter)) var(--spacing-12);
+}
+
+.m4p-hero__controls-row { max-width: 34rem; }
+
+.m4p-hero__count {
+  color: var(--white);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Same shape as the secondary call to action above: the theme has no round buttons. */
+.m4p-hero__button {
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1.5px solid rgba(var(--white-rgb), 0.7);
+  border-radius: var(--r-sm);
+  background: transparent;
+  transition: color var(--duration) ease, background-color var(--duration) ease, border-color var(--duration) ease;
+}
+
+.m4p-hero__button:hover {
+  background: var(--white);
+  color: var(--text);
+}
+
+@media (max-width: 759px) {
+  .m4p-hero__slide {
+    grid-template-rows: auto 1fr;
+    min-height: 0;
+  }
+
+  .m4p-hero__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+
+    &::after { display: none; }
+  }
+
+  .m4p-hero__caption {
+    align-content: start;
+    padding: var(--spacing-6) var(--spacing-5) 112px;
+    background: var(--surface-dark);
+
+    &::before { display: none; }
+  }
+
+  .m4p-hero__kicker { font-size: var(--fs-12); }
+  .m4p-hero__title { margin-top: var(--spacing-3); font-size: var(--fs-28); line-height: 1.1; }
+  .m4p-hero__lead { margin-top: var(--spacing-3); font-size: var(--fs-16); }
+
+  .m4p-hero__actions {
+    display: grid;
+    width: 100%;
+    margin-top: var(--spacing-6);
+  }
+
+  .m4p-hero__cta.btn { width: 100%; }
+
+  .m4p-hero__controls { padding: 0 var(--spacing-5) var(--spacing-5); }
+  .m4p-hero__controls-row { max-width: none; gap: var(--spacing-3); }
+  .m4p-hero__buttons { gap: 6px; }
+}
+
+@media (max-width: 360px) {
+  .m4p-hero__count { display: none; }
+}

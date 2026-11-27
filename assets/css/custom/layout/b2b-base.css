@@ -1,0 +1,865 @@
+/* Former m4p_b2b.css, moved without changes and loaded after every section as before. FIXME: replace rule by rule with the design-system components. */
+
+:root {
+    --m4p-ink: #1f2937;        /* graphite - lead color */
+    --m4p-ink-strong: #111827; /* hover / accents */
+    --m4p-muted: #6b7280;
+    --m4p-line: var(--border, #e7e9ec);
+    --m4p-bg-soft: #f7f8f9;
+}
+
+/* --- Typography / base --- */
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-bg: var(--m4p-ink);
+    --bs-btn-border-color: var(--m4p-ink);
+    --bs-btn-hover-bg: var(--m4p-ink-strong);
+    --bs-btn-hover-border-color: var(--m4p-ink-strong);
+    --bs-btn-active-bg: var(--m4p-ink-strong);
+    --bs-btn-active-border-color: var(--m4p-ink-strong);
+    --bs-btn-disabled-bg: var(--m4p-muted);
+    --bs-btn-disabled-border-color: var(--m4p-muted);
+    letter-spacing: 0.01em;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--m4p-ink);
+    --bs-btn-border-color: var(--m4p-ink);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--m4p-ink);
+    --bs-btn-hover-border-color: var(--m4p-ink);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--m4p-ink-strong);
+    --bs-btn-active-border-color: var(--m4p-ink-strong);
+}
+
+/* --- "Continue shopping" button (cart) — plain B2B ghost button --- */
+.btn-continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.15rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--m4p-ink);
+    background: #fff;
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    transition: color 0.18s ease, background-color 0.18s ease,
+        border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.btn-continue-shopping .material-icons {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--m4p-muted);
+    /* Optical alignment of the Material Icons glyph to text center */
+    position: relative;
+    top: 1px;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+.btn-continue-shopping:hover,
+.btn-continue-shopping:focus-visible {
+    color: var(--m4p-ink-strong);
+    background: var(--m4p-bg-soft);
+    border-color: var(--m4p-ink);
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
+    transform: translateY(-1px);
+}
+.btn-continue-shopping:hover .material-icons,
+.btn-continue-shopping:focus-visible .material-icons {
+    color: var(--m4p-ink);
+    transform: translateX(-3px);
+}
+.btn-continue-shopping:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(31, 41, 55, 0.15);
+}
+.btn-continue-shopping:active {
+    transform: translateY(0);
+    background: var(--m4p-line);
+}
+
+/* --- "Import cart" button (cart) — main CTA in the B2B palette ---
+   Overrides the m4p_addtocartfromfile module's generic .btn-secondary. */
+#open_add_products_from_file.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    background: var(--m4p-ink);
+    border: 1px solid var(--m4p-ink);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    transition: color 0.18s ease, background-color 0.18s ease,
+        border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+#open_add_products_from_file.btn svg {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin-right: 0 !important; /* `gap` handles spacing, cancel the inline margin */
+    transition: transform 0.18s ease;
+}
+#open_add_products_from_file.btn:hover,
+#open_add_products_from_file.btn:focus-visible {
+    color: #fff;
+    background: var(--m4p-ink-strong);
+    border-color: var(--m4p-ink-strong);
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.16);
+    transform: translateY(-1px);
+}
+#open_add_products_from_file.btn:hover svg,
+#open_add_products_from_file.btn:focus-visible svg {
+    transform: translateY(-2px); /* subtle "upload" nudge upward */
+}
+#open_add_products_from_file.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(31, 41, 55, 0.25);
+}
+#open_add_products_from_file.btn:active {
+    transform: translateY(0);
+    background: var(--m4p-ink-strong);
+}
+
+/* Safeguard: white text on dark primary buttons (e.g. cart modal) */
+.btn-primary,
+.modal .btn-primary,
+#blockcart-modal .btn-primary,
+.cart-content .btn-primary {
+    color: #fff;
+}
+
+/* General rule: any button that gets a DARK background on hover must have
+   light (white) text. Applies to filled variants and outline variants that
+   fill with a dark color on hover. Does NOT cover .btn-tertiary/.btn-light (light hover bg). */
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:focus-visible,
+.btn-primary:active,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible,
+.btn-outline-primary:active,
+.btn-secondary:hover,
+.btn-secondary:focus-visible,
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus-visible,
+.btn-outline-secondary:active,
+.btn-success:hover,
+.btn-success:focus-visible,
+.btn-danger:hover,
+.btn-danger:focus-visible,
+/* child elements (material-icons, span) should inherit the color */
+.btn-primary:hover *,
+.btn-primary:focus *,
+.btn-primary:active *,
+.btn-outline-primary:hover *,
+.btn-outline-primary:active *,
+.btn-secondary:hover *,
+.btn-outline-secondary:hover *,
+.btn-outline-secondary:active *,
+.btn-success:hover *,
+.btn-danger:hover * {
+    color: #fff !important;
+}
+
+/* --- Header / footer: subtle, no rebuild --- */
+.header {
+    background: #fff;
+    border-bottom: 1px solid var(--m4p-line);
+}
+.footer,
+.footer-container {
+    background: var(--m4p-bg-soft);
+    border-top: 1px solid var(--m4p-line);
+}
+
+/* Footer: readable dark text on light bg (theme assumes a dark bg) */
+.footer-block,
+.footer-block__title,
+.footer-block__title a,
+.footer-block__list a,
+.footer-block a,
+.ps-linklist a,
+.ps-customeraccountlinks a,
+.ps-contactinfo,
+.ps-contactinfo a,
+.ps-contactinfo address,
+.copyright,
+.copyright a {
+    color: var(--m4p-ink);
+    opacity: 1;
+}
+.footer-block a:hover,
+.footer-block__title a:hover,
+.copyright a:hover {
+    color: var(--m4p-ink-strong);
+}
+.footer .material-icons {
+    color: var(--m4p-muted);
+}
+.text-danger-on-dark {
+    color: #c0392b !important;
+}
+
+/* --- Product cards (listing) --- */
+.product-miniature {
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.75rem;
+    background: #fff;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.product-miniature:hover {
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    transform: translateY(-2px);
+}
+
+/* --- Prices --- */
+.product__price,
+.product-miniature__price {
+    color: var(--m4p-ink);
+    font-weight: 700;
+}
+/* --- B2B prices on product card: net primary, gross secondary --- */
+.product__prices-block--b2b {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.product__b2b-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.product__b2b-line--net .product__b2b-price {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--m4p-ink);
+}
+.product__b2b-line--gross .product__b2b-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--m4p-muted);
+}
+.product__b2b-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--m4p-muted);
+    background: var(--m4p-bg-soft);
+    border: 1px solid var(--m4p-line);
+    padding: 0.08rem 0.4rem;
+    border-radius: 0.3rem;
+}
+.product__b2b-old {
+    text-decoration: line-through;
+    color: var(--text-2, var(--m4p-muted));
+    font-size: 0.95rem;
+}
+.product__b2b-save {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    background: #c0392b;
+    padding: 0.08rem 0.45rem;
+    border-radius: 0.3rem;
+}
+
+/* --- Prices on product tile: net primary, gross secondary --- */
+.product-miniature__price--b2b {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+.product-miniature__line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+.product-miniature__price-net {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--m4p-ink);
+    line-height: 1.15;
+}
+.product-miniature__price-gross {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--m4p-muted);
+}
+.product-miniature__price-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--m4p-muted);
+}
+
+/* --- "Log in to see prices" CTA (guest) --- */
+.product__login-to-see {
+    margin: 0.5rem 0;
+}
+.product__login-to-see .btn-login-to-see {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--m4p-bg-soft);
+    border: 1px dashed var(--m4p-line);
+    color: var(--m4p-ink);
+    font-weight: 600;
+}
+.product__login-to-see .btn-login-to-see:hover {
+    background: var(--m4p-ink);
+    color: #fff;
+    border-style: solid;
+}
+
+/* --- Minor cleanup --- */
+.card {
+    border-radius: 0.75rem;
+    border-color: var(--m4p-line);
+}
+.badge.bg-primary {
+    background-color: var(--m4p-ink) !important;
+}
+
+/* Minimal gap between +/- buttons and the quantity field */
+.quantity-button__group {
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+    align-items: stretch;
+}
+/* In cart: quantity selector doesn't wrap and has a sane width */
+.cart-item .quantity-button__group {
+    max-width: 140px;
+}
+.cart-item .quantity-button__group .form-control {
+    width: 3rem;
+    min-width: 2.75rem;
+    text-align: center;
+}
+.cart-item .quantity-button__group .btn-square-icon {
+    flex: 0 0 auto;
+}
+
+/* Hide the reassurance block globally */
+.blockreassurance {
+    display: none;
+}
+
+/* Cart – summary: consistent, comfortable padding */
+.cart-grid-right .cart-summary .card-body {
+    padding: 1rem 1.25rem;
+}
+.cart-grid-right .cart-summary hr {
+    margin: 0.5rem 0;
+}
+.cart-grid-right .cart-detailed-actions {
+    padding: 1rem 1.25rem 1.25rem;
+}
+.cart-grid-right .cart-summary-line {
+    margin-bottom: 0.35rem;
+}
+
+/* =========================================================================
+   Cart + One-Page Checkout (OPC) — minimal styling
+   (visual properties only, no layout changes)
+   ========================================================================= */
+
+/* --- Cart: line items --- */
+.cart-item {
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: #fff;
+}
+.cart-summary-line .label {
+    color: var(--m4p-muted);
+}
+.cart-summary-line .value {
+    font-weight: 600;
+}
+.cart-total .label,
+.cart-total .value {
+    font-weight: 700;
+    color: var(--m4p-ink);
+}
+.cart-total-net .label,
+.cart-total-net .value {
+    color: var(--m4p-muted);
+    font-weight: 600;
+}
+/* fa-tag icon doesn't render (no FontAwesome in hummingbird) -> hide */
+.cart-voucher .voucher-icon {
+    display: none;
+}
+/* Empty voucher error placeholder (red bar with no text) -> hide until there's text */
+.cart-voucher .js-error:has(.js-error-text:empty),
+.block-promo .js-error:has(.js-error-text:empty) {
+    display: none;
+}
+/* Promo code field + button: consistent, clean input-group */
+.cart-voucher .promo-code .input-group .form-control {
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+.cart-voucher .promo-code .input-group .btn {
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+/* Voucher section isn't inside card-body -> give it its own card padding */
+.cart-grid-right .cart-voucher,
+.cart-grid-right .block-promo {
+    padding: 0.25rem 1.25rem 0.5rem;
+}
+/* Promo code: more comfortable spacing */
+.cart-voucher .promo-code {
+    padding: 0.5rem 0;
+}
+.cart-voucher .promo-code .form-control {
+    padding: 0.6rem 0.85rem;
+    height: auto;
+}
+.cart-voucher .promo-code .btn {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+}
+
+/* --- Cart: item list (left column) --- */
+.cart-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.cart-item {
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.cart-item:hover {
+    border-color: #d9dde1;
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+}
+.cart-item img {
+    border-radius: 0.5rem;
+}
+.product-line-info a,
+.product-line-info .label {
+    font-weight: 600;
+    color: var(--m4p-ink);
+    text-decoration: none;
+}
+.product-line-info a:hover {
+    color: var(--m4p-ink-strong);
+}
+.product-line-info-secondary,
+.product-line-info-secondary .label,
+.product-line-info-secondary .value {
+    color: var(--m4p-muted);
+    font-size: 0.9rem;
+}
+.product-line-grid-right .product-price,
+.cart-item .product-price {
+    font-weight: 700;
+    color: var(--m4p-ink);
+}
+.cart-line-product-quantity {
+    margin-top: 0.35rem;
+}
+.remove-from-cart {
+    color: var(--m4p-muted);
+    transition: color 0.15s ease;
+}
+.remove-from-cart:hover {
+    color: #c0392b;
+}
+
+/* --- Cart: summary (right column) --- */
+.cart-summary {
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+}
+@media (min-width: 992px) {
+    .cart-grid-right .cart-summary {
+        position: sticky;
+        top: 1rem;
+    }
+}
+.cart-detailed-actions .btn-primary {
+    width: 100%;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 1.05rem;
+}
+
+/* --- Empty cart --- */
+.cart-empty:not(body) {
+    text-align: left;
+    padding: 2.5rem 1rem;
+    color: var(--m4p-muted);
+}
+
+/* --- OPC: sections/steps --- */
+.opc-step,
+.opc-summary,
+.opc-customer-bar {
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+.opc-step {
+    padding: 1.25rem 1.5rem;
+    /* margin-bottom: 1rem; */
+}
+.opc-step-title,
+.opc-section-title,
+.opc-summary-header {
+    font-weight: 700;
+    color: var(--m4p-ink);
+}
+.opc-step-subtitle,
+.opc-customer-email,
+.opc-option-meta,
+.opc-address-card-formatted,
+.opc-address-phone {
+    color: var(--m4p-muted);
+}
+.opc-step-badge {
+    background: var(--m4p-ink);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+/* --- OPC: address cards / shipping & payment options --- */
+.opc-address-card,
+.opc-option {
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.6rem;
+    padding: 1rem;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.opc-address-card:hover,
+.opc-option:hover {
+    border-color: var(--m4p-ink);
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+/* No extra border/ring on the selected OPC option */
+.opc-option.is-selected,
+.opc-address-card.is-selected,
+.opc-option-input:checked ~ .opc-option-body {
+    box-shadow: none;
+}
+.opc-option-title,
+.opc-address-card-label,
+.opc-label {
+    font-weight: 600;
+    color: var(--m4p-ink);
+}
+.opc-option-price {
+    font-weight: 700;
+    color: var(--m4p-ink);
+}
+
+/* --- OPC: summary --- */
+.opc-summary {
+    padding: 1.25rem 1.5rem;
+}
+.opc-summary-header {
+    border-bottom: 1px solid var(--m4p-line);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* --- OPC: customer bar --- */
+.opc-customer-bar {
+    padding: 0.75rem 1rem;
+}
+.opc-customer-name,
+.opc-customer-greeting {
+    font-weight: 600;
+    color: var(--m4p-ink);
+}
+
+/* --- OPC: fields and CTA --- */
+.opc-select,
+.opc-textarea {
+    border: 1px solid var(--m4p-line);
+    border-radius: 0.5rem;
+}
+.opc-select:focus,
+.opc-textarea:focus {
+    border-color: var(--m4p-ink);
+    box-shadow: 0 0 0 0.2rem rgba(31, 41, 55, 0.12);
+}
+.opc-cta,
+.opc-confirm {
+    font-weight: 600;
+    border-radius: 0.5rem;
+}
+
+/* =========================================================================
+   OPC — override to match the site palette (graphite) + smaller padding
+   Specificity via .one-page-checkout + !important, since the module ships its own CSS
+   ========================================================================= */
+
+/* Brick accent (#ad1f00) / navy (#232f3e) -> graphite */
+.one-page-checkout .opc-cta,
+.one-page-checkout .opc-step-badge,
+.one-page-checkout .opc-customer-avatar,
+.one-page-checkout .opc-summary-body .block-promo .promo-code form .btn,
+.one-page-checkout .opc-summary-body .block-promo .promo-code form .btn-secondary {
+    background-color: var(--m4p-ink) !important;
+    border-color: var(--m4p-ink) !important;
+}
+.one-page-checkout .opc-cta:hover:not(.disabled) {
+    background-color: var(--m4p-ink-strong) !important;
+}
+.one-page-checkout .opc-customer-bar {
+    background: var(--m4p-ink) !important;
+}
+.one-page-checkout .opc-option-price,
+.one-page-checkout .opc-checkbox-line a,
+.one-page-checkout .opc-module-consents .custom-checkbox label a,
+.one-page-checkout .opc-address-card .opc-address-alias,
+.one-page-checkout .opc-address-preview-edit,
+.one-page-checkout .opc-address-preview-header i,
+.one-page-checkout .opc-label i,
+.one-page-checkout .opc-address-phone i {
+    color: var(--m4p-ink) !important;
+}
+.one-page-checkout .opc-option.is-selected,
+.one-page-checkout .opc-option:has(.opc-option-input:checked) {
+    border-color: var(--m4p-line) !important;
+    box-shadow: none !important;
+}
+.one-page-checkout .opc-option.is-selected .opc-option-check,
+.one-page-checkout .opc-option:has(.opc-option-input:checked) .opc-option-check {
+    background-color: var(--m4p-ink) !important;
+    border-color: var(--m4p-ink) !important;
+}
+.one-page-checkout .opc-checkbox-line input[type=checkbox],
+.one-page-checkout .opc-form input[type=checkbox],
+.one-page-checkout .opc-shipping-toggle input[type=checkbox] {
+    accent-color: var(--m4p-ink);
+}
+/* Field focus -> graphite instead of navy */
+.one-page-checkout .opc-form .form-control:focus,
+.one-page-checkout .opc-step-body .form-control:focus,
+.one-page-checkout .opc-select:focus,
+.one-page-checkout .opc-textarea:focus {
+    border-color: var(--m4p-ink) !important;
+    box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.12) !important;
+}
+
+/* Smaller padding where OPC has too much */
+.one-page-checkout .opc-step {
+    padding: 0.85rem 1rem !important;
+}
+.one-page-checkout .opc-summary {
+    padding: 0.85rem 1rem 0 !important;
+}
+.one-page-checkout .opc-customer-bar {
+    /* padding: 0.6rem 0.9rem !important; */
+}
+.one-page-checkout .opc-address-card,
+.one-page-checkout .opc-option {
+    padding: 0.7rem 0.85rem !important;
+}
+.one-page-checkout .opc-step-header {
+    margin-bottom: 0.6rem !important;
+}
+.one-page-checkout .opc-summary-body {
+    padding: 0.65rem 0 !important;
+}
+.one-page-checkout .opc-option.js-delivery-option {
+    margin-top: 0.4rem !important;
+}
+.one-page-checkout .opc-customer-avatar {
+    display: none !important;
+}
+/* fa-tag icon next to the voucher doesn't render (no FontAwesome) -> hide */
+.one-page-checkout .opc-summary-body .block-promo .promo-code form .voucher-icon,
+.one-page-checkout .opc-summary-body .block-promo .promo-code form .btn.voucher-icon {
+    display: none !important;
+}
+
+/* =========================================================================
+   "Import cart" modal (m4p_addtocartfromfile) — re-skin to the B2B palette.
+   Overrides the module's main.css: font "Sen" -> Inter, accent #45599e/#0d183d ->
+   graphite, radii and spacing consistent with the theme. Selectors match
+   main.css specificity + !important (m4p_b2b.css loads later).
+   ========================================================================= */
+
+/* Overlay + container */
+#send_addproductfromfile_form--content,
+#send_addproductfromfile_form {
+    font-family: "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form {
+    background: rgba(17, 24, 39, 0.55) !important;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    padding-top: 64px !important;
+    /* .card (Bootstrap) forces flex-direction:column -> align-items centers
+       the card horizontally (justify-content:center in a column works vertically). */
+    align-items: center !important;
+}
+
+/* Modal card */
+#send_addproductfromfile_form .card-content {
+    border: 1px solid var(--m4p-line) !important;
+    border-radius: 0.9rem !important;
+    box-shadow: 0 24px 60px rgba(17, 24, 39, 0.28) !important;
+    padding: 26px 28px 22px !important;
+    width: 660px !important;
+    max-width: calc(100vw - 30px) !important;
+}
+
+/* Title */
+#send_addproductfromfile_form .card-content .card-title .title {
+    color: var(--m4p-ink) !important;
+    font: 700 1.6rem/1.25 "Inter", sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+}
+#send_addproductfromfile_form .card-content .card-block {
+    border-top: 1px solid var(--m4p-line) !important;
+}
+
+/* Close button */
+#send_addproductfromfile_form .card-content .card-title .close_button {
+    color: var(--m4p-muted) !important;
+}
+#send_addproductfromfile_form .card-content .card-title .close_button:hover {
+    color: var(--m4p-ink-strong) !important;
+}
+
+/* File drop zone (dropzone) */
+#send_addproductfromfile_form .send_addproductfromfile_form_content .upload-area {
+    color: var(--m4p-muted) !important;
+    font-family: "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form .send_addproductfromfile_form_content .form-group .form-control-label {
+    background: var(--m4p-bg-soft) !important;
+    border: 2px dashed var(--m4p-line) !important;
+    border-radius: 0.75rem !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease !important;
+}
+#send_addproductfromfile_form .send_addproductfromfile_form_content .form-group .form-control-label:hover {
+    background: #fff !important;
+    border-color: var(--m4p-ink) !important;
+}
+#send_addproductfromfile_form .send_addproductfromfile_form_content .form-group p {
+    color: var(--m4p-ink) !important;
+    font: 700 1.05rem/1.3 "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form .send_addproductfromfile_form_content .form-group .upload-img svg:not([stroke="none"]) {
+    stroke: var(--m4p-ink) !important;
+}
+#send_addproductfromfile_form .send_addproductfromfile_form_content .form-group .upload-img svg:not([fill="none"]) {
+    fill: var(--m4p-ink) !important;
+}
+
+/* Modal footer buttons — shared typography/shape */
+#send_addproductfromfile_form .card-content .panel-control-import #send_add_products_from_file,
+#send_addproductfromfile_form .card-content .panel-control-import > .btn,
+#send_addproductfromfile_form .card-content .panel-control-after-import > .btn {
+    font: 600 0.95rem/1.2 "Inter", sans-serif !important;
+    text-transform: none !important;
+    border-radius: 0.5rem !important;
+    padding: 0.72rem 1.4rem !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+/* Primary action: Import (+ Confirm after import) = graphite */
+#send_addproductfromfile_form .card-content .panel-control-import #send_add_products_from_file,
+#send_addproductfromfile_form .card-content .panel-control-after-import > .btn {
+    background-color: var(--m4p-ink) !important;
+    border-color: var(--m4p-ink) !important;
+    color: #fff !important;
+}
+/* Secondary action: Cancel = ghost */
+#send_addproductfromfile_form .card-content .panel-control-import > .btn {
+    background-color: #fff !important;
+    border-color: var(--m4p-line) !important;
+    color: var(--m4p-ink) !important;
+}
+#send_addproductfromfile_form .card-content .panel-control-import > .btn:hover {
+    background-color: var(--m4p-bg-soft) !important;
+    border-color: var(--m4p-ink) !important;
+    color: var(--m4p-ink-strong) !important;
+}
+/* After import: Back / Generate = soft gray */
+#send_addproductfromfile_form .card-content .panel-control-after-import > .btn#backBtn,
+#send_addproductfromfile_form .card-content .panel-control-after-import > .btn#generateBtn {
+    background-color: var(--m4p-bg-soft) !important;
+    border-color: var(--m4p-line) !important;
+    color: var(--m4p-ink) !important;
+}
+/* Hover for graphite actions */
+#send_addproductfromfile_form .card-content .panel-control-import #send_add_products_from_file:hover,
+#send_addproductfromfile_form .card-content .panel-control-after-import > .btn:hover {
+    background-color: var(--m4p-ink-strong) !important;
+    border-color: var(--m4p-ink-strong) !important;
+    color: #fff !important;
+}
+
+/* Notifications: success / error in the B2B palette */
+#send_addproductfromfile_form #success_notifi_addproductfrom {
+    background-color: rgba(24, 130, 81, 0.08) !important;
+    color: var(--m4p-ink) !important;
+    border: 1px solid rgba(24, 130, 81, 0.25) !important;
+    border-radius: 0.5rem !important;
+    font-family: "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form #error_notifi_addproductfrom {
+    background-color: rgba(192, 57, 43, 0.08) !important;
+    color: #c0392b !important;
+    border: 1px solid rgba(192, 57, 43, 0.25) !important;
+    border-radius: 0.5rem !important;
+    font-family: "Inter", sans-serif !important;
+}
+
+/* Import results table */
+#send_addproductfromfile_form .info_table table thead,
+#send_addproductfromfile_form .info_table table tbody {
+    border-color: var(--m4p-line) !important;
+}
+#send_addproductfromfile_form .info_table table tbody tr:nth-child(even) {
+    background: var(--m4p-bg-soft) !important;
+}
+#send_addproductfromfile_form .info_table table tr > * {
+    color: var(--m4p-ink) !important;
+    font-family: "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form .info_table table tr .text-success {
+    color: #188251 !important;
+}
+#send_addproductfromfile_form .info_table table tr .text-error {
+    color: #c0392b !important;
+}
+
+/* Link to the sample file */
+#send_addproductfromfile_form #message_example p {
+    color: var(--m4p-muted) !important;
+    font-family: "Inter", sans-serif !important;
+}
+#send_addproductfromfile_form #message_example p a {
+    color: var(--m4p-ink) !important;
+    text-decoration: underline;
+}
+#send_addproductfromfile_form #message_example p a:hover {
+    color: var(--m4p-ink-strong) !important;
+}

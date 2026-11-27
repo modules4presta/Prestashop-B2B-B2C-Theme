@@ -1,0 +1,58 @@
+/* m4p_contactwidget in the theme palette: the module stylesheet reads these variables. */
+.m4p-contact-widget {
+  --m4p-cw-ink: var(--surface-dark);
+  --m4p-cw-on-ink: var(--white);
+  --m4p-cw-on-ink-2: var(--on-dark);
+  --m4p-cw-surface: var(--surface);
+  --m4p-cw-ground: var(--bg);
+  --m4p-cw-text-2: var(--text-2);
+  --m4p-cw-text-3: var(--text-3);
+  --m4p-cw-line: var(--border);
+  --m4p-cw-line-soft: var(--border-soft);
+  --m4p-cw-accent: var(--accent);
+  --m4p-cw-accent-wash: var(--accent-wash);
+  --m4p-cw-ok: var(--success);
+  --m4p-cw-ok-wash: var(--success-bg);
+  --m4p-cw-ok-dot: var(--success-light);
+  --m4p-cw-off-dot: var(--gray);
+  --m4p-cw-error: var(--danger-strong);
+  --m4p-cw-error-wash: var(--danger-bg);
+  --m4p-cw-radius: var(--r-lg);
+  --m4p-cw-radius-sm: var(--r-md);
+  --m4p-cw-shadow: var(--shadow-window);
+  --m4p-cw-font-display: var(--font-display);
+  font-family: var(--font-body);
+}
+
+.m4p-contact-widget__submit.btn {
+  height: var(--tap);
+  min-height: 0;
+  padding: 0 var(--spacing-4);
+  font-size: var(--fs-15);
+}
+
+.m4p-contact-widget__input.form-control {
+  height: var(--tap);
+  min-height: 0;
+  font-size: var(--fs-15);
+}
+
+.m4p-contact-widget__input.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* An open header layer (mini cart, drawer, account menu), window or sheet owns the bottom corner. */
+body:has(#m4p-hd [aria-controls][aria-expanded="true"], .modal.show, .offcanvas.show) :is(.m4p-contact-widget__fab, .m4p-contact-widget__bubble) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* A sticky bar at the bottom of the viewport (shopping lists, js/wishlist-account.js) lifts the widget above it. */
+html.m4p-lift-floating .m4p-contact-widget { translate: 0 calc(-1 * var(--m4p-floating-lift, 0px)); }
+.m4p-contact-widget { transition: translate var(--duration) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-contact-widget { transition: none; }
+}

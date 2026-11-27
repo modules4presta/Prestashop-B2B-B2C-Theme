@@ -1,0 +1,23 @@
+/* Time left as plain text: clock icon, the time bold and tabular, no coloured block. */
+.m4p-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-14);
+}
+
+.m4p-countdown > .m4p-icon {
+  flex: none;
+  color: var(--warn);
+}
+
+.m4p-countdown__time,
+.m4p-countdown time {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.m4p-countdown[hidden] { display: none; }

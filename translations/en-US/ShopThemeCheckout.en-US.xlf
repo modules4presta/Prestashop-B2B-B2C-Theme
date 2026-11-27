@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="theme" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="a20a0c3129664c1742b401cb99d5e262">
+        <source>Accept the GDPR consent.</source>
+        <target>Accept the GDPR consent.</target>
+      </trans-unit>
+      <trans-unit id="323c270c1811c2ee8b7d7c4d53780053">
+        <source>Accept the Przelewy24 terms in the chosen payment method.</source>
+        <target>Accept the Przelewy24 terms in the chosen payment method.</target>
+      </trans-unit>
+      <trans-unit id="e8eef2a373cad54d67f961c39086a24f">
+        <source>Accept the privacy policy.</source>
+        <target>Accept the privacy policy.</target>
+      </trans-unit>
+      <trans-unit id="6ff063fbc860a79759a7369ac32cee22">
+        <source>Checkout</source>
+        <target>Checkout</target>
+      </trans-unit>
+      <trans-unit id="80b006ee356a50c670d2c11f8fe8be8d">
+        <source>Choose a delivery method first to see the available payment methods.</source>
+        <target>Choose a delivery method first to see the available payment methods.</target>
+      </trans-unit>
+      <trans-unit id="5e4537ba1250655a01e0a1438834ac58">
+        <source>Choose a delivery method.</source>
+        <target>Choose a delivery method.</target>
+      </trans-unit>
+      <trans-unit id="9cf7eb99e86ad10a8329cb9f94c5b5dd">
+        <source>Choose a payment method.</source>
+        <target>Choose a payment method.</target>
+      </trans-unit>
+      <trans-unit id="49f62f44af19ad125e1e3b7e036e443f">
+        <source>Deliver to an address other than the invoice address</source>
+        <target>Deliver to an address other than the invoice address</target>
+      </trans-unit>
+      <trans-unit id="8c5ee9bd4d420c0c59f964786c26f3a9">
+        <source>Fill in every required field.</source>
+        <target>Fill in every required field.</target>
+      </trans-unit>
+      <trans-unit id="0833653e033f8fd48231939434bea8e8">
+        <source>Fill in the required field: </source>
+        <target>Fill in the required field: </target>
+      </trans-unit>
+      <trans-unit id="5b5ebedf68c9f9db052f54afb1b93eaa">
+        <source>Invalid discount code</source>
+        <target>Invalid discount code</target>
+      </trans-unit>
+      <trans-unit id="19151b9b029a14273a6cac569fc6839b">
+        <source>Saving the data failed. Try again.</source>
+        <target>Saving the data failed. Try again.</target>
+      </trans-unit>
+      <trans-unit id="731e024ead4b1b6cdedeb8e74373c451">
+        <source>Server error</source>
+        <target>Server error</target>
+      </trans-unit>
+      <trans-unit id="31a5bcc383c3f166b58b66b16feb347a">
+        <source>Something went wrong. Try again.</source>
+        <target>Something went wrong. Try again.</target>
+      </trans-unit>
+      <trans-unit id="1adf5575906302797bcdb2ae65ab21db">
+        <source>The order could not be saved. Check the form fields or try again.</source>
+        <target>The order could not be saved. Check the form fields or try again.</target>
+      </trans-unit>
+      <trans-unit id="fff5986fb53221a5bedc2a4c561fe52e">
+        <source>The payment form was not found.</source>
+        <target>The payment form was not found.</target>
+      </trans-unit>
+      <trans-unit id="a7f8be0636f764e2bbe80e6ea45554bc">
+        <source>Your cart has been updated.</source>
+        <target>Your cart has been updated.</target>
+      </trans-unit>
+      <trans-unit id="54de0c587d8f8c4d248ccbd06e75a674">
+        <source>no content. Open the browser console (F12) for the full error.</source>
+        <target>no content. Open the browser console (F12) for the full error.</target>
+      </trans-unit>
+      <trans-unit id="572da7ef1411f2a12409e752f3eb2f7a">
+        <source>Your cart is empty.</source>
+        <target>Your cart is empty.</target>
+      </trans-unit>
+      <trans-unit id="7e0eb131cbb6280fe2b38edf92a3bcc5">
+        <source>1 item</source>
+        <target>1 item</target>
+      </trans-unit>
+      <trans-unit id="e18c6d65d2a58f8e60e3556c06b81681">
+        <source>%count% items (2-4)</source>
+        <target>%count% items</target>
+      </trans-unit>
+      <trans-unit id="ca96f27e7d3e3b67b5d1f43a54296466">
+        <source>%count% items</source>
+        <target>%count% items</target>
+      </trans-unit>
+      <trans-unit id="f1d3b424cd68795ecaa552883759aceb">
+        <source>Order summary</source>
+        <target>Order summary</target>
+      </trans-unit>
+      <trans-unit id="549fd38ef0c02b3f8670707f1c79eb97">
+        <source>Price and quantity</source>
+        <target>Price and quantity</target>
+      </trans-unit>
+      <trans-unit id="0fe7480b6fcfefde837118f9986043b9">
+        <source>Net value</source>
+        <target>Net value</target>
+      </trans-unit>
+      <trans-unit id="2530ad8c4b3573af6b082fe1b7f4bbf8">
+        <source>approx. %weight% kg</source>
+        <target>approx. %weight% kg</target>
+      </trans-unit>
+      <trans-unit id="749329a8f0a1bb21413f9682c236c8c6">
+        <source>Remove %product%</source>
+        <target>Remove %product%</target>
+      </trans-unit>
+      <trans-unit id="3be12091f2a4b5c3b3e07330a740bdd7">
+        <source>Products, net</source>
+        <target>Products, net</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>Products</target>
+      </trans-unit>
+      <trans-unit id="104d9898c04874d0fbac36e125fa1369">
+        <source>Discount</source>
+        <target>Discount</target>
+      </trans-unit>
+      <trans-unit id="df87ac0a9c039e16c2f32521d8b6712a">
+        <source>code %code%</source>
+        <target>code %code%</target>
+      </trans-unit>
+      <trans-unit id="e8dad957dc6c1ac1df89da45aba69c35">
+        <source>Remove code %code%</source>
+        <target>Remove code %code%</target>
+      </trans-unit>
+      <trans-unit id="43183e955e3019bf7f8c942e016b7b13">
+        <source>VAT</source>
+        <target>VAT</target>
+      </trans-unit>
+      <trans-unit id="69db1ddc2a15253abb0a11beb1eae734">
+        <source>incl. VAT</source>
+        <target>incl. VAT</target>
+      </trans-unit>
+      <trans-unit id="0907944d1e1468c72af43026b3987ace">
+        <source>Total, gross</source>
+        <target>Total, gross</target>
+      </trans-unit>
+      <trans-unit id="5e4aa26ca33a5801b775967005d11532">
+        <source>Add a discount code</source>
+        <target>Add a discount code</target>
+      </trans-unit>
+      <trans-unit id="78ffdfb25bba4f27332df59b61ebaa22">
+        <source>Go to order</source>
+        <target>Go to order</target>
+      </trans-unit>
+      <trans-unit id="aa74397584da0fd719c7f349ba31e399">
+        <source>Discount code</source>
+        <target>Discount code</target>
+      </trans-unit>
+      <trans-unit id="9639e32cab248434a17ab32237cb3b71">
+        <source>Apply</source>
+        <target>Apply</target>
+      </trans-unit>
+      <trans-unit id="caad593f60671437b90ed4992b810fad">
+        <source>Added to the cart: %name%</source>
+        <target>Added to the cart: %name%</target>
+      </trans-unit>
+      <trans-unit id="07c0a1ed842ff3d8e074f8c2b86f4726">
+        <source>No product with this reference or EAN.</source>
+        <target>No product with this reference or EAN.</target>
+      </trans-unit>
+      <trans-unit id="3b602f04d6fc21b056cf20a31d2899db">
+        <source>The product could not be added. Try again.</source>
+        <target>The product could not be added. Try again.</target>
+      </trans-unit>
+      <trans-unit id="4b6c6cda10a23d1bdc920f2e47e5f46f">
+        <source>Add a product</source>
+        <target>Add a product</target>
+      </trans-unit>
+      <trans-unit id="142f72eacc4ab9c0c9a624be129661a9">
+        <source>Add a product: name, reference or EAN</source>
+        <target>Add a product: name, reference or EAN</target>
+      </trans-unit>
+      <trans-unit id="98b471c05af6fec6008f163efed3cf03">
+        <source>Paste a list</source>
+        <target>Paste a list</target>
+      </trans-unit>
+      <trans-unit id="f85afb30a07f8a0db62020092d00b65a">
+        <source>One product per row: reference or EAN and the quantity. Columns copied from a spreadsheet go into the first field and fill the rows.</source>
+        <target>One product per row: reference or EAN and the quantity. Columns copied from a spreadsheet go into the first field and fill the rows.</target>
+      </trans-unit>
+      <trans-unit id="c454bead491d82c7f22ba59b1b7bba76">
+        <source>Reference or EAN</source>
+        <target>Reference or EAN</target>
+      </trans-unit>
+      <trans-unit id="13c3dfea4bb7ec44a1112bc8cfb3d6b4">
+        <source>reference or EAN</source>
+        <target>reference or EAN</target>
+      </trans-unit>
+      <trans-unit id="198b6544853854b80b916df7c46db6a1">
+        <source>Delete row</source>
+        <target>Delete row</target>
+      </trans-unit>
+      <trans-unit id="8aa294c732dbf9e4d0d93ba37fd4256a">
+        <source>Added to the cart: %count%</source>
+        <target>Added to the cart: %count%</target>
+      </trans-unit>
+      <trans-unit id="9b93a45d771c7307ad7823f2b793ccef">
+        <source>Not added: %rows%</source>
+        <target>Not added: %rows%</target>
+      </trans-unit>
+      <trans-unit id="54f1ad6eeb65de00cd74fcc94b3609cf">
+        <source>Enter at least one reference or EAN.</source>
+        <target>Enter at least one reference or EAN.</target>
+      </trans-unit>
+      <trans-unit id="854dc6f11db812e909f32d472d95bda8">
+        <source>Add a row</source>
+        <target>Add a row</target>
+      </trans-unit>
+      <trans-unit id="775088e30e1cd19c26bbba34ef4ee5d2">
+        <source>Added to the cart</source>
+        <target state="final">Added to the cart</target>
+      </trans-unit>
+      <trans-unit id="bcd6a84a9f8c62cd1423488bd19730d1">
+        <source>Lines in the cart</source>
+        <target state="final">Lines in the cart</target>
+      </trans-unit>
+      <trans-unit id="51425ad921d69470aab20c0e07e3c4ef">
+        <source>Cart value</source>
+        <target state="final">Cart value</target>
+      </trans-unit>
+      <trans-unit id="dbe8ff35d3e27c621a4d60c4c61ea3ff">
+        <source>Cart value, net</source>
+        <target state="final">Cart value, net</target>
+      </trans-unit>
+      <trans-unit id="f6250369904838dbfc6729e8003f4ef9">
+        <source>%product_name% has been added to your cart.</source>
+        <target state="final">%product_name% has been added to your cart.</target>
+      </trans-unit>
+      <trans-unit id="d6d33261bd6594c044c0bb2194a92ae6">
+        <source>Select all items</source>
+        <target>Select all items</target>
+      </trans-unit>
+      <trans-unit id="070f3d33a6a9accca4c482c75f9d08b4">
+        <source>Selected: %count%</source>
+        <target>Selected: %count%</target>
+      </trans-unit>
+      <trans-unit id="78f45452edaca9aa7a946b28f278dedb">
+        <source>Save as a list</source>
+        <target>Save as a list</target>
+      </trans-unit>
+      <trans-unit id="f5c9a07ecd29939a63f511dec465f21b">
+        <source>Select %product%</source>
+        <target>Select %product%</target>
+      </trans-unit>
+      <trans-unit id="f137890686386a27015ef1dc25f0cdcc">
+        <source>Cart %date%</source>
+        <target>Cart %date%</target>
+      </trans-unit>
+      <trans-unit id="3a40132c37cadd2f88cd9d2e5e95626e">
+        <source>Saved as the list „%name%”.</source>
+        <target>Saved as the list &quot;%name%&quot;.</target>
+      </trans-unit>
+      <trans-unit id="6f1e4ce5d24f6284455e51370f84ec99">
+        <source>See the list</source>
+        <target>See the list</target>
+      </trans-unit>
+      <trans-unit id="6c6047c4b343c862c60c1074e6c5219a">
+        <source>The list could not be saved. Try again.</source>
+        <target>The list could not be saved. Try again.</target>
+      </trans-unit>
+      <trans-unit id="7ee5645c3c9121149d7442cb0c496d94">
+        <source>Save the cart as a list</source>
+        <target>Save the cart as a list</target>
+      </trans-unit>
+      <trans-unit id="4c41e0bd957698b58100a5c687d757d9">
+        <source>Select all</source>
+        <target>Select all</target>
+      </trans-unit>
+      <trans-unit id="f4685326456d4b19b9a157647f74aa4b">
+        <source>Decrease the quantity</source>
+        <target>Decrease the quantity</target>
+      </trans-unit>
+      <trans-unit id="da96def82996a7399aa9af0fc34f1640">
+        <source>Increase the quantity</source>
+        <target>Increase the quantity</target>
+      </trans-unit>
+      <trans-unit id="845cd68da86b0805da9212bb6829a712">
+        <source>Back to the cart</source>
+        <target>Back to the cart</target>
+      </trans-unit>
+      <trans-unit id="b3d27370bc184aa913ee6e329c96269b">
+        <source>Secure order</source>
+        <target>Secure order</target>
+      </trans-unit>
+      <trans-unit id="a85eba4c6c699122b2bb1387ea4813ad">
+        <source>Cart</source>
+        <target>Cart</target>
+      </trans-unit>
+      <trans-unit id="a240fa27925a635b08dc28c9e4f9216d">
+        <source>Order</source>
+        <target>Order</target>
+      </trans-unit>
+      <trans-unit id="829f96defc7c51f96edf84b190ab864a">
+        <source>Terms and conditions</source>
+        <target>Terms and conditions</target>
+      </trans-unit>
+      <trans-unit id="56c34c6410dd45c5cec44149ad0ce037">
+        <source>Privacy policy</source>
+        <target>Privacy policy</target>
+      </trans-unit>
+      <trans-unit id="f2c88ebc1aac6e39d2bbde794720a478">
+        <source>Company details</source>
+        <target>Company details</target>
+      </trans-unit>
+      <trans-unit id="7615e21105e7dc0f0264f2de72a22659">
+        <source>Your details</source>
+        <target>Your details</target>
+      </trans-unit>
+      <trans-unit id="d413a1722bccd7d41757ec1512661b71">
+        <source>Ordered by: %name%</source>
+        <target>Ordered by: %name%</target>
+      </trans-unit>
+      <trans-unit id="9576c285dd2d5412468c05dc9040e30d">
+        <source>Have an account?</source>
+        <target>Have an account?</target>
+      </trans-unit>
+      <trans-unit id="a9f3e31d3d5107be79ddc7e722a46c67">
+        <source>– your data and addresses fill in by themselves.</source>
+        <target>– your data and addresses fill in by themselves.</target>
+      </trans-unit>
+      <trans-unit id="b8dffecc01f403669b9f59bd5ffad192">
+        <source>I want a company invoice</source>
+        <target>I want a company invoice</target>
+      </trans-unit>
+      <trans-unit id="e14d072b4dde8a3a1b77965741e4496e">
+        <source>Order received</source>
+        <target state="final">Order received</target>
+      </trans-unit>
+      <trans-unit id="b2ee912b91d69b435159c7c3f6df7f5f">
+        <source>Number</source>
+        <target state="final">Number</target>
+      </trans-unit>
+      <trans-unit id="f6fb2502aa4fb55d801646a893782dd7">
+        <source>confirmation sent to %email%</source>
+        <target state="final">confirmation sent to %email%</target>
+      </trans-unit>
+      <trans-unit id="4ce87fa1c8a1fa1751f95186feb6e589">
+        <source>Online payment</source>
+        <target state="final">Online payment</target>
+      </trans-unit>
+      <trans-unit id="e0010a0a1a3259ab5c06a19bad532851">
+        <source>Paid</source>
+        <target state="final">Paid</target>
+      </trans-unit>
+      <trans-unit id="da988e0a9af3a8b9e2f767437eea4388">
+        <source>Payment received, the order has gone to picking.</source>
+        <target state="final">Payment received, the order has gone to picking.</target>
+      </trans-unit>
+      <trans-unit id="7d9d2a07a426aa988daab2ed7b32d38f">
+        <source>We are waiting for the payment operator to confirm the payment.</source>
+        <target state="final">We are waiting for the payment operator to confirm the payment.</target>
+      </trans-unit>
+      <trans-unit id="9e1854b178cd917c2373d43a93a12452">
+        <source>Products sold by weight are settled after weighing – the final amount will be on the invoice.</source>
+        <target state="final">Products sold by weight are settled after weighing – the final amount will be on the invoice.</target>
+      </trans-unit>
+      <trans-unit id="a273f1bc1864c67a36b0042a8b63c13e">
+        <source>What happens next</source>
+        <target state="final">What happens next</target>
+      </trans-unit>
+      <trans-unit id="ac5bb077c33753116b5e91ff1766e7bc">
+        <source>Received</source>
+        <target state="final">Received</target>
+      </trans-unit>
+      <trans-unit id="e4b2c970c98e6fd596eb319ce3f4daf9">
+        <source>Picking</source>
+        <target state="final">Picking</target>
+      </trans-unit>
+      <trans-unit id="b294f7507c86ee75e4b6107b816d2d14">
+        <source>On the way</source>
+        <target state="final">On the way</target>
+      </trans-unit>
+      <trans-unit id="bf2738c3a0851b96a47e898c8f1c5b44">
+        <source>Delivered and paid</source>
+        <target state="final">Delivered and paid</target>
+      </trans-unit>
+      <trans-unit id="67edd3b99247c9eb5884a02802a20fa7">
+        <source>Delivered</source>
+        <target state="final">Delivered</target>
+      </trans-unit>
+      <trans-unit id="065ab3a28ca4f16f55f103adc7d0226f">
+        <source>Delivery</source>
+        <target state="final">Delivery</target>
+      </trans-unit>
+      <trans-unit id="b986b2c627a86261e3431006798a7a97">
+        <source>planned for %day%</source>
+        <target state="final">planned for %day%</target>
+      </trans-unit>
+      <trans-unit id="dd7bf230fde8d4836917806aff6a6b27">
+        <source>Address</source>
+        <target state="final">Address</target>
+      </trans-unit>
+      <trans-unit id="466eadd40b3c10580e3ab4e8061161ce">
+        <source>Invoice</source>
+        <target state="final">Invoice</target>
+      </trans-unit>
+      <trans-unit id="202233bd4d0fce621e51cf4cfb57a848">
+        <source>VAT invoice for %company%</source>
+        <target state="final">VAT invoice for %company%</target>
+      </trans-unit>
+      <trans-unit id="2669d58dd5f96418d37f94de1cc1849c">
+        <source>Tax ID %number%</source>
+        <target state="final">Tax ID %number%</target>
+      </trans-unit>
+      <trans-unit id="5aa483b50c01a2df2d08b883927534e9">
+        <source>Personal invoice</source>
+        <target state="final">Personal invoice</target>
+      </trans-unit>
+      <trans-unit id="08529eb8a62b6a6cc35085fa1b6fe6b6">
+        <source>we will send it by e-mail</source>
+        <target state="final">we will send it by e-mail</target>
+      </trans-unit>
+      <trans-unit id="779162836417bfd236ff253cd2fab7fa">
+        <source>in the order details in your account</source>
+        <target state="final">in the order details in your account</target>
+      </trans-unit>
+      <trans-unit id="9205dc4dc06cba845a462568f7900159">
+        <source>Questions about the order – your sales manager %name%:</source>
+        <target state="final">Questions about the order – your sales manager %name%:</target>
+      </trans-unit>
+      <trans-unit id="219ea749efbd58990e083d7d5a3e3795">
+        <source>Save your details and track the order</source>
+        <target state="final">Save your details and track the order</target>
+      </trans-unit>
+      <trans-unit id="a140cd06871db85928d7d9bf06551c30">
+        <source>Set a password and we will create the account from this order: it shows in the order history at once, and your address is ready for the next order.</source>
+        <target state="final">Set a password and we will create the account from this order: it shows in the order history at once, and your address is ready for the next order.</target>
+      </trans-unit>
+      <trans-unit id="82323f667b10cab3b8c901a5e6581706">
+        <source>Back to the catalogue</source>
+        <target state="final">Back to the catalogue</target>
+      </trans-unit>
+      <trans-unit id="f0d175ffedc0b56636a294eb24324cc1">
+        <source>Track the order</source>
+        <target state="final">Track the order</target>
+      </trans-unit>
+      <trans-unit id="f5d74ea75357b5e139854c14f8e24fe3">
+        <source>Order details</source>
+        <target state="final">Order details</target>
+      </trans-unit>
+      <trans-unit id="447b7147e84be512208dcc0995d67ebc">
+        <source>item</source>
+        <target state="final">item</target>
+      </trans-unit>
+      <trans-unit id="53f2a56184d680210b1da06342bcae05">
+        <source>Delivery cost</source>
+        <target state="final">Delivery cost</target>
+      </trans-unit>
+      <trans-unit id="42229ca5dd6c9d6fea6acda62573d4da">
+        <source>Total gross</source>
+        <target state="final">Total gross</target>
+      </trans-unit>
+      <trans-unit id="96b0141273eabab320119c467cdcaf17">
+        <source>Total</source>
+        <target state="final">Total</target>
+      </trans-unit>
+      <trans-unit id="661d7d353d21fef2a716efe16a4146b7">
+        <source>incl. VAT %amount%</source>
+        <target state="final">incl. VAT %amount%</target>
+      </trans-unit>
+      <trans-unit id="5238bd0d26ee4c221badd6e6c6475412">
+        <source>Your order</source>
+        <target state="final">Your order</target>
+      </trans-unit>
+      <trans-unit id="3a441d6a69b070ed0eba013950f049c0">
+        <source>Bank transfer details</source>
+        <target state="final">Bank transfer details</target>
+      </trans-unit>
+      <trans-unit id="ebb8d514f56157d7bd513eefdd9adb63">
+        <source>Awaiting payment</source>
+        <target state="final">Awaiting payment</target>
+      </trans-unit>
+      <trans-unit id="5d6103b662f41b07e10687f03aca8fdc">
+        <source>Recipient</source>
+        <target state="final">Recipient</target>
+      </trans-unit>
+      <trans-unit id="0f26e4f64d58beb4d924627c707e43ad">
+        <source>Account number</source>
+        <target state="final">Account number</target>
+      </trans-unit>
+      <trans-unit id="a588b1abc58b8b758c4b34b69b9e10bb">
+        <source>Copied</source>
+        <target state="final">Copied</target>
+      </trans-unit>
+      <trans-unit id="b3f4ab8edf6f2c848cbc86ab2f2210f4">
+        <source>Copy the account number</source>
+        <target state="final">Copy the account number</target>
+      </trans-unit>
+      <trans-unit id="5fb63579fc981698f97d55bfecb213ea">
+        <source>Copy</source>
+        <target state="final">Copy</target>
+      </trans-unit>
+      <trans-unit id="eb45bd2725cb8ac50d0795432a918f86">
+        <source>Bank</source>
+        <target state="final">Bank</target>
+      </trans-unit>
+      <trans-unit id="96f9a607798ee04be19e42125649a02d">
+        <source>Transfer title</source>
+        <target state="final">Transfer title</target>
+      </trans-unit>
+      <trans-unit id="425aee1d2083327efd6cad05f6cb4dd2">
+        <source>Copy the transfer title</source>
+        <target state="final">Copy the transfer title</target>
+      </trans-unit>
+      <trans-unit id="ce1344d579e0862108581de21b4cc8ad">
+        <source>We plan the delivery once the payment is booked.</source>
+        <target state="final">We plan the delivery once the payment is booked.</target>
+      </trans-unit>
+      <trans-unit id="d12cbbf47a608450eb6cb37f49ea50e9">
+        <source>Payment on delivery</source>
+        <target state="final">Payment on delivery</target>
+      </trans-unit>
+      <trans-unit id="497c69f3296830c698c790e81fbfa044">
+        <source>You pay the driver when the goods are delivered.</source>
+        <target state="final">You pay the driver when the goods are delivered.</target>
+      </trans-unit>
+      <trans-unit id="5dd532f0a63d89c5af0243b74732f63c">
+        <source>Contact details</source>
+        <target>Contact details</target>
+      </trans-unit>
+      <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
+        <source>Company</source>
+        <target>Company</target>
+      </trans-unit>
+      <trans-unit id="601d8c4b9f72fc1862013c19b677a499">
+        <source>Invoice address</source>
+        <target>Invoice address</target>
+      </trans-unit>
+      <trans-unit id="79d65c3327059913d3e5b8a5474fe22e">
+        <source>Ordering person</source>
+        <target>Ordering person</target>
+      </trans-unit>
+      <trans-unit id="3e2af398fa0e0dcdb332117bd978d609">
+        <source>The account login – changed in the account details.</source>
+        <target>The account login – changed in the account details.</target>
+      </trans-unit>
+      <trans-unit id="b9c22ae9b5b80a8952c8c4a5942be280">
+        <source>Save the details</source>
+        <target>Save the details</target>
+      </trans-unit>
+      <trans-unit id="8327a37bfe522fc81d17864fda060177">
+        <source>The changes are saved in the account too, with the order.</source>
+        <target>The changes are saved in the account too, with the order.</target>
+      </trans-unit>
+      <trans-unit id="af0f5bdc5be121b9307687aeeae38c17">
+        <source>Delivery address</source>
+        <target>Delivery address</target>
+      </trans-unit>
+      <trans-unit id="d1baf0c5534044b8bd6e3fe68b51f2e6">
+        <source>Add a delivery address</source>
+        <target>Add a delivery address</target>
+      </trans-unit>
+      <trans-unit id="e59ad92fde22d2ea0512279e6f3024c5">
+        <source>Address name</source>
+        <target>Address name</target>
+      </trans-unit>
+      <trans-unit id="f4c6f851b00d5518bf888815de279aba">
+        <source>Notes</source>
+        <target>Notes</target>
+      </trans-unit>
+      <trans-unit id="6bc7394d91b794cbf44515a3dd2aad79">
+        <source>Order number (PO)</source>
+        <target>Order number (PO)</target>
+      </trans-unit>
+      <trans-unit id="8b17917b12c06e65e5a589c28949e681">
+        <source>For example BPL/2026/112</source>
+        <target>For example BPL/2026/112</target>
+      </trans-unit>
+      <trans-unit id="f62375a634260e70c5e8cf7a2b915726">
+        <source>Customer order number (PO):</source>
+        <target>Customer order number (PO):</target>
+      </trans-unit>
+      <trans-unit id="d98f867d4beeda4b74b26524ceed5aa7">
+        <source>Notes to the order</source>
+        <target>Notes to the order</target>
+      </trans-unit>
+      <trans-unit id="220e473a51e7c2354b906ffcd83414a5">
+        <source>For example: call 15 minutes before the delivery</source>
+        <target>For example: call 15 minutes before the delivery</target>
+      </trans-unit>
+      <trans-unit id="46073c534371b3bb2b0b8ee1be593f63">
+        <source>Show the rest (%count%)</source>
+        <target>Show the rest (%count%)</target>
+      </trans-unit>
+      <trans-unit id="3e5ff7904693ae334d0d0811095c23f3">
+        <source>Edit cart</source>
+        <target>Edit cart</target>
+      </trans-unit>
+      <trans-unit id="4ea2f1dbd310be50fac66cdc9caa42a3">
+        <source>To pay, gross</source>
+        <target>To pay, gross</target>
+      </trans-unit>
+      <trans-unit id="be4892516c13d5a482b947520ff1f2f8">
+        <source>To pay</source>
+        <target>To pay</target>
+      </trans-unit>
+      <trans-unit id="e3cdb32289c70ed39d7fbd539598ca62">
+        <source>Order with obligation to pay</source>
+        <target>Order with obligation to pay</target>
+      </trans-unit>
+      <trans-unit id="adb8965b9798ae1a0e864b7b4b09016e">
+        <source>Tick the required consents to place the order.</source>
+        <target>Tick the required consents to place the order.</target>
+      </trans-unit>
+      <trans-unit id="2043a1dbb65d8c3a4ba03cd66f13f0af">
+        <source>Sending the order…</source>
+        <target>Sending the order…</target>
+      </trans-unit>
+      <trans-unit id="6134c42c6ca101fcc5c7d95d96f5220a">
+        <source>Fill in the marked fields: %count%.</source>
+        <target>Fill in the marked fields: %count%.</target>
+      </trans-unit>
+      <trans-unit id="434aa2f18442a904c8e5fdf304a884c2">
+        <source>Choose a parcel locker.</source>
+        <target>Choose a parcel locker.</target>
+      </trans-unit>
+      <trans-unit id="6ea2e85c3fe6b7106f6ab73b7579bc66">
+        <source>Fill in this field</source>
+        <target>Fill in this field</target>
+      </trans-unit>
+      <trans-unit id="c326dd8f7668e5710b75ff9375f3fd4c">
+        <source>Enter a valid e-mail address</source>
+        <target>Enter a valid e-mail address</target>
+      </trans-unit>
+      <trans-unit id="d1ab9b6e4c882515ef14c946a776f66a">
+        <source>Check the format of this field</source>
+        <target>Check the format of this field</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

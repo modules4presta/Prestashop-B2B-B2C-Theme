@@ -1,0 +1,265 @@
+#index .columns-container.container {
+  max-width: var(--container);
+  padding-inline: 0;
+}
+
+.page-content--home {
+  max-width: var(--container);
+  margin: 0 auto;
+  
+  padding: 18px var(--spacing-8) 0;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  row-gap: 2.5rem;
+  column-gap: var(--spacing-4) !important;
+  align-items: center;
+}
+
+/* All non-hero modules span full width */
+.page-content--home > *:not(.ps-customtext):not(.ps-imageslider) {
+  grid-column: 1 / -1;
+}
+
+#index .page-content--home .module-products.container {
+  padding-inline: 0;
+  max-width: none;
+}
+#index .page-content--home .ps-banner-wrap {
+  padding-inline: 0;
+  max-width: none;
+  margin: 0;
+}
+
+body:not(#index) .ps-featuredproducts .module-products.container {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* ── ps-customtext: left hero column ── */
+.ps-customtext {
+}
+
+.ps-customtext h2 {
+  font-size: var(--fs-40);
+  font-weight: var(--fw-light);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: var(--spacing-4) 0;
+  color: var(--text);
+}
+
+.ps-customtext p {
+  font-size: var(--fs-15);
+  line-height: var(--lh-loose);
+  color: var(--text-2);
+  margin: 0 0 var(--spacing-3);
+}
+
+/* Badge-style label — admin uses <strong class="dark"> */
+.ps-customtext strong.dark,
+.ps-customtext > p:first-child strong,
+.ps-customtext > p:first-child b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: var(--spacing-1) 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.page-content--home > .ps-customtext { align-self: stretch; }
+
+.customtext-tiles {
+  --tile-gap: 18px; /* off-scale — between --spacing-4 (16px) and --spacing-5 (20px) */
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--tile-gap);
+  height: 100%;
+}
+
+.customtext-tiles > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-6);
+  color: var(--white);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background-image: linear-gradient(118deg, var(--accent-dark) 0%, var(--accent) 60%, var(--accent-light) 100%);
+  background-size: 100% calc(200% + var(--tile-gap));
+  background-repeat: no-repeat;
+}
+.customtext-tiles > div:nth-child(1) { background-position: 0 0%; }
+.customtext-tiles > div:nth-child(2) { background-position: 0 100%; }
+
+.customtext-tiles > div > strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.customtext-tiles > div > p {
+  font-size: var(--fs-13);
+  line-height: var(--lh-relaxed);
+  color: rgba(var(--white-rgb),0.85);
+  margin: 0 0 var(--spacing-4);
+}
+
+/* the only actual hyperlink in the tile — title/body are plain text */
+.customtext-tiles > div > a,
+.customtext-tiles > div > a:link,
+.customtext-tiles > div > a:visited,
+.customtext-tiles > div > a:hover,
+.customtext-tiles > div > a:active {
+  color: var(--white);
+}
+.customtext-tiles > div > a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease);
+}
+.customtext-tiles > div > a::after { content: '→'; margin-left: var(--spacing-1); }
+.customtext-tiles > div > a:hover { transform: translateX(3px); }
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  /* tablet → medium: 24px */
+  .page-content--home { padding-inline: var(--spacing-6); }
+}
+
+@media (max-width: 991px) {
+  .page-content--home {
+    grid-template-columns: 1fr;
+    padding-top: var(--spacing-12);
+    padding-bottom: var(--spacing-14);
+    gap: var(--spacing-14);
+  }
+  /* full-width column now has room to lay the 2 tiles side by side —
+     the shared-gradient slice flips from top/bottom to left/right */
+  .customtext-tiles { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .customtext-tiles > div { background-size: calc(200% + var(--tile-gap)) 100%; }
+  .customtext-tiles > div:nth-child(1) { background-position: 0% 0; }
+  .customtext-tiles > div:nth-child(2) { background-position: 100% 0; }
+}
+
+@media (max-width: 767px) {
+  /* mobile: matches header's 16px */
+  .page-content--home {
+    padding: var(--spacing-9) var(--spacing-4) var(--spacing-10);
+    gap: var(--spacing-10);
+  }
+  .ps-customtext h2 { font-size: var(--fs-28); }
+  /* back to stacked — 2 tiles side by side don't fit phone width;
+     restore the top/bottom slice from the desktop default */
+  .customtext-tiles { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .customtext-tiles > div {
+    padding: var(--spacing-5);
+    background-size: 100% calc(200% + var(--tile-gap));
+  }
+  .customtext-tiles > div:nth-child(1) { background-position: 0 0%; }
+  .customtext-tiles > div:nth-child(2) { background-position: 0 100%; }
+}
+
+/* The JS bundle is delayed until the first interaction, so the track layout
+   stays independent of custom.js; the script only injects the arrows. */
+.module-products { position: relative; }
+
+.module-products .section-title {
+  font-size: var(--fs-22);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+  /* matches the arrow height, so the header row keeps its box before the
+     arrows are injected */
+  display: flex;
+  align-items: center;
+  min-height: var(--spacing-9);
+}
+
+.module-products .products {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--spacing-4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* no horizontal padding — it added a few px of false overflow that made the
+     "next" arrow linger at the end and nudge ~2px (the dead-button bug) */
+  padding: 6px 0;
+  margin: 0;
+}
+
+.module-products .products::-webkit-scrollbar { display: none; }
+
+.module-products .products > .product-miniature {
+  flex: 0 0 calc((100% - var(--spacing-4) * 3) / 4);   /* 4 cards visible (desktop) */
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* Carousel arrows: injected by custom.js with the .rail-controls__button look (product-rails.css). */
+.rail-controls__button.products-carousel__arrow { transition: opacity 0.2s var(--ease), border-color var(--duration), color var(--duration); }
+.products-carousel__arrow:focus { outline: none; }
+.products-carousel__arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.products-carousel__arrow.is-hidden { opacity: 0; pointer-events: none; }
+.products-carousel__arrow svg { width: var(--spacing-5); height: var(--spacing-5); display: block; }
+
+/* "Wszystkie nowe / polecane …" buttons */
+.module-products__buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.module-products__buttons .btn,
+.module-products__buttons .btn-outline-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  height: var(--spacing-11);
+  padding: 0 26px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-products__buttons .btn:hover {
+  background: var(--accent);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.module-products__buttons .material-icons { font-size: var(--fs-18); }
+
+
+/* One-time account notice of m4p_customerverify (message A), inserted above the home content. */
+#index .m4p-cv-notice {
+  max-width: 760px;
+  margin: var(--spacing-6) 0;
+}

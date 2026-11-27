@@ -1,0 +1,547 @@
+/* Hidden wishlist modals must not swallow clicks.
+   The blockwishlist bundles inject scoped <style> rules keeping the share /
+   delete / rename modals `display:block` while closed (opacity 0). Bootstrap 5
+   still gives `.modal-content` `pointer-events:auto`, so the invisible dialog
+   sat on top of the page and ate clicks on whatever was underneath it — e.g.
+   the "Wróć do Twojego konta" link in .wishlist-footer-links. Neutralise the
+   hit area while closed; opacity keeps fading as before. */
+.wishlist-modal.modal:not(.show) .modal-content {
+  pointer-events: none;
+}
+
+/* Wishlist "view list" page (module:blockwishlist/view).
+   This page is a Vue island shipped by the core blockwishlist module: its markup
+   (.wishlist-product*) and styles are compiled from the module's own SCSS and
+   injected via a runtime <style> tag, outside custom.css/tokens.css.
+   NOTE the page's <body> id is "view" (generic), NOT "module-blockwishlist-view"
+   — so rules here are scoped to the module's own unique wrapper class
+   `.wishlist-products-container` instead. That ancestor also lifts specificity to
+   (0,2,0)+, beating the module's compiled (0,1,0) rules regardless of load order,
+   so no !important is needed except where the module itself uses inline/!important. */
+
+/* ── Container padding: match the account/listing pages so the title + grid line
+   up with the rest of the shop. The outer .columns-container.container is
+   server-rendered and always holds .wishlist-products-container on this page. ── */
+.columns-container.container:has(.wishlist-products-container) {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--spacing-8);
+  padding-top: var(--spacing-7);
+  padding-bottom: var(--spacing-6);
+}
+
+/* Neutralise the module's inner .card wrapper (bootstrap card border/shadow/pad)
+   so the grid sits flush against the container's own padding. */
+.wishlist-products-container .page-content.card {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  margin: 0;
+}
+
+/* ── Header (title + count) ── */
+.wishlist-products-container-header {
+  margin-bottom: var(--spacing-5);
+}
+
+.wishlist-products-container-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.wishlist-products-count {
+  font-size: var(--fs-16);
+  font-weight: var(--fw-normal);
+  color: var(--text-2);
+}
+
+/* Sort: the module's Vue markup gets the listing classes (.products__sort-*) from custom.js; only the row and
+   the caret are set here. The caret is the theme chevron: the module ships an icon-font glyph. */
+.wishlist-products-container .sort-by-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  margin-block: var(--spacing-4);
+}
+
+.wishlist-products-container .sort-by-row > * { flex: 0 0 auto; width: auto; max-width: none; padding: 0; }
+.wishlist-products-container .products__sort-dropdown-button .material-icons { display: none; }
+
+.wishlist-products-container .products__sort-dropdown-button::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--text-2);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--duration) var(--ease);
+}
+
+.wishlist-products-container .products__sort-dropdown-button[aria-expanded="true"]::after { rotate: 180deg; }
+.wishlist-products-container .products__sort-dropdown .dropdown-item { cursor: pointer; }
+
+/* ── Grid: real grid + spacing-scale gap, matching the listing product grid.
+   Overrides the module's flex + negative-margin hack. ── */
+.wishlist-products-container .wishlist-products-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wishlist-products-container .wishlist-products-item {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Card + image: square tile matching .product-miniature. ── */
+@media (min-width: 768px) {
+  .wishlist-products-container .wishlist-product {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .wishlist-products-container .wishlist-product-link {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    text-decoration: none;
+  }
+
+  .wishlist-products-container .wishlist-product:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .wishlist-products-container .wishlist-product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(135deg, var(--image-bg) 0px, var(--image-bg) var(--spacing-3), var(--carousel-bg) var(--spacing-3), var(--carousel-bg) var(--spacing-6));
+  }
+
+  .wishlist-products-container .wishlist-product-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    transform: none;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .wishlist-products-container .wishlist-product:hover .wishlist-product-image img {
+    transform: scale(1.04);
+  }
+
+  .wishlist-products-container .wishlist-product-right {
+    padding: 14px 14px 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+/* ── Text ── */
+.wishlist-products-container .wishlist-product-title {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-normal);
+  color: var(--text);
+  line-height: 1.4;
+  display: block;
+  height: calc(1.4em * 2);
+  margin: 0 0 10px;
+  overflow: hidden;
+}
+
+/* Price — matches .product-miniature main price (19px literal, as in product-card.css) */
+.wishlist-products-container .wishlist-product-price {
+  font-size: 19px;
+  font-weight: var(--fw-bold);
+  color: var(--black);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.02em;
+  margin: auto 0 6px;
+}
+
+/* Struck-through old price — matches .product__b2b-old */
+.wishlist-products-container .wishlist-product-price-promo {
+  color: var(--text-2);
+  text-decoration: line-through;
+  font-weight: var(--fw-normal);
+  font-size: var(--fs-13);
+  margin-right: var(--spacing-1);
+}
+
+.wishlist-products-container .wishlist-product-combinations-text {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  line-height: 1.35;
+  min-height: 34px;
+}
+
+/* "edit" pencil link next to the combinations */
+.wishlist-products-container .wishlist-product-combinations a {
+  color: var(--text-3);
+  transition: color 0.2s;
+}
+
+.wishlist-products-container .wishlist-product-combinations a:hover {
+  color: var(--accent);
+}
+
+/* ── Bottom row: add-to-cart + remove ── */
+.wishlist-products-container .wishlist-product-bottom {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 10px 14px 14px;
+  min-height: 64px;
+}
+
+.wishlist-products-container .wishlist-product.product-miniature .wishlist-product-bottom {
+  display: contents;
+  padding: 0;
+  min-height: 0;
+}
+
+/* Add-to-cart: the Vue button ships only `btn wishlist-product-addtocart`
+   (no btn-primary), so buttons.css never colours it — style the accent fill
+   directly here, matching .product-miniature__add. (0,2,0) beats theme `.btn`. */
+.wishlist-products-container .wishlist-product-addtocart {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--spacing-10);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--white);
+  text-transform: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-products-container .wishlist-product-addtocart:hover,
+.wishlist-products-container .wishlist-product-addtocart:focus {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--white);
+}
+
+.wishlist-products-container .wishlist-product-addtocart .material-icons {
+  font-size: var(--fs-18);
+}
+
+/* "remove from list" trash button (reuses .wishlist-button-add) — inline row
+   button here, not the image-overlay heart from product-card.css. */
+.wishlist-products-container .wishlist-button-add {
+  position: static;
+  flex-shrink: 0;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  --bs-border-radius-sm: var(--r-sm); /* blockwishlist reads it in a layered !important radius */
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.wishlist-products-container .wishlist-button-add:hover {
+  color: var(--danger-strong);
+  border-color: var(--danger-border);
+}
+
+.wishlist-products-container .wishlist-button-add .material-icons {
+  font-size: var(--fs-18);
+}
+
+.wishlist-products-container .product-miniature .wishlist-button-add--remove {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  z-index: 3;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  min-width: var(--control-h-sm);
+  --bs-border-radius-sm: var(--r-sm); /* blockwishlist reads it in a layered !important radius */
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: rgba(var(--white-rgb),0.90);
+  box-shadow: none;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s, transform 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.wishlist-products-container .product-miniature:hover .wishlist-button-add--remove {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wishlist-products-container .product-miniature .wishlist-button-add--remove:hover {
+  color: var(--danger-strong);
+  border-color: var(--danger-border);
+}
+
+.wishlist-products-container .product-miniature .wishlist-button-add--remove .material-icons {
+  font-size: var(--fs-18);
+}
+
+.wishlist-products-container .product-miniature .wishlist-product-addtocart {
+  width: auto;
+  text-transform: none;
+}
+
+/* Empty list: the empty-state look (.m4p-empty) on the module's single <p>; p raises it over the module's own rule. */
+p.wishlist-list-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-8) var(--spacing-4);
+  color: var(--text);
+  font: var(--fw-semibold) var(--fs-17) / var(--lh-snug) var(--font-display);
+  text-align: center;
+}
+
+.wishlist-list-empty::before,
+.wishlist-list-empty::after {
+  content: "";
+  grid-area: 1 / 1;
+  place-self: center;
+}
+
+.wishlist-list-empty::before {
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border-radius: var(--r-sm);
+  background: var(--accent-wash);
+}
+
+.wishlist-list-empty::after {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  background: var(--accent);
+  -webkit-mask: var(--wl-heart) center / contain no-repeat;
+  mask: var(--wl-heart) center / contain no-repeat;
+}
+
+/* ── Footer links (outside .wishlist-products-container — in page_footer_container).
+   More air above (separates from the grid), minimal space below. Overrides the
+   module's flat margin-bottom: 3.125rem. ── */
+.wishlist-footer-links {
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-2);
+}
+
+.wishlist-footer-links > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--fs-14);
+  color: var(--text-2);
+  transition: color 0.2s;
+}
+
+.wishlist-footer-links > a:hover {
+  color: var(--accent);
+}
+
+.wishlist-footer-links > a .material-icons {
+  font-size: var(--fs-20);
+}
+
+@media (max-width: 1199px) {
+  .columns-container.container:has(.wishlist-products-container) {
+    padding-inline: var(--spacing-6);
+  }
+  .wishlist-products-container .wishlist-products-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .columns-container.container:has(.wishlist-products-container) {
+    padding-inline: var(--spacing-4);
+  }
+
+  .wishlist-products-container .sort-by-row {
+    justify-content: flex-start;
+  }
+
+  .wishlist-products-container .sort-by-row .products__sort-label { position: static; width: auto; height: auto; overflow: visible; }
+
+  .wishlist-products-container .wishlist-products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3);
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__top {
+    position: relative;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .wishlist-product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    background: repeating-linear-gradient(135deg, var(--image-bg) 0px, var(--image-bg) var(--spacing-3), var(--carousel-bg) var(--spacing-3), var(--carousel-bg) var(--spacing-6));
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .wishlist-product-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    transform: none;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__infos {
+    flex: 0 0 auto;
+    gap: 5px;
+    padding: var(--spacing-3) var(--spacing-3) 0;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__brand-placeholder:empty,
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__variants-placeholder:empty,
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__status-omnibus:empty {
+    display: none;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__prices {
+    margin-top: 6px !important;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__status-omnibus {
+    margin-top: var(--spacing-2) !important;
+    min-height: 0;
+    height: auto !important;
+  }
+
+  .wishlist-products-container .wishlist-product.product-miniature .product-miniature__actions {
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-3);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 455px) {
+  .wishlist-products-container .wishlist-products-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* blockwishlist draws its heart with the Material Icons font, which is the last
+   thing keeping that font in the page. The glyph is replaced by the sprite's
+   heart, painted as a mask so it follows the button's colour. */
+.wishlist-button-add .material-icons,
+.wishlist-list-empty {
+  --wl-heart: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'><path%20d='M2%209.5a5.5%205.5%200%200%201%209.591-3.676.56.56%200%200%200%20.818%200A5.49%205.49%200%200%201%2022%209.5c0%202.29-1.5%204-3%205.5l-5.492%205.313a2%202%200%200%201-3%20.019L5%2015c-1.5-1.5-3-3.2-3-5.5'/></svg>");
+}
+
+.wishlist-button-add .material-icons {
+  font-family: inherit;
+  font-size: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--wl-heart) center / contain no-repeat;
+  mask: var(--wl-heart) center / contain no-repeat;
+}
+
+/* "Add to a shopping list" window (theme template of the module's add-to-wishlist modal). */
+.wishlist-add-to .modal-header { align-items: center; gap: var(--spacing-3); }
+.wishlist-modal__close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.wishlist-modal__close:hover { background: var(--surface-soft); }
+.wishlist-add-to .wishlist-modal .modal-body { padding: var(--spacing-2) var(--spacing-5) var(--spacing-4); }
+.wishlist-add-to__hint { margin: 0 0 var(--spacing-3); font-size: var(--fs-14); color: var(--text-2); }
+.wishlist-add-to .wishlist-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.wishlist-add-to .wishlist-list-item {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--spacing-3);
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+}
+.wishlist-add-to .wishlist-list .wishlist-list-item:last-child { border-bottom: 0; }
+.wishlist-add-to .wishlist-list-item:hover { background: var(--surface-soft); }
+.wishlist-add-to .wishlist-list-item p { margin: 0; font-weight: var(--fw-semibold); color: var(--text); }
+.wishlist-add-to .modal-footer { justify-content: flex-start; border-top: 1px solid var(--border-soft); }
+.wishlist-add-to-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

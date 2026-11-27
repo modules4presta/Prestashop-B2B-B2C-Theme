@@ -1,0 +1,453 @@
+/* Listing sidebar: one white card with the category tree and the filters, shown whole in the page flow (no
+   sticking, no own scroll); on phones the filters open in a drawer from the left (the same markup, moved by the theme). */
+
+body:is(#category,#search,#prices-drop,#best-sales,#new-products) .columns-container > .row > #left-column:has(> *) {
+  align-self: start;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+/* The filters sit flush inside the sidebar card (the old panel chrome comes from the module wrapper). */
+body:is(#category,#search,#prices-drop,#best-sales,#new-products) #left-column #search_filters_wrapper.ps-facetedsearch {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Category tree */
+.cat-tree {
+  padding: var(--spacing-2) 0 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cat-tree__title {
+  margin: 0 0 6px;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+}
+
+.cat-tree__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-tree__list--sub {
+  margin: 2px 0 6px 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border-soft);
+}
+
+.cat-tree__link {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding: 5px 0;
+  color: var(--text);
+  font-size: var(--fs-14);
+  text-decoration: none;
+}
+
+.cat-tree__link:hover { color: var(--accent-dark); }
+
+.cat-tree__link[aria-current] {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+
+.cat-tree__count {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-normal);
+}
+
+/* Filters: header, availability toggle, price note, groups */
+.ps-facetedsearch .search-filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.ps-facetedsearch .left-block__title {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.ps-facetedsearch .search-filters__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.ps-facetedsearch .search-filters__toggle-label {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.ps-facetedsearch .search-filters__note {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.ps-facetedsearch .search-filters__group {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.ps-facetedsearch .search-filters__group:last-child { border-bottom: 0; }
+
+.ps-facetedsearch .search-filters__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ps-facetedsearch .search-filters__summary::-webkit-details-marker { display: none; }
+
+.ps-facetedsearch .search-filters__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.ps-facetedsearch .search-filters__chev {
+  color: var(--text-2);
+  transition: rotate var(--duration) var(--ease);
+}
+
+.ps-facetedsearch .search-filters__group[open] > .search-filters__summary .search-filters__chev { rotate: 180deg; }
+
+/* Value search with no match: the message comes from data-facet-empty, the list is filtered in listing-extras.ts */
+.ps-facetedsearch .search-filters__body.is-searching:not(:has(.search-filters__items > li:not([hidden]))) .search-filters__items { display: none; }
+
+.ps-facetedsearch .search-filters__body.is-searching:not(:has(.search-filters__items > li:not([hidden])))::after {
+  content: attr(data-facet-empty);
+  display: block;
+  padding: 0 var(--spacing-1);
+  font-size: var(--fs-14);
+  color: var(--text-2);
+}
+
+.ps-facetedsearch .search-filters__items {
+  display: grid;
+  margin: 0 0 var(--spacing-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Long groups: the first five options, a search field and "show all" */
+.ps-facetedsearch [data-facet-limit]:not(.is-all):not(.is-searching) .search-filters__items > li:nth-child(n + 6) { display: none; }
+.ps-facetedsearch [data-facet-limit] .search-filters__items > li[hidden] { display: none; }
+.ps-facetedsearch [data-facet-limit].is-searching .search-filters__more { display: none; }
+
+.ps-facetedsearch .search-filters__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-bottom: 6px;
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text-2);
+}
+
+.ps-facetedsearch .search-filters__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-14);
+}
+
+.ps-facetedsearch .search-filters__search input:focus { outline: none; }
+.ps-facetedsearch .search-filters__search:focus-within { border-color: var(--accent); }
+
+.ps-facetedsearch .search-filters__more {
+  padding: 0 0 var(--spacing-3);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.ps-facetedsearch .search-filters__more:hover { color: var(--accent-dark); }
+
+/* Option row: checkbox, label, count on the right */
+.ps-facetedsearch .search-filters__form-check.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.ps-facetedsearch .form-check-input {
+  flex-shrink: 0;
+  float: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1.5px solid var(--gray-border);
+  border-radius: var(--r-sm);
+  background-color: var(--surface);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ps-facetedsearch .form-check-input:hover { border-color: var(--accent); }
+
+.ps-facetedsearch .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  background-size: 66%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.ps-facetedsearch .form-check-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ps-facetedsearch .search-filters__form-label.form-check-label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ps-facetedsearch .search-filters__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  color: var(--text);
+  font-size: var(--fs-14);
+  text-decoration: none;
+}
+
+.ps-facetedsearch .search-filters__link:hover { color: var(--accent-dark); }
+
+.ps-facetedsearch .search-filters__item.active .search-filters__link { font-weight: var(--fw-semibold); }
+
+.ps-facetedsearch .search-filters__magnitude {
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+/* color / texture swatch facets */
+.ps-facetedsearch .search-filters__form-check--color { gap: var(--spacing-2); }
+
+.ps-facetedsearch .color-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--black-rgb),0.12);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ps-facetedsearch .color-sm.active {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+/* price slider */
+.ps-facetedsearch .search-filters__slider-container { margin: 0; padding: var(--spacing-2) 0 var(--spacing-3); }
+.ps-facetedsearch .search-filters__slider-container .noUi-target { margin-inline: 9px; } /* half a handle, so both handles stay inside the card */
+
+.ps-facetedsearch .noUi-target {
+  border: none;
+  background: var(--border);
+  box-shadow: none;
+  height: 5px;
+  border-radius: var(--r-pill);
+}
+
+/* theme.css promotes .noUi-origin AND .noUi-connect to their own compositor
+   layers (will-change:transform, for smooth drag). Nested inside the mobile
+   filter drawer, those independent layers don't get repainted in lockstep
+   with the drawer's own animated transform, so the handles/fill bar visibly
+   lag behind — left floating over the page — while the drawer slides shut.
+   Demoting both back to `auto` folds them into the drawer's single promoted
+   layer (see #offcanvas-faceted in listing.css) so everything moves as one
+   paint operation. */
+.ps-facetedsearch .noUi-origin,
+.ps-facetedsearch .noUi-connect { will-change: auto !important; }
+
+/* theme.css also wires transform-eligible transitions onto these (noUiSlider's
+   click-to-set snap: .noUi-origin{transition:transform .3s}, .noUi-handle's
+   shared --bs-transition-default is `all .2s`). Chrome treats an element with
+   an in-flight/eligible transform transition as animating and layer-promotes
+   it regardless of will-change — inside the drawer that leaves a one-frame
+   ghost of the handle floating on screen when the drawer's own layer is torn
+   down on close. Only the sliding mobile drawer needs this; the docked
+   desktop slider keeps its snap animation. */
+#offcanvas-faceted .noUi-origin,
+#offcanvas-faceted .noUi-handle,
+#offcanvas-faceted .noUi-connect { transition: none !important; }
+
+.ps-facetedsearch .noUi-connect { background: var(--accent); }
+
+.ps-facetedsearch .noUi-handle {
+  width: 18px;
+  height: 18px;
+  right: -9px;
+  top: -7px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+}
+
+.ps-facetedsearch .noUi-handle::before,
+.ps-facetedsearch .noUi-handle::after { display: none; }
+
+/* the module's text range readout is replaced by the editable inputs below */
+.ps-facetedsearch .search-filters__slider-values { display: none; }
+
+/* editable custom min/max price boxes (with in-field currency unit) */
+.ps-facetedsearch .search-filters__price-inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.ps-facetedsearch .search-filters__price-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ps-facetedsearch .search-filters__price-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--r-sm);
+  padding: var(--spacing-2) 26px var(--spacing-2) 10px; /* right room for the unit */
+  font-size: var(--fs-13);
+  color: var(--text);
+  background: var(--surface);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.ps-facetedsearch .search-filters__price-input::-webkit-outer-spin-button,
+.ps-facetedsearch .search-filters__price-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ps-facetedsearch .search-filters__price-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.12);
+}
+
+.ps-facetedsearch .search-filters__price-unit {
+  position: absolute;
+  right: 10px;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+/* Phone drawer: from the left, sticky header and the "show products" button at the bottom */
+.ps-facetedsearch--mobile.offcanvas {
+  width: min(100vw, 400px);
+  border: 0;
+  background: var(--surface);
+  box-shadow: 12px 0 32px -12px rgba(var(--surface-dark-rgb), 0.35);
+}
+
+.ps-facetedsearch--mobile .offcanvas-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 var(--spacing-2) 0 var(--spacing-4);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.ps-facetedsearch--mobile .drawer-title {
+  font-size: var(--fs-17);
+  font-weight: var(--fw-semibold);
+}
+
+.ps-facetedsearch--mobile .drawer-close {
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ps-facetedsearch--mobile .offcanvas-body {
+  padding: 0 var(--spacing-4);
+}
+
+.ps-facetedsearch--mobile .offcanvas-footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--spacing-3) var(--spacing-4) calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.ps-facetedsearch--mobile .offcanvas-footer .btn {
+  width: 100%;
+  min-height: var(--spacing-12);
+  font-size: var(--fs-15);
+}
+
+/* ── Loading state: one spinner, not two ──
+   ps_facetedsearch appends its own .faceted-overlay (dark scrim + white ring)
+   on every updateFacets, on top of the theme's own blue .page-loader. Hide the
+   module's; the theme loader already covers the same event pair (shown on
+   updateFacets, hidden on updateProductList). */
+.faceted-overlay {
+  display: none;
+}

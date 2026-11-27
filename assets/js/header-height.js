@@ -1,0 +1,37 @@
+/**
+ * Publishes the height of the sticky #header as the --header-h custom property
+ * on <html> and as the m4p:header-resize event, so sticky elements and scroll
+ * offsets follow the demo bar, the menu and the breakpoint without constants.
+ * Publishes the width of the scrollbar as --sbw as well: 100vw counts it in, so
+ * a full-bleed element sized from vw alone hangs over the document's edge.
+ * Loaded deferred outside the interaction-delayed bundle.
+ */
+(function () {
+  'use strict';
+
+  var header = document.getElementById('header');
+  var height = header ? Math.round(header.getBoundingClientRect().height) : 0;
+
+  function publish() {
+    document.documentElement.style.setProperty('--header-h', height + 'px');
+    // clientWidth of <html> reports the full window under overflow-x: clip; its box does not.
+    document.documentElement.style.setProperty('--sbw', Math.max(0, window.innerWidth - document.documentElement.getBoundingClientRect().width) + 'px');
+    document.dispatchEvent(new CustomEvent('m4p:header-resize', { detail: { height: height } }));
+  }
+
+  window.m4pHeader = {
+    height: function () { return height; }
+  };
+
+  publish();
+
+  if (header && 'ResizeObserver' in window) {
+    new ResizeObserver(function () {
+      var next = Math.round(header.getBoundingClientRect().height);
+      if (next !== height) {
+        height = next;
+        publish();
+      }
+    }).observe(header);
+  }
+})();

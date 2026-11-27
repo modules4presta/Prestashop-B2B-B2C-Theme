@@ -1,0 +1,80 @@
+/* ── ULTIMATE MOBILE TOGGLE UNIFICATION (1:1 PARITY) ── */
+/* Force all toggle buttons to be identical */
+.mob-menu__toggle,
+.ps-categorytree .accordion-button .facet-toggle-btn,
+.ps-facetedsearch .accordion-button .facet-toggle-btn,
+#offcanvas-faceted .facet-toggle-btn {
+  all: unset !important;
+  width: var(--spacing-12) !important;
+  height: var(--spacing-12) !important;
+  min-width: var(--spacing-12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-2) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -webkit-appearance: none !important;
+}
+
+.mob-menu__toggle i,
+.ps-categorytree .accordion-button .facet-toggle-btn i,
+.ps-facetedsearch .accordion-button .facet-toggle-btn i,
+#offcanvas-faceted .facet-toggle-btn i {
+  all: unset !important;
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: var(--fw-black) !important; /* Force SOLID weight */
+  font-size: var(--fs-12) !important;
+  line-height: var(--lh-none) !important;
+  transition: transform 0.25s var(--ease) !important;
+  display: inline-block !important;
+}
+
+/* Rotation logic */
+.mob-menu__toggle[aria-expanded="true"] i,
+.accordion-button:not(.collapsed) .facet-toggle-btn i {
+  transform: rotate(180deg) !important;
+}
+
+.mob-menu__children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s var(--ease); }
+.mob-menu__children.is-open { grid-template-rows: 1fr; }
+.mob-menu__children > .mob-menu { overflow: hidden; min-height: 0; }
+
+/* Force same row typography and padding (20px start) */
+.mob-menu__link,
+.ps-facetedsearch .facet-title__text {
+  all: unset !important;
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 14px var(--spacing-5) !important;
+  min-height: var(--spacing-12) !important;
+  font-size: var(--fs-15) !important;
+  font-weight: var(--fw-medium) !important;
+  color: var(--black) !important;
+  text-decoration: none !important;
+  text-align: left !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+
+/* Force same sub-item indentation (32px) */
+.mob-menu--sub .mob-menu__link,
+#offcanvas-faceted .accordion-body {
+  padding-left: 18px !important;
+}
+
+/* Child rows: smaller top padding so subcategories snug under their parent
+   (min-height reset so the reduced padding is actually visible). */
+.mob-menu--sub .mob-menu__link {
+  padding-top: 0 !important;
+  min-height: 0 !important;
+  /* header.css greys sub-links out with a more specific !important rule —
+     restate it here so every row in the menu reads black */
+  color: var(--black) !important;
+}

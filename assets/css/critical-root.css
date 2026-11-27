@@ -1,0 +1,20 @@
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.container-fluid { padding-inline: 0 !important; }
+
+#wrapper > *:not(.container-fluid):not(#breadcrumb):not(.notifications):not(#notifications):not(#main-content):not(#center-column):not(script) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: var(--container) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--gutter) !important;
+}
+
+button.d-md-none,
+a.m4p-hc-small-box {
+  min-width: var(--spacing-12) !important;
+  min-height: var(--spacing-12) !important;
+  padding: 10px;
+}
+
+.m4p-icon-sprite{display:none}
+.m4p-icon{display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
