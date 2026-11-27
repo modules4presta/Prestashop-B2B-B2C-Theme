@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the theme does not look or work as expected
+labels: [bug]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme version
+      placeholder: e.g. 2.1.0
+    validations:
+      required: true
+  - type: input
+    id: prestashop
+    attributes:
+      label: PrestaShop and PHP version
+      placeholder: e.g. PrestaShop 9.1.0, PHP 8.3
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Sales model
+      options: [B2B, B2C, Mixed]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome 131 on Android, Safari on macOS
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What happened and what you expected
+      description: Add screenshots and errors from the browser console or var/logs/.
+    validations:
+      required: true

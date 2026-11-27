@@ -1,0 +1,165 @@
+# M4P – PrestaShop B2B & B2C Theme
+
+[![PrestaShop 9.1](https://img.shields.io/badge/PrestaShop-9.1-df0067)](https://www.prestashop-project.org/)
+[![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952b3)](https://getbootstrap.com/)
+[![License: AFL-3.0](https://img.shields.io/badge/license-AFL--3.0-blue)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/modules4presta/Prestashop-B2B-B2C-Theme)](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest)
+
+**A free, open-source PrestaShop 9 theme for B2B and B2C stores.** Wholesale and retail run on one theme: a single setting switches the store between B2B, B2C and a mixed mode that serves companies and private customers side by side.
+
+[Polski](README.pl.md)
+
+[BRAK: grafika otwierająca – strona główna B2C | B2B obok siebie, docs/screenshots/home-b2c-b2b.png]
+
+**Live demo:** [BRAK: https://demo.modules4presta.io po migracji]
+
+| Access | Login | Password |
+|---|---|---|
+| B2C customer | [BRAK] | [BRAK] |
+| B2B customer (net prices) | [BRAK] | [BRAK] |
+| Back office, sandbox: [BRAK: adres panelu] | [BRAK] | [BRAK] |
+
+[BRAK: czy i jak często sandbox panelu wraca do stanu wyjściowego]
+
+## Features
+
+### B2B and B2C in one theme
+
+| Sales model | What the customer sees |
+|---|---|
+| **B2B** | Net prices. Guests see prices after signing in. Company account. |
+| **B2C** | Gross prices for everyone. Private account without company fields. |
+| **Mixed** | Customers in a company group get the B2B store, everyone else the B2C store. |
+
+After installation the store runs in B2C mode. Stores that upgrade m4p_core from an older version keep their sales model (B2B when none was set). The model is set in **M4P › Shared settings › Sales model** ([m4p_core](https://github.com/modules4presta/m4p_core)).
+
+### Fast by default
+
+- The LCP image is preloaded and the critical CSS is inlined in the page head.
+- Every thumbnail is served as WebP with a JPEG fallback. With the image size limit in M4P Core switched on, no product image file exceeds 200 KB.
+- Scripts that are not needed for the first view wait for the first interaction.
+- Every image carries its dimensions, so the layout does not shift while the page loads.
+
+### Accessible and easy to restyle
+
+- One H1 per page; animations move only `transform` and `opacity` and stop at `prefers-reduced-motion`.
+- Colours, sizes, radii and spacing are design tokens in one file, `assets/css/custom/tokens.css`.
+- Icons are an SVG sprite built from [Lucide](https://lucide.dev), with no icon fonts.
+- Child themes are supported: a child carries only the files it changes.
+
+## Performance
+
+[BRAK: tabela Lighthouse – strona główna, listing, karta produktu, koszyk; telefon i komputer; Performance, Accessibility, Best Practices, SEO, LCP, CLS, TBT; data, adres, wersja motywu]
+
+## Screenshots
+
+[BRAK: zrzuty – listing z filtrami, karta produktu, koszyk, kasa, panel klienta B2B, widok na telefonie]
+
+## Installation
+
+1. Download `m4p_theme-<version>.zip` from the [latest release](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest). The "Source code" archive is not an installable theme.
+2. In the back office open **Design › Theme & Logo › Add new theme › Import from your computer**, choose the file and click **Save**. The upload copies the modules the theme needs (`dependencies/modules/`) to `modules/`.
+3. Click **Use this theme** and confirm with **Yes**. It takes about 30 seconds and installs and enables those modules.
+4. Regenerate the existing images in **Design › Image Settings › Regenerate thumbnails**. The theme adds its own image sizes: `default_xs` to `default_xl`, `product_main`, `product_main_2x`, `category_cover` and `category_cover_2x`.
+5. Choose the sales model in **M4P › Shared settings › Sales model**.
+
+> **Warning:** if the store already has one of these modules, the upload replaces its files with the copies from the zip, and **Use this theme** does not upgrade it. An older module in the zip rolls the files back below the version in the database; a newer one keeps the old version in the database until you upload its release zip in **Modules › Module Manager › Upload a module**. On a store that already runs these modules, follow [Updating](#updating) instead of uploading the zip.
+
+### First run
+
+The theme starts with neutral texts. The newsletter section shows text only until you add a photo; its photo, title and text are set in **M4P Core**. Category thumbnails are generated the first time a category is shown.
+
+## Updating
+
+A theme with the same name cannot be uploaded again, and the active theme cannot be removed, so an update is done by hand:
+
+1. Copy the files from the new zip to `themes/m4p_theme/`, without the `dependencies/` folder.
+2. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
+3. Update a module by uploading its release zip in **Modules › Module Manager › Upload a module**; PrestaShop runs its upgrade.
+4. Keep your own changes in a child theme, so an update does not overwrite them.
+
+### Modules in release 2.1.0
+
+| Module | Version | Module | Version |
+|---|---|---|---|
+| m4p_core | 1.26.0 | m4p_homecategories | 2.0.4 |
+| m4p_megamenu | 2.2.0 | m4p_dealofday | 1.1.1 |
+| m4p_searchsuggest | 1.0.0 | m4p_homebanner | 2.0.0 |
+| m4p_heroslider | 1.2.0 | m4p_homebrands | 2.0.0 |
+| m4p_homeintro | 1.2.0 | m4p_homeabout | 1.2.0 |
+| m4p_homefeatures | 2.0.0 | m4p_blog | 1.3.0 |
+| m4p_contactwidget | 3.5.0 | m4p_cookies | 1.2.0 |
+
+The list for each release is in `.github/dependencies.txt`.
+
+## Requirements
+
+| | |
+|---|---|
+| PrestaShop | 9.1.x |
+| PHP | as required by PrestaShop 9.1 |
+| Required module | [m4p_core](https://github.com/modules4presta/m4p_core) (in the release zip) |
+| Node.js | 20 or newer, only to rebuild the JavaScript |
+
+## Modules
+
+The theme renders without the section modules; the sections they feed stay empty.
+
+| Module | What it adds |
+|---|---|
+| [m4p_core](https://github.com/modules4presta/m4p_core) | sales model, design tokens from the back office, header data, second price line (required) |
+| [m4p_megamenu](https://github.com/modules4presta/m4p_megamenu) | menu bar and its panels |
+| [m4p_searchsuggest](https://github.com/modules4presta/m4p_searchsuggest) | header search with suggestions |
+| [m4p_heroslider](https://github.com/modules4presta/m4p_heroslider), [m4p_homeintro](https://github.com/modules4presta/m4p_homeintro), [m4p_homefeatures](https://github.com/modules4presta/m4p_homefeatures), [m4p_homecategories](https://github.com/modules4presta/m4p_homecategories), [m4p_dealofday](https://github.com/modules4presta/m4p_dealofday), [m4p_homebanner](https://github.com/modules4presta/m4p_homebanner), [m4p_homebrands](https://github.com/modules4presta/m4p_homebrands), [m4p_homeabout](https://github.com/modules4presta/m4p_homeabout) | home page sections |
+| [m4p_blog](https://github.com/modules4presta/m4p_blog) | blog and the home page blog section |
+| [m4p_cookies](https://github.com/modules4presta/m4p_cookies) | cookie consent |
+| [m4p_contactwidget](https://github.com/modules4presta/m4p_contactwidget) | contact widget |
+
+The theme also styles these modules when they are installed:
+
+| Module | What it adds |
+|---|---|
+| [m4p_addtocartfromfile](https://github.com/modules4presta/m4p_addtocartfromfile) | order from a CSV or XLSX file |
+| [m4p_customermanager](https://github.com/modules4presta/m4p_customermanager) | assigned sales representative in the customer account, with a message thread |
+| [m4p_categoryfaq](https://github.com/modules4presta/m4p_categoryfaq) | questions and answers under category listings, with FAQPage structured data |
+| [m4p_jsonld](https://github.com/modules4presta/m4p_jsonld) | structured data (JSON-LD) |
+| [m4p_recaptcha](https://github.com/modules4presta/m4p_recaptcha) | reCAPTCHA v3 on the contact, login and registration forms and on product reviews |
+
+## For developers
+
+```bash
+git clone https://github.com/modules4presta/Prestashop-B2B-B2C-Theme.git m4p_theme
+cd m4p_theme
+npm ci
+npm run build
+```
+
+The build compiles `src/` into `assets/js/theme.js`. The stylesheets in `assets/css/custom/` are served as written, one file per section, registered in `config/theme.yml`.
+
+A child theme for another industry:
+
+```yaml
+# themes/your_theme/config/theme.yml
+name: your_theme
+parent: m4p_theme
+```
+
+The child usually carries its own `tokens.css` and a few templates; everything else comes from this theme.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Security issues go by email, not to the issue tracker: see [SECURITY.md](SECURITY.md).
+
+## License
+
+[AFL-3.0](LICENSE). The theme derives from the PrestaShop Hummingbird theme; [NOTICE](NOTICE) lists what comes from where. Fonts (Sora, Onest) are under the SIL Open Font License 1.1 ([LICENSE.fonts](LICENSE.fonts)), Lucide icons under ISC ([LICENSE.lucide](LICENSE.lucide)).
+
+## About Modules4Presta
+
+The theme is built and maintained by [Modules4Presta](https://modules4presta.io), part of Nice Code sp. z o.o. We publish free and paid PrestaShop modules and build B2B stores on PrestaShop.
+
+Need a B2B store ready to launch? [A complete store built on this theme]([BRAK: adres oferty gotowego sklepu B2B na modules4presta.io]) comes with its modules installed and configured.
+
+- Modules: [modules4presta.io](https://modules4presta.io)
+- Videos: [YouTube](https://www.youtube.com/@Modules4Presta-h2t)
+- Other open-source modules: [github.com/modules4presta](https://github.com/modules4presta)

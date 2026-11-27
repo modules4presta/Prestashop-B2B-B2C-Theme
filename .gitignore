@@ -1,0 +1,9 @@
+node_modules/
+/dist/
+/assets/cache/
+/dependencies/
+*.zip
+.DS_Store
+.idea/
+.vscode/
+npm-debug.log*

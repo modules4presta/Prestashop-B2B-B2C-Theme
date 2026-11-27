@@ -1,0 +1,21 @@
+name: Feature request
+description: A change or a new part of the theme
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need to do in your store?
+      description: Describe the task of the shop owner or the customer, not the solution.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Sales model it concerns
+      multiple: true
+      options: [B2B, B2C, Mixed]
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
