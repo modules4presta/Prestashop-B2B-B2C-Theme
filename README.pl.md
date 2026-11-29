@@ -4,7 +4,7 @@
 
 **Darmowy motyw open source dla PrestaShop 9 do sklepów B2B i B2C.** Hurt i detal działają na jednym motywie: jedno ustawienie przełącza sklep między trybem B2B, B2C i mieszanym, w którym firmy i klienci prywatni kupują w tym samym sklepie.
 
-[BRAK: grafika otwierająca – strona główna B2C | B2B obok siebie, docs/screenshots/home-b2c-b2b.png]
+![Strona główna w widoku B2B na komputerze i B2C na telefonie](docs/screenshots/home-b2c-b2b.webp)
 
 **Sklep demo:** [BRAK: https://demo.modules4presta.io po migracji]
 
@@ -34,6 +34,32 @@ Po instalacji sklep działa w trybie B2C. Sklep, który aktualizuje m4p_core ze 
 - Kolory, rozmiary i odstępy jako tokeny w jednym pliku `assets/css/custom/tokens.css`; ikony SVG z [Lucide](https://lucide.dev), bez fontów ikon; obsługa motywów potomnych.
 
 [BRAK: tabela Lighthouse – jak w README.md]
+
+## Zrzuty ekranu
+
+**Listing kategorii z filtrami**
+
+![Listing kategorii z filtrami i cenami netto](docs/screenshots/listing.webp)
+
+**Karta produktu**
+
+![Karta produktu z ceną netto, jednostką i terminem dostawy](docs/screenshots/product.webp)
+
+**Koszyk**
+
+![Koszyk z odliczaniem do godziny zamówień](docs/screenshots/cart.webp)
+
+**Kasa**
+
+![Kasa na jednej stronie z danymi firmy i adresami dostawy](docs/screenshots/checkout.webp)
+
+**Panel klienta B2B**
+
+![Panel klienta B2B z ostatnimi zamówieniami i ponownym zamówieniem](docs/screenshots/account-b2b.webp)
+
+**Telefon**
+
+![Menu, strona główna i karta produktu na telefonie](docs/screenshots/mobile.webp)
 
 ## Instalacja
 

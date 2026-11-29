@@ -9,7 +9,7 @@
 
 [Polski](README.pl.md)
 
-[BRAK: grafika otwierająca – strona główna B2C | B2B obok siebie, docs/screenshots/home-b2c-b2b.png]
+![The home page in the B2B view on a desktop and in the B2C view on a phone](docs/screenshots/home-b2c-b2b.webp)
 
 **Live demo:** [BRAK: https://demo.modules4presta.io po migracji]
 
@@ -53,7 +53,29 @@ After installation the store runs in B2C mode. Stores that upgrade m4p_core from
 
 ## Screenshots
 
-[BRAK: zrzuty – listing z filtrami, karta produktu, koszyk, kasa, panel klienta B2B, widok na telefonie]
+**Category listing with filters**
+
+![Category listing with filters and net prices](docs/screenshots/listing.webp)
+
+**Product page**
+
+![Product page with net price, unit and delivery date](docs/screenshots/product.webp)
+
+**Cart**
+
+![Cart with the order cut-off countdown](docs/screenshots/cart.webp)
+
+**Checkout**
+
+![One-page checkout with company data and delivery addresses](docs/screenshots/checkout.webp)
+
+**B2B customer account**
+
+![B2B customer account with recent orders and reorder buttons](docs/screenshots/account-b2b.webp)
+
+**Phone**
+
+![Menu, home page and product page on a phone](docs/screenshots/mobile.webp)
 
 ## Installation
 
