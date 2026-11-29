@@ -51,6 +51,8 @@ After installation the store runs in B2C mode. Stores that upgrade m4p_core from
 
 [BRAK: tabela Lighthouse – strona główna, listing, karta produktu, koszyk; telefon i komputer; Performance, Accessibility, Best Practices, SEO, LCP, CLS, TBT; data, adres, wersja motywu]
 
+The theme adds `noindex` to no page. The demo store keeps its sample catalogue out of search results with its own demo module; the measurements were taken with that switch off.
+
 ## Screenshots
 
 **Category listing with filters**

@@ -35,6 +35,8 @@ Po instalacji sklep działa w trybie B2C. Sklep, który aktualizuje m4p_core ze 
 
 [BRAK: tabela Lighthouse – jak w README.md]
 
+Motyw nie dodaje `noindex` do żadnej strony. Sklep demo ukrywa przed wyszukiwarkami swój przykładowy katalog własnym modułem demo; pomiary zrobiono z wyłączonym tym ustawieniem.
+
 ## Zrzuty ekranu
 
 **Listing kategorii z filtrami**
