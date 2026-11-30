@@ -11,15 +11,13 @@
 
 ![The home page in the B2B view on a desktop and in the B2C view on a phone](docs/screenshots/home-b2c-b2b.webp)
 
-**Live demo:** [BRAK: https://demo.modules4presta.io po migracji]
+**Live demo:** [demo.modules4presta.io](https://demo.modules4presta.io)
 
 | Access | Login | Password |
 |---|---|---|
-| B2C customer | [BRAK] | [BRAK] |
-| B2B customer (net prices) | [BRAK] | [BRAK] |
-| Back office, sandbox: [BRAK: adres panelu] | [BRAK] | [BRAK] |
-
-[BRAK: czy i jak często sandbox panelu wraca do stanu wyjściowego]
+| B2C customer | `klient@example.com` | `Demo-B2C-ba8d34` |
+| B2B customer (net prices) | `firma@example.com` | `Demo-B2B-0c75b5` |
+| [Back office](https://demo.modules4presta.io/admin19023u8918hwo1123), sandbox | `test@modules4presta.io` | `mnEDe8IuVwyDHJfgzcbXijL5qY0=` |
 
 ## Features
 
@@ -49,9 +47,31 @@ After installation the store runs in B2C mode. Stores that upgrade m4p_core from
 
 ## Performance
 
-[BRAK: tabela Lighthouse – strona główna, listing, karta produktu, koszyk; telefon i komputer; Performance, Accessibility, Best Practices, SEO, LCP, CLS, TBT; data, adres, wersja motywu]
+Lighthouse 13.5.0 on [demo.modules4presta.io](https://demo.modules4presta.io), theme 1.0.1, 30 November 2026. Median of three runs per page; the phone runs use Lighthouse's default mobile emulation with a throttled network and CPU.
 
-The theme adds `noindex` to no page. The demo store keeps its sample catalogue out of search results with its own demo module; the measurements were taken with that switch off.
+**Phone**
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Home | 93 | 100 | 100 | 100 | 3.1 s | 0 | 122 ms |
+| Category listing | 85 | 100 | 100 | 100* | 4.4 s | 0 | 20 ms |
+| Product page | 92 | 100 | 100 | 100* | 3.3 s | 0 | 40 ms |
+| Cart | 95 | 100 | 100 | 100* | 3.0 s | 0 | 22 ms |
+| Blog post | 91 | 100 | 100 | 100* | 3.5 s | 0 | 19 ms |
+
+**Desktop**
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Home | 99 | 100 | 100 | 100 | 0.8 s | 0.02 | 0 ms |
+| Category listing | 100 | 100 | 100 | 100* | 0.5 s | 0.01 | 0 ms |
+| Product page | 100 | 100 | 100 | 100* | 0.7 s | 0.01 | 0 ms |
+| Cart | 98 | 100 | 100 | 100* | 1.1 s | 0 | 0 ms |
+| Blog post | 98 | 100 | 100 | 100* | 1.0 s | 0 | 0 ms |
+
+\* Without the "Page is blocked from indexing" audit.
+
+The theme adds `noindex` to no page. The demo store keeps its sample catalogue out of search results with its own demo module, so the SEO scores above leave out the one audit that this switch fails.
 
 ## Screenshots
 
@@ -182,7 +202,7 @@ Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.m
 
 The theme is built and maintained by [Modules4Presta](https://modules4presta.io), part of Nice Code sp. z o.o. We publish free and paid PrestaShop modules and build B2B stores on PrestaShop.
 
-Need a B2B store ready to launch? [A complete store built on this theme]([BRAK: adres oferty gotowego sklepu B2B na modules4presta.io]) comes with its modules installed and configured.
+Need a B2B store ready to launch? [A complete store built on this theme](https://modules4presta.io/i/18-sklep-internetowy-b2b-prestashop) comes with its modules installed and configured.
 
 - Modules: [modules4presta.io](https://modules4presta.io)
 - Videos: [YouTube](https://www.youtube.com/@Modules4Presta-h2t)

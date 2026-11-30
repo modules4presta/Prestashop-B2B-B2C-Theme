@@ -6,13 +6,13 @@
 
 ![Strona główna w widoku B2B na komputerze i B2C na telefonie](docs/screenshots/home-b2c-b2b.webp)
 
-**Sklep demo:** [BRAK: https://demo.modules4presta.io po migracji]
+**Sklep demo:** [demo.modules4presta.io](https://demo.modules4presta.io)
 
 | Dostęp | Login | Hasło |
 |---|---|---|
-| Klient B2C | [BRAK] | [BRAK] |
-| Klient B2B (ceny netto) | [BRAK] | [BRAK] |
-| Panel, sandbox: [BRAK: adres panelu] | [BRAK] | [BRAK] |
+| Klient B2C | `klient@example.com` | `Demo-B2C-ba8d34` |
+| Klient B2B (ceny netto) | `firma@example.com` | `Demo-B2B-0c75b5` |
+| [Panel](https://demo.modules4presta.io/admin19023u8918hwo1123), sandbox | `test@modules4presta.io` | `mnEDe8IuVwyDHJfgzcbXijL5qY0=` |
 
 ## Tryby sprzedaży
 
@@ -33,9 +33,31 @@ Po instalacji sklep działa w trybie B2C. Sklep, który aktualizuje m4p_core ze 
 - Jeden H1 na stronę; animacje zatrzymują się przy `prefers-reduced-motion`.
 - Kolory, rozmiary i odstępy jako tokeny w jednym pliku `assets/css/custom/tokens.css`; ikony SVG z [Lucide](https://lucide.dev), bez fontów ikon; obsługa motywów potomnych.
 
-[BRAK: tabela Lighthouse – jak w README.md]
+Lighthouse 13.5.0 na [demo.modules4presta.io](https://demo.modules4presta.io), motyw 1.0.1, 30 listopada 2026. Mediana z trzech pomiarów każdej strony; pomiary na telefon w domyślnej emulacji Lighthouse ze spowolnioną siecią i procesorem.
 
-Motyw nie dodaje `noindex` do żadnej strony. Sklep demo ukrywa przed wyszukiwarkami swój przykładowy katalog własnym modułem demo; pomiary zrobiono z wyłączonym tym ustawieniem.
+**Telefon**
+
+| Strona | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Strona główna | 93 | 100 | 100 | 100 | 3,1 s | 0 | 122 ms |
+| Lista kategorii | 85 | 100 | 100 | 100* | 4,4 s | 0 | 20 ms |
+| Karta produktu | 92 | 100 | 100 | 100* | 3,3 s | 0 | 40 ms |
+| Koszyk | 95 | 100 | 100 | 100* | 3,0 s | 0 | 22 ms |
+| Wpis na blogu | 91 | 100 | 100 | 100* | 3,5 s | 0 | 19 ms |
+
+**Komputer**
+
+| Strona | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Strona główna | 99 | 100 | 100 | 100 | 0,8 s | 0,02 | 0 ms |
+| Lista kategorii | 100 | 100 | 100 | 100* | 0,5 s | 0,01 | 0 ms |
+| Karta produktu | 100 | 100 | 100 | 100* | 0,7 s | 0,01 | 0 ms |
+| Koszyk | 98 | 100 | 100 | 100* | 1,1 s | 0 | 0 ms |
+| Wpis na blogu | 98 | 100 | 100 | 100* | 1,0 s | 0 | 0 ms |
+
+\* Bez audytu „Strona zablokowana przed indeksowaniem”.
+
+Motyw nie dodaje `noindex` do żadnej strony. Sklep demo ukrywa przed wyszukiwarkami swój przykładowy katalog własnym modułem demo, dlatego wynik SEO powyżej pomija jedyny audyt, którego to ustawienie nie przechodzi.
 
 ## Zrzuty ekranu
 
@@ -94,4 +116,4 @@ Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](http
 
 ## Modules4Presta
 
-Motyw tworzy [Modules4Presta](https://modules4presta.io) (Nice Code sp. z o.o.): darmowe i płatne moduły PrestaShop oraz wdrożenia sklepów B2B na PrestaShop. [Gotowy sklep B2B na tym motywie]([BRAK: adres oferty]) ma zainstalowane i skonfigurowane moduły. Filmy: [YouTube](https://www.youtube.com/@Modules4Presta-h2t).
+Motyw tworzy [Modules4Presta](https://modules4presta.io) (Nice Code sp. z o.o.): darmowe i płatne moduły PrestaShop oraz wdrożenia sklepów B2B na PrestaShop. [Gotowy sklep B2B na tym motywie](https://modules4presta.io/i/18-sklep-internetowy-b2b-prestashop) ma zainstalowane i skonfigurowane moduły. Filmy: [YouTube](https://www.youtube.com/@Modules4Presta-h2t).
