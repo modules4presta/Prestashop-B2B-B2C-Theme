@@ -67,10 +67,9 @@
 {/block}
 
 {block name='stylesheets'}
-  {* Preload the variable fonts (each covers ALL weights via the wght axis) so the
-     swap repaint happens early — the home LCP element is TEXT, so LCP ≈ font
-     arrival. latin + latin-ext (Polish diacritics live in latin-ext). *}
-  {foreach ['onest-var-latin','onest-var-latin-ext','sora-var-latin','sora-var-latin-ext'] as $f}
+  {* One variable file per family (all weights, latin + latin-ext with the Polish letters), preloaded so the
+     swap repaint happens early. *}
+  {foreach ['onest-var-latin-pl','sora-var-latin-pl'] as $f}
     <link rel="preload" href="{$urls.theme_assets}fonts/vendor/{$f}.woff2" as="font" type="font/woff2" crossorigin>
   {/foreach}
 

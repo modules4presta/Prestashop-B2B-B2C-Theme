@@ -128,14 +128,14 @@ A theme with the same name cannot be uploaded again, and the active theme cannot
 3. Update a module by uploading its release zip in **Modules › Module Manager › Upload a module**; PrestaShop runs its upgrade.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 1.0.0
+### Modules in release 1.0.1
 
 | Module | Version | Module | Version |
 |---|---|---|---|
-| m4p_core | 1.26.0 | m4p_homecategories | 2.0.4 |
-| m4p_megamenu | 2.2.0 | m4p_dealofday | 1.1.1 |
+| m4p_core | 1.26.2 | m4p_homecategories | 2.0.4 |
+| m4p_megamenu | 2.2.1 | m4p_dealofday | 1.1.1 |
 | m4p_searchsuggest | 1.0.0 | m4p_homebanner | 2.0.0 |
-| m4p_heroslider | 1.2.0 | m4p_homebrands | 2.0.0 |
+| m4p_heroslider | 1.2.2 | m4p_homebrands | 2.0.0 |
 | m4p_homeintro | 1.2.0 | m4p_homeabout | 1.2.0 |
 | m4p_homefeatures | 2.0.0 | m4p_blog | 1.3.0 |
 | m4p_contactwidget | 3.5.0 | m4p_cookies | 1.2.0 |

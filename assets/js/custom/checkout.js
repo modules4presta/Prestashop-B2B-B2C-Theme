@@ -795,13 +795,11 @@ function m4pOrderMessage(textarea) {
     }
 
     function runOpcSaveThen(form, nativeSubmitFn) {
-        console.log('[OPC-INTERCEPT] running OPC save before payment submit, form action=', form.getAttribute('action'));
         fetch(opcForm.action, {
             method: 'POST',
             body: buildOpcFormData(),
             credentials: 'same-origin'
         }).then(function(resp) {
-            console.log('[OPC-INTERCEPT] OPC save response status=', resp.status, 'redirected=', resp.redirected);
             form.dataset.opcSaved = '1';
             nativeSubmitFn.call(form);
         }).catch(function(err) {
@@ -902,8 +900,6 @@ function m4pOrderMessage(textarea) {
         }
         return nativeFormSubmit.apply(this, arguments);
     };
-
-    console.log('[OPC-INTERCEPT] payment form intercept armed');
 
     // Live revalidation — on every change/input in the checkout, recheck and enable/disable the button.
     document.addEventListener('change', updateButtonStateLive, true);

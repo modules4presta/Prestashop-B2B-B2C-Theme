@@ -1,5 +1,5 @@
 /**
- * Applies the stylesheets parked in <noscript id="m4p-deferred-css"> once the first frame is painted, in
+ * Applies the stylesheets parked in <noscript id="m4p-deferred-css"> once the first frame with content is painted, in
  * the noscript's place so the cascade order stays. The inlined critical CSS styles the first screen.
  * Transitions stay off (critical-root.css) until the stylesheets have been applied for a frame, or every
  * colour the critical CSS leaves out would animate in.
@@ -40,7 +40,25 @@
     }
   }
 
-  window.requestAnimationFrame(function () {
+  var applied = false;
+
+  function applyOnce() {
+    if (applied) { return; }
+    applied = true;
     window.setTimeout(apply, 0);
-  });
+  }
+
+  // The first Largest Contentful Paint candidate marks the first frame with content: a frame painted earlier may
+  // hold no text or image yet, and stylesheets requested before it would count towards the LCP of the page.
+  var types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;
+  if (types && types.indexOf('largest-contentful-paint') !== -1) {
+    var observer = new PerformanceObserver(function () {
+      observer.disconnect();
+      applyOnce();
+    });
+    observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    window.setTimeout(applyOnce, 3000);
+  } else {
+    window.requestAnimationFrame(applyOnce);
+  }
 })();

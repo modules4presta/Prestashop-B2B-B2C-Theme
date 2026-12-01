@@ -3,6 +3,22 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-30
+
+### Changed
+
+- Fonts: one variable file per family (Sora, Onest) with latin and latin-ext, two preloads instead of four.
+- The visitor cart and the blog pages (post, list, author, category) inline their own critical CSS and load the full
+  stylesheets after the first paint; a logged-in customer gets blocking stylesheets there.
+- The deferred stylesheets are applied after the first frame with content (the first Largest Contentful Paint
+  candidate).
+- The category header photo comes with `srcset`, `sizes`, `width` and `height` (needs m4p_core 1.26.2).
+- The release zip bundles m4p_core 1.26.2 and m4p_heroslider 1.2.2, whose slider script starts after the page load.
+
+### Removed
+
+- The static font files per weight; the variable files cover every weight.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

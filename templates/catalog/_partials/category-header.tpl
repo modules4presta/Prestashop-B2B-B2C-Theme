@@ -12,7 +12,15 @@
     {$catHero = $catView.hero|default:''}
     <div class="category-head{if $catHero} category-head--photo{/if}">
       {if $catHero}
-        <img class="category-head__img" src="{$catHero}" alt="" fetchpriority="high">
+        {$catImg = $catView.hero_image|default:[]}
+        {if $catImg}
+          {* The photo covers a box at least 300 px tall, so on phones it is drawn wider than the screen. *}
+          <img class="category-head__img" src="{$catImg.src|escape:'html':'UTF-8'}" srcset="{$catImg.srcset|escape:'html':'UTF-8'}"
+               sizes="(min-width: 1360px) 1320px, max(100vw, {(300 * $catImg.width / $catImg.height)|string_format:'%d'}px)"
+               width="{$catImg.width|intval}" height="{$catImg.height|intval}" alt="" fetchpriority="high">
+        {else}
+          <img class="category-head__img" src="{$catHero}" alt="" fetchpriority="high">
+        {/if}
       {/if}
       <div class="category-head__text">
         <h1 class="category-head__title">{$category.name}</h1>
