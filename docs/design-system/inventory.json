@@ -1,0 +1,3084 @@
+[
+ {
+  "group": "buttons",
+  "name": "Button – primary",
+  "selectors": [
+   {
+    "sel": ".btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 1
+   },
+   {
+    "sel": ".btn-sm",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 21
+   },
+   {
+    "sel": ".btn-lg",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 27
+   },
+   {
+    "sel": ".btn.btn-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 30
+   },
+   {
+    "sel": ".btn (m4p_b2b re-skin: border-radius 0.5rem, font-weight 600)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 67
+   },
+   {
+    "sel": ".btn-primary:hover … { color: #fff !important }",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 176
+   }
+  ],
+  "wrapper": "none (Bootstrap .btn base comes from theme.css, buttons.css only sets --bs-btn-* variables)",
+  "html": "<button class=\"btn btn-primary\" type=\"button\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-shopping-cart\"></use></svg>Dodaj do koszyka</button>\n<button class=\"btn btn-primary btn-sm\" type=\"button\">Dodaj</button>\n<button class=\"btn btn-primary btn-lg\" type=\"button\">Złóż zamówienie</button>\n<button class=\"btn btn-primary\" type=\"button\" disabled>Niedostępne</button>",
+  "variants": "default | .btn-sm | .btn-lg | disabled",
+  "sizes": "min-height var(--control-h) = 48px (<768) / 52px (>=768); .btn-sm min-height var(--control-h-sm) 40px; padding-x var(--spacing-6) (sm var(--spacing-4), lg var(--spacing-8)); padding-y 0; gap 10px; border 1.5px; font var(--fs-16) (sm var(--fs-15)) var(--fw-semibold), line-height var(--lh-tight); radius declared var(--r-sm) 4px via --bs-btn-border-radius, RENDERED 0.5rem (8px) because m4p_b2b.css `.btn{border-radius:.5rem}` loads later with equal specificity",
+  "tokens": "bg var(--accent); hover var(--accent-hover); active var(--accent-dark); text var(--white); focus shadow var(--focus-ring); disabled opacity 0.5",
+  "states_present": [
+   "hover",
+   "active",
+   "disabled",
+   "focus-visible (box-shadow --focus-ring + global :focus-visible outline 2px --accent)"
+  ],
+  "states_missing": [
+   "loading (no theme style; qty-input.tpl carries a Bootstrap .spinner-border only)"
+  ],
+  "duplicates": [
+   {
+    "sel": ".product-miniature .product-miniature__add",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 414,
+    "diff": "height var(--tap) 44px, padding 0 var(--spacing-2), r-sm (wins over m4p_b2b), fs-14, no own active/disabled"
+   },
+   {
+    "sel": "#product .product__add-to-cart-button.btn-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 737,
+    "diff": "height var(--spacing-13) 52px fixed (not --control-h), r-sm !important, border none, font-family literal 'Sora', shadow-sm, hover translateY(-1px)"
+   },
+   {
+    "sel": "#product .btn-login-to-see",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 469,
+    "diff": "height var(--spacing-12) 48px fixed, padding 0 22px, r-sm, no border"
+   },
+   {
+    "sel": ".hd-btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 24,
+    "diff": "min-height var(--tap) 44px, padding 0 18px, 1px border, r-md 6px, fs-14, hover --accent-dark"
+   },
+   {
+    "sel": ".m4p-mp__add",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 221,
+    "diff": "min-height 36px literal, 1px border, r-md, font 13.5px"
+   },
+   {
+    "sel": ".m4p-ss__add",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 453,
+    "diff": "min-height var(--spacing-8) 32px, 1px border, r-md, in-cart state accent-wash"
+   },
+   {
+    "sel": ".slider-cta",
+    "file": "themes/m4p_theme/assets/css/custom/layout/image-slider.css",
+    "line": 63,
+    "diff": "padding var(--spacing-3) var(--spacing-6) (no height token), 1px border, r-sm, fs-14, hover white bg + black border + translateX(3px); ps_imageslider, not on the home page now"
+   },
+   {
+    "sel": ":is(#checkout,…) .one-page-checkout .opc-cta / .checkout-step .btn-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 368,
+    "diff": "border-radius var(--spacing-3) 12px (spacing token used as radius), padding 14px 26px, fs-14"
+   },
+   {
+    "sel": "#authentication … .page-content button[type=\"submit\"].btn-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/auth.css",
+    "line": 225,
+    "diff": "full width, min height var(--control-h), fs-15"
+   },
+   {
+    "sel": "#open_add_products_from_file.btn",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 122,
+    "diff": "graphite #1f2937 (--m4p-ink), radius .5rem, padding .62rem 1.3rem, hover translateY(-1px) – not theme colours"
+   },
+   {
+    "sel": ".cart-detailed-actions .btn-primary",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 540,
+    "diff": "m4p_b2b cart CTA override"
+   },
+   {
+    "sel": ".m4p-cookies__btn--primary",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 190,
+    "diff": "module palette #232f3e, radius 10px, min-width 150px, padding 11px 24px, fw 700"
+   },
+   {
+    "sel": "#cart .btn-secondary.h-100 (promo submit)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 599,
+    "diff": "secondary class painted as primary (accent !important), radius var(--spacing-2) 8px !important"
+   }
+  ]
+ },
+ {
+  "group": "buttons",
+  "name": "Button – secondary / outline",
+  "selectors": [
+   {
+    "sel": ".btn.btn-outline-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 45
+   },
+   {
+    "sel": ".btn.btn-secondary, .btn.btn-outline-secondary, .btn.btn-ghost",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 61
+   },
+   {
+    "sel": ".btn-outline-primary (graphite vars, lose to the theme two-class rule)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 57
+   },
+   {
+    "sel": ".btn-secondary:hover / .btn-outline-*:hover { color:#fff !important }",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 183
+   }
+  ],
+  "wrapper": "none (theme.css required for the .btn base)",
+  "html": "<a class=\"btn btn-outline-primary\" href=\"#\">Zaloguj się</a>\n<button class=\"btn btn-secondary\" type=\"button\">Anuluj</button>\n<button class=\"btn btn-outline-primary btn-sm\" type=\"button\">Pomocna</button>",
+  "variants": "outline-primary (accent border, fills --accent on hover) | secondary = outline-secondary = ghost (--text border, fills --text on hover)",
+  "sizes": "same box as primary: min-height var(--control-h) / var(--control-h-sm); border 1.5px; rendered radius 0.5rem (m4p_b2b.css)",
+  "tokens": "outline-primary: text/border var(--accent), hover bg var(--accent) text var(--white), active var(--accent-hover). secondary: text/border var(--text), hover bg var(--text), disabled text var(--text-2) border var(--border)",
+  "states_present": [
+   "hover",
+   "active",
+   "disabled",
+   "focus-visible"
+  ],
+  "states_missing": [
+   "loading"
+  ],
+  "duplicates": [
+   {
+    "sel": ".module-products__buttons .btn, .btn-outline-primary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home.css",
+    "line": 259,
+    "diff": "height var(--spacing-11) 44px fixed, padding 0 26px, border 1px (not 1.5), r-sm, fs-14, hover adds shadow-md"
+   },
+   {
+    "sel": "#product .btn-wishlist",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 1220,
+    "diff": "height var(--spacing-13) 52px, border 1.5px var(--border) (not --text/--accent), r-sm, fs-13, hover accent"
+   },
+   {
+    "sel": ".hd a.hd-btn--ghost",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 34,
+    "diff": "44px, 1px accent border, r-md, hover bg --accent-wash (not filled)"
+   },
+   {
+    "sel": ".btn-continue-shopping",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 73,
+    "diff": "white bg, 1px #e7e9ec border, radius .5rem, padding .62rem 1.15rem, graphite text, Material icon"
+   },
+   {
+    "sel": ".m4p-cookies__btn--secondary",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 202,
+    "diff": "border #ddd, radius 10px, hover #f6f6f6 – module palette"
+   }
+  ]
+ },
+ {
+  "group": "buttons",
+  "name": "Button – ghost / text / link button",
+  "selectors": [
+   {
+    "sel": ".btn.btn-link",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 102
+   },
+   {
+    "sel": ".ps-facetedsearch .search-filters__clear-all",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 68
+   },
+   {
+    "sel": ".dw-back",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 323
+   }
+  ],
+  "wrapper": ".btn-link: none; .search-filters__clear-all needs .ps-facetedsearch ancestor",
+  "html": "<button class=\"btn btn-link\" type=\"button\">Pokaż więcej</button>\n<div class=\"ps-facetedsearch\"><button class=\"search-filters__clear-all\" type=\"button\">Wyczyść wszystko</button></div>",
+  "variants": ".btn-link (accent text, padding-x 0, min-height auto) | .btn-tertiary (Bootstrap only, unthemed: body-bg fill, used by facets clear-all, account-menu__back, sort dropdown) | .btn-ghost is an alias of .btn-secondary, not a text button",
+  "sizes": ".btn-link: min-height auto, padding-x 0, font fs-16 semibold; clear-all: fs-12 semibold, no padding",
+  "tokens": "var(--accent), hover var(--accent-hover)",
+  "states_present": [
+   "hover"
+  ],
+  "states_missing": [
+   "focus-visible specific style (only the global outline)",
+   "underline on hover",
+   "disabled",
+   "active"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-cookies__btn--ghost",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 214,
+    "diff": "muted #5a5a6a, underline on hover, padding 10px 16px"
+   },
+   {
+    "sel": ".m4p-ss__h button (Wyczyść)",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 227,
+    "diff": "searchsuggest group header text button"
+   },
+   {
+    "sel": ".m4p-reorder__more",
+    "file": "modules/m4p_homeintro/views/css/front.css",
+    "line": 34,
+    "diff": "underlined text button, module defaults"
+   }
+  ]
+ },
+ {
+  "group": "buttons",
+  "name": "Button – danger",
+  "selectors": [
+   {
+    "sel": ".btn-danger:hover … color #fff !important (only hover text)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 190
+   }
+  ],
+  "wrapper": "none",
+  "html": "<button class=\"btn btn-danger\" type=\"button\">Usuń</button>",
+  "variants": "GAP: the theme defines no danger variant. .btn-danger falls back to Bootstrap theme.css (#ff4657 bg, black text) and is used only in the m4p_megamenu admin template. Destructive actions are icon buttons with a red hover (see duplicates).",
+  "sizes": "as .btn",
+  "tokens": "available tokens not used by any button: --danger, --danger-strong, --danger-rgb, --danger-border, --danger-light",
+  "states_present": [
+   "hover (Bootstrap values)"
+  ],
+  "states_missing": [
+   "themed colours",
+   "focus",
+   "disabled"
+  ],
+  "duplicates": [
+   {
+    "sel": ".wishlist-products-container .wishlist-button-add:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 341,
+    "diff": "remove button: color --danger-strong, border --danger-border on hover"
+   },
+   {
+    "sel": ".remove-from-cart",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 522,
+    "diff": "cart remove link, m4p_b2b palette"
+   }
+  ]
+ },
+ {
+  "group": "buttons",
+  "name": "Button – icon only",
+  "selectors": [
+   {
+    "sel": ".rail-controls__button",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 31
+   }
+  ],
+  "wrapper": "none (.rail-controls wraps a pair)",
+  "html": "<div class=\"rail-controls\">\n  <button class=\"rail-controls__button\" type=\"button\" aria-label=\"Poprzednie produkty\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-left\"></use></svg></button>\n  <button class=\"rail-controls__button\" type=\"button\" aria-label=\"Następne produkty\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-right\"></use></svg></button>\n</div>",
+  "variants": "one look in the theme sections; many local variants (see duplicates)",
+  "sizes": "var(--tap) 44px square, border 1px var(--border), radius var(--r-sm), bg var(--surface)",
+  "tokens": "text var(--text); hover border+text var(--accent); disabled opacity 0.4",
+  "states_present": [
+   "hover",
+   "disabled",
+   "focus-visible (global outline)"
+  ],
+  "states_missing": [
+   "active",
+   "is-hidden"
+  ],
+  "duplicates": [
+   {
+    "sel": ".products-carousel__arrow",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home.css",
+    "line": 223,
+    "diff": "36px (--spacing-9) CIRCLE (50%), shadow-sm, hover fills --accent"
+   },
+   {
+    "sel": ".listing-toolbar__view-btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 200,
+    "diff": "40px (--spacing-10), r-md, border --gray-border, icon --gray, .is-active fills --surface-dark"
+   },
+   {
+    "sel": ".listing-toolbar__filter-btn (also .btn .btn-outline-primary)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 224,
+    "diff": "declared 40x40 r-md, but .btn min-height var(--control-h) makes it 40x48/52 and m4p_b2b .btn radius 8px wins (equal specificity, later)"
+   },
+   {
+    "sel": ".hd-tool",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 65,
+    "diff": "header tool: min-height var(--spacing-14) 56px, no border, r-md, hover --carousel-bg (.hd scope)"
+   },
+   {
+    "sel": ".hd-burger (<=719px)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 186,
+    "diff": "var(--tap) square, r-md, no border"
+   },
+   {
+    "sel": ".hd-pp-x (<=719px)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 205,
+    "diff": "40px, r-md, no border"
+   },
+   {
+    "sel": ".m4p-ss__clear",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 104,
+    "diff": "36px, r-md, no border"
+   },
+   {
+    "sel": ".product-miniature .wishlist-button-add",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 79,
+    "diff": "32px CIRCLE, glass bg rgba(white,.9) + blur, reveal on card hover"
+   },
+   {
+    "sel": ".wishlist-button-add.wishlist-button-product",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 126,
+    "diff": "40px CIRCLE, product page"
+   },
+   {
+    "sel": ".wishlist-products-container .wishlist-button-add",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 327,
+    "diff": "36px CIRCLE remove button"
+   },
+   {
+    "sel": ".wishlist-products-container .product-miniature .wishlist-button-add--remove",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 350,
+    "diff": "32px CIRCLE"
+   },
+   {
+    "sel": "#product .product__zoom",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 103,
+    "diff": "40px CIRCLE, white, shadow rgba(0,0,0,.1) literal"
+   },
+   {
+    "sel": ".product-images-modal .btn-close",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 215,
+    "diff": "46px CIRCLE (42px <=767)"
+   },
+   {
+    "sel": ".m4p-popup__close (module front.css)",
+    "file": "modules/m4p_advancedpopup/views/css/front.css",
+    "line": 39,
+    "diff": "40px CIRCLE (border-radius 50%); theme popup.css restyles colours but keeps the radius"
+   },
+   {
+    "sel": ".m4p-about__toggle (module)",
+    "file": "modules/m4p_homeabout/views/css/front.css",
+    "line": 30,
+    "diff": "44px CIRCLE play/pause; theme home-about.css does not reset the radius"
+   },
+   {
+    "sel": ".m4p-contact-widget__close",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 193,
+    "diff": "36px, r-md via --m4p-cw-radius-sm"
+   }
+  ]
+ },
+ {
+  "group": "buttons",
+  "name": "Button – on photo / dark band",
+  "selectors": [
+   {
+    "sel": ".m4p-hero__cta.btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 94
+   },
+   {
+    "sel": ".m4p-hero__cta--secondary.btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 107
+   },
+   {
+    "sel": ".m4p-hero .btn:focus-visible",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 113
+   },
+   {
+    "sel": ".m4p-hf__cta.btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-onboarding.css",
+    "line": 30
+   },
+   {
+    "sel": ".m4p-hb__cta.btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-banners.css",
+    "line": 86
+   },
+   {
+    "sel": ".btn.btn-dark-ghost (unused in templates)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 90
+   },
+   {
+    "sel": ".btn.btn-light (unused in templates)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 78
+   }
+  ],
+  "wrapper": ".m4p-hero (dark bg #1c1c1a from m4p_heroslider front.css) for the focus ring; any dark band (.section--dark / --surface-dark) for display",
+  "html": "<section class=\"m4p-hero\" style=\"padding:32px\">\n  <div class=\"m4p-hero__actions\">\n    <a class=\"m4p-hero__cta btn btn-lg\" href=\"#\">Zobacz ofertę</a>\n    <a class=\"m4p-hero__cta m4p-hero__cta--secondary btn btn-lg\" href=\"#\">Załóż konto</a>\n  </div>\n</section>\n<div class=\"section--dark\" style=\"padding:32px\"><a class=\"btn btn-dark-ghost\" href=\"#\">Dark ghost</a> <a class=\"btn btn-light\" href=\"#\">Light</a></div>",
+  "variants": "signal CTA (.m4p-hero__cta, .m4p-hf__cta) | outline white 0.7 (.m4p-hero__cta--secondary) | white solid (.m4p-hb__cta) | .btn-dark-ghost | .btn-light",
+  "sizes": ".btn-lg: min-height var(--control-h), padding-x var(--spacing-8); border 1.5px; radius rendered 8px (m4p_b2b .btn) although the slider arrows next to it use var(--r-sm)",
+  "tokens": "hero CTA bg/border var(--signal), text var(--text), hover var(--white); secondary border rgba(var(--white-rgb),0.7) text var(--white); hf CTA hover var(--signal-wash); focus outline 2px var(--signal) offset 3px",
+  "states_present": [
+   "hover",
+   "focus-visible (signal outline)"
+  ],
+  "states_missing": [
+   "active",
+   "disabled",
+   "hover for .m4p-hero__cta--secondary (inherits the signal→white hover of .m4p-hero__cta)"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "buttons",
+  "name": "Link styles",
+  "selectors": [
+   {
+    "sel": "a",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 58
+   },
+   {
+    "sel": "a (m4p_b2b: color var(--m4p-ink) #1f2937)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 33
+   },
+   {
+    "sel": ".link-arrow",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 137
+   },
+   {
+    "sel": ".product-section__all, .home-tabs__all",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 73
+   }
+  ],
+  "wrapper": "none",
+  "html": "<p>Tekst z <a href=\"#\">linkiem</a>.</p>\n<a class=\"product-section__all\" href=\"#\">Zobacz wszystkie <svg class=\"m4p-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-right\"></use></svg></a>\n<a class=\"link-arrow\" href=\"#\">Więcej</a>",
+  "variants": "plain a | \"see all\" underlined link (.product-section__all, .home-tabs__all, .m4p-deal__all) | .link-arrow | in-content underlined (.doc__content a:not(.btn))",
+  "sizes": ".product-section__all min-height var(--tap), underline 1px offset 3px; .link-arrow fs-15 semibold",
+  "tokens": "globals: var(--accent) / hover var(--accent-hover), BUT m4p_b2b.css `a{color:#1f2937}` loads later with equal specificity, so plain links render graphite, not accent",
+  "states_present": [
+   "hover"
+  ],
+  "states_missing": [
+   "visited",
+   "focus-visible specific style",
+   "underline convention is inconsistent"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-deal__all",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-deal.css",
+    "line": 12,
+    "diff": "same as .product-section__all, repeated"
+   },
+   {
+    "sel": ".m4p-mega__all",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 118,
+    "diff": "accent !important, display font fs-18, underline only on hover"
+   },
+   {
+    "sel": ".m4p-hb__tile-link",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-banners.css",
+    "line": 124,
+    "diff": "accent, no underline, min-height --tap"
+   },
+   {
+    "sel": ".doc__content a:not(.btn)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/doc.css",
+    "line": 112,
+    "diff": "underline 1px"
+   },
+   {
+    "sel": ".m4p-popup__note a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 98,
+    "diff": "underline offset 3px semibold"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Text input",
+  "selectors": [
+   {
+    "sel": ".form-control, .form-select",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 1
+   },
+   {
+    "sel": ".form-control::placeholder",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 15
+   },
+   {
+    "sel": ".form-control:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 17
+   },
+   {
+    "sel": ".form-control:focus",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 20
+   },
+   {
+    "sel": ".form-control, .form-select (m4p_b2b: radius .5rem, border #e7e9ec, graphite focus)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 362
+   }
+  ],
+  "wrapper": "none",
+  "html": "<div class=\"mb-3\">\n  <label class=\"form-label\" for=\"ds-email\">E-mail</label>\n  <input class=\"form-control\" id=\"ds-email\" type=\"email\" placeholder=\"jan@firma.pl\">\n  <p class=\"form-text\">Na ten adres wyślemy potwierdzenie.</p>\n</div>",
+  "variants": "default | .is-invalid / .has-error | placeholder",
+  "sizes": "min-height var(--control-h) 48/52px; padding 0 var(--spacing-4); border 1px; font var(--fs-16); radius declared var(--r-sm), rendered 0.5rem (m4p_b2b.css later, equal specificity)",
+  "tokens": "bg var(--surface); border var(--gray-border) → rendered #e7e9ec (--m4p-line); hover var(--gray); focus border var(--accent) + var(--focus-ring) → rendered graphite #1f2937 + rgba(31,41,55,.12) from m4p_b2b; placeholder var(--text-placeholder)",
+  "states_present": [
+   "hover",
+   "focus",
+   "error (.is-invalid, .has-error)"
+  ],
+  "states_missing": [
+   "disabled/readonly (Bootstrap default)",
+   "valid/success",
+   "focus-visible distinct from focus"
+  ],
+  "duplicates": [
+   {
+    "sel": ".newsletter__input.form-control",
+    "file": "themes/m4p_theme/assets/css/custom/layout/newsletter.css",
+    "line": 59,
+    "diff": "height var(--control-h), border var(--border), r-sm (beats m4p_b2b)"
+   },
+   {
+    "sel": ".m4p-contact-widget__input.form-control",
+    "file": "themes/m4p_theme/assets/css/custom/layout/contact-widget.css",
+    "line": 33,
+    "diff": "height var(--tap) 44px, min-height 0, fs-15"
+   },
+   {
+    "sel": ":is(#cart,#checkout,…) .block-promo .form-control",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 677,
+    "diff": "height var(--input-height, 48px) !important (undefined token, literal fallback), border none inside a radius-8px input-group"
+   },
+   {
+    "sel": ".ps-facetedsearch .search-filters__price-input",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 331,
+    "diff": "price range box, r-sm"
+   },
+   {
+    "sel": ".m4p-ss__input",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 74,
+    "diff": "borderless input inside the search form"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Password field",
+  "selectors": [
+   {
+    "sel": ".m4p-password",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 3
+   },
+   {
+    "sel": ".m4p-password__input",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 8
+   },
+   {
+    "sel": ".m4p-password__toggle",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 13
+   },
+   {
+    "sel": ".m4p-password__toggle:is(:hover, [aria-pressed=\"true\"])",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 31
+   },
+   {
+    "sel": ".m4p-password-meter",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 48
+   },
+   {
+    "sel": ".m4p-password-meter__bars",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 55
+   },
+   {
+    "sel": ".m4p-password-meter__text",
+    "file": "themes/m4p_theme/assets/css/custom/layout/password-field.css",
+    "line": 80
+   }
+  ],
+  "wrapper": "none. Text input followed by the toggle: <div class=\"m4p-password\"><input class=\"form-control m4p-password__input\" type=\"password\"><button type=\"button\" class=\"m4p-password__toggle\" data-ps-action=\"toggle-password\" data-text-show data-text-hide aria-label aria-controls aria-pressed=\"false\"><svg eye 18></button></div>. The button must stay right after the input (src/js/visible-password.ts toggles its previous sibling). Rendered by _partials/form-fields.tpl for every password field.",
+  "html": "<div class=\"mb-3\" style=\"max-width:430px\">\n  <label class=\"form-label\" for=\"ds-pw\">Hasło</label>\n  <div class=\"m4p-password\"><input class=\"form-control m4p-password__input\" id=\"ds-pw\" type=\"password\" value=\"sekret123\"><button type=\"button\" class=\"m4p-password__toggle\" aria-label=\"Pokaż hasło\" aria-pressed=\"false\" aria-controls=\"ds-pw\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-eye\"></use></svg></button></div>\n</div>",
+  "variants": "current password (login) | new password (registration, identity): strength meter .m4p-password-meter under the field, data-level 0 empty, 1 too short, 2 below the shop's minimum score, 3 good, 4 strong",
+  "sizes": "input from Text input (var(--control-h)); padding-right var(--control-h-sm) + var(--spacing-2); toggle var(--control-h-sm) 40×40, var(--spacing-1) from the right edge, centred vertically, radius var(--r-sm); eye icon 18 px; meter: 4 bars var(--spacing-1) high, gap var(--spacing-1), radius var(--r-xs), var(--spacing-2) under the input; help line fs-13",
+  "tokens": "toggle var(--text-2), hover and pressed var(--accent); focus ring 2px var(--accent); transition var(--duration); meter bars var(--border-soft), level 1 var(--danger-strong), 2 var(--signal), 3–4 var(--success); help line var(--text-2)",
+  "states_present": [
+   "hover",
+   "pressed (aria-pressed=true, password shown, label Hide password)",
+   "focus-visible",
+   "invalid (Bootstrap validation icon hidden, border keeps the state)",
+   "strength levels 0–4 (data-level on .m4p-password-meter, text from data-text-<level>; templates/components/password-policy-template.tpl, src/js/components/usePasswordPolicy.ts)"
+  ],
+  "states_missing": [
+   "disabled"
+  ],
+  "duplicates": [
+   {
+    "sel": "#password .page-content .input-group .btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/auth.css",
+    "line": 124,
+    "diff": "customer/password-new.tpl keeps its own input-group markup (44 px button, --r-md); moves to .m4p-password with section 5"
+   }
+  ],
+  "notes": "Used on the login form, registration, identity and checkout (every password field from form-fields.tpl)."
+ },
+ {
+  "group": "forms",
+  "name": "Search field (header search + suggestions)",
+  "selectors": [
+   {
+    "sel": ".m4p-ss",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 8
+   },
+   {
+    "sel": ".m4p-ss__form",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 50
+   },
+   {
+    "sel": ".m4p-ss__form:focus-within",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 61
+   },
+   {
+    "sel": ".m4p-ss__input",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 74
+   },
+   {
+    "sel": ".m4p-ss__go",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 121
+   },
+   {
+    "sel": ".m4p-ss__list",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 149
+   },
+   {
+    "sel": ".m4p-ss__q",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 241
+   },
+   {
+    "sel": ".m4p-ss__p",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 299
+   },
+   {
+    "sel": ".m4p-ss__chips a",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 280
+   },
+   {
+    "sel": ".m4p-ss .m4p-ss__all",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 490
+   },
+   {
+    "sel": ".m4p-ss__none",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 511
+   },
+   {
+    "sel": ".hd-srch",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 62
+   }
+  ],
+  "wrapper": ".m4p-ss (module root; reads theme tokens with fallbacks). In the shop it sits in .hd .hd-srch; the dropdown is absolute below the form – give the demo container position:relative and room below. Remove [hidden] from .m4p-ss__list to show it.",
+  "html": "<div class=\"m4p-ss\" style=\"max-width:720px\">\n  <form class=\"m4p-ss__form\" role=\"search\" action=\"#\">\n    <label class=\"m4p-ss__label\" for=\"ds-q\"><svg class=\"m4p-icon\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-search\"></use></svg><span class=\"m4p-ss__sr\">Szukaj produktów</span></label>\n    <input class=\"m4p-ss__input\" id=\"ds-q\" type=\"search\" value=\"mąka\" role=\"combobox\" aria-expanded=\"true\" placeholder=\"Szukaj po nazwie lub indeksie\">\n    <button class=\"m4p-ss__clear\" type=\"button\" aria-label=\"Wyczyść\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button>\n    <button class=\"m4p-ss__go\" type=\"submit\">Szukaj</button>\n  </form>\n  <div class=\"m4p-ss__list\" role=\"listbox\">\n    <div class=\"m4p-ss__col\"><div class=\"m4p-ss__g\" role=\"group\"><p class=\"m4p-ss__h\"><span>Szukaj w kategorii</span></p>\n      <a class=\"m4p-ss__q is-active\" role=\"option\" href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-search\"></use></svg><span><b>mąka</b> w: Mąki</span><small>(12)</small></a></div></div>\n    <div class=\"m4p-ss__col\"><div class=\"m4p-ss__g\" role=\"group\"><p class=\"m4p-ss__h\"><span>Produkty</span></p><ul>\n      <li class=\"m4p-ss__p\" role=\"option\"><span class=\"m4p-ss__i\"><span aria-hidden=\"true\">M</span></span><a class=\"m4p-ss__a\" href=\"#\"><span class=\"m4p-ss__n\"><mark>Mąka</mark> pszenna typ 650</span><span class=\"m4p-ss__m\"><span class=\"m4p-ss__ref\">MK-650</span> | 25 kg</span></a>\n        <span class=\"m4p-ss__pr\"><b>89,00 zł</b> <small>/ worek</small></span>\n        <div class=\"m4p-ss__qa\"><span class=\"m4p-ss__qty\"><button type=\"button\" aria-label=\"Mniej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button><input type=\"text\" value=\"1\" aria-label=\"Ilość\"><button type=\"button\" aria-label=\"Więcej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button></span><button class=\"m4p-ss__add\" type=\"button\">Dodaj</button></div></li>\n    </ul></div><a class=\"m4p-ss__all\" role=\"option\" href=\"#\">Pokaż wszystkie wyniki (24)<svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-chevron-right\"></use></svg></a></div>\n  </div>\n</div>",
+  "variants": "empty-query panel (popular phrases, recent chips, ordered products) | results (categories + products + \"all\") | no results (.m4p-ss__none) | guest row (.m4p-ss__login) | added (.m4p-ss__p.is-added)",
+  "sizes": "form height var(--spacing-12) 48px fixed (input family is var(--control-h) 52px on >=768); radius var(--r-md); submit inset 4px, radius var(--r-sm); dropdown radius var(--r-lg), padding var(--spacing-2), width min(980px, 100vw-64px), columns 300px / 1fr; chips 34px r-md; qty 32px; add 32px; \"all\" row 44px",
+  "tokens": "form border var(--border) → focus var(--accent) + 1px ring; submit var(--accent) hover var(--accent-dark); list shadow literal 0 4px 8px -2px rgb(28 28 26/.1), 0 24px 48px -16px rgb(28 28 26/.32) (same as header --hd-pop-shadow, defined twice); hover rows var(--carousel-bg)",
+  "states_present": [
+   "focus-within",
+   "hover",
+   "is-active (keyboard)",
+   "focus-visible",
+   "disabled (add)",
+   "is-added",
+   "error (.m4p-ss__err)",
+   "empty (.m4p-ss__none)"
+  ],
+  "states_missing": [
+   "loading (no spinner while fetching)"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "forms",
+  "name": "Textarea",
+  "selectors": [
+   {
+    "sel": "textarea.form-control",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 13
+   }
+  ],
+  "wrapper": "none",
+  "html": "<label class=\"form-label\" for=\"ds-msg\">Wiadomość</label>\n<textarea class=\"form-control\" id=\"ds-msg\" rows=\"4\" placeholder=\"Opisz zamówienie\"></textarea>",
+  "variants": "single (inherits .form-control)",
+  "sizes": "as .form-control + padding-block var(--spacing-3); radius rendered 8px (m4p_b2b)",
+  "tokens": "as text input",
+  "states_present": [
+   "hover",
+   "focus",
+   "error"
+  ],
+  "states_missing": [
+   "disabled",
+   "character counter",
+   "resize rule"
+  ],
+  "duplicates": [
+   {
+    "sel": ":is(#checkout,…) .one-page-checkout .opc-textarea",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 135,
+    "diff": "border 1.5px var(--border), r-md"
+   },
+   {
+    "sel": ".opc-textarea",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 656,
+    "diff": "border 1px #e7e9ec, radius .5rem"
+   },
+   {
+    "sel": ".m4p-thread__form textarea",
+    "file": "modules/m4p_customermanager/views/css/front.css",
+    "line": 70,
+    "diff": "customer manager thread, module defaults"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Select (native)",
+  "selectors": [
+   {
+    "sel": ".form-select (shared with .form-control)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 2
+   },
+   {
+    "sel": ".form-select:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 18
+   },
+   {
+    "sel": ".form-select (m4p_b2b radius .5rem)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 363
+   }
+  ],
+  "wrapper": "none (chevron image from theme.css .form-select)",
+  "html": "<label class=\"form-label\" for=\"ds-sel\">Województwo</label>\n<select class=\"form-select\" id=\"ds-sel\"><option>mazowieckie</option><option>małopolskie</option></select>",
+  "variants": "native only – the theme has NO custom listbox",
+  "sizes": "as text input: min-height var(--control-h), r rendered 8px",
+  "tokens": "as text input",
+  "states_present": [
+   "hover",
+   "focus"
+  ],
+  "states_missing": [
+   "error style for .form-select",
+   "disabled",
+   "custom listbox"
+  ],
+  "duplicates": [
+   {
+    "sel": "#product .product-variant .form-select",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 501,
+    "diff": "height 46px literal, r-md, border 1.5px var(--border), fs-14, max-width 280px"
+   },
+   {
+    "sel": ":is(#checkout,…) .opc-form .form-select",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 157,
+    "diff": "height 50px literal, border 1.5px, r-md"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Dropdown / combobox",
+  "selectors": [
+   {
+    "sel": ".products__sort-dropdown",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 121
+   },
+   {
+    "sel": ".products__sort-dropdown-button",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 127
+   },
+   {
+    "sel": ".products__sort-dropdown .dropdown-menu",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 168
+   },
+   {
+    "sel": ".products__sort-dropdown .dropdown-item",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 178
+   },
+   {
+    "sel": ".products__sort-dropdown .dropdown-item.current",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 191
+   }
+  ],
+  "wrapper": "none for desktop; the <=767px override (42px !important) is unscoped too. Bootstrap dropdown JS/CSS from theme.css; add .show to .dropdown-menu to render it open.",
+  "html": "<div class=\"products__sort-dropdown dropdown\">\n  <button class=\"products__sort-dropdown-button btn btn-outline-tertiary dropdown-toggle\" type=\"button\" aria-expanded=\"true\"><span class=\"products__sort-dropdown-label\">Trafność</span></button>\n  <div class=\"dropdown-menu show\" style=\"position:static\">\n    <a class=\"dropdown-item current\" href=\"#\">Trafność</a>\n    <a class=\"dropdown-item\" href=\"#\">Nazwa A–Z</a>\n    <a class=\"dropdown-item\" href=\"#\">Cena rosnąco</a>\n  </div>\n</div>",
+  "variants": "sort dropdown (Bootstrap dropdown) | combobox = header search (see Search field)",
+  "sizes": "button padding 9px 14px, fs-13 semibold, but .btn min-height var(--control-h) applies (48/52px); <=767px height 42px !important is still beaten by that min-height; radius declared r-md, rendered 8px on desktop (m4p_b2b .btn later), r-md !important on mobile; menu r-md, padding 6px, shadow-md, width var(--sort-dropdown-w) 300px; items r-sm",
+  "tokens": "button border var(--gray-border), hover/focus border var(--accent); item hover rgba(var(--accent-rgb),0.06) text var(--accent); current bg var(--accent) text var(--white); mobile border rgb(225,230,235) and #fff literals",
+  "states_present": [
+   "hover",
+   "focus-visible",
+   "current",
+   "expanded"
+  ],
+  "states_missing": [
+   "disabled item",
+   "keyboard-active item style"
+  ],
+  "duplicates": [
+   {
+    "sel": ".wishlist-products-container .select-title",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 90,
+    "diff": "wishlist sort trigger, separate implementation"
+   },
+   {
+    "sel": ".wishlist-products-container .select-list",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 136,
+    "diff": "wishlist sort item"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Checkbox",
+  "selectors": [
+   {
+    "sel": ".form-check",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 38
+   },
+   {
+    "sel": ".form-check > .form-check-input",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 56
+   },
+   {
+    "sel": ".form-check > .form-check-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 62
+   },
+   {
+    "sel": ".form-check-input",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 56
+   },
+   {
+    "sel": ".form-check-input:checked",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 76
+   },
+   {
+    "sel": ".form-check-input:focus",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 77
+   }
+  ],
+  "wrapper": "none (check glyph and appearance from theme.css)",
+  "html": "<div class=\"form-check\">\n  <input class=\"form-check-input\" type=\"checkbox\" id=\"ds-c1\" checked>\n  <label class=\"form-check-label\" for=\"ds-c1\">Zapamiętaj mnie</label>\n</div>\n<div class=\"form-check form-check--consent\">\n  <input class=\"form-check-input\" type=\"checkbox\" id=\"ds-c2\">\n  <label class=\"form-check-label\" for=\"ds-c2\">Akceptuję regulamin</label>\n</div>",
+  "variants": "default (label fs-14) | .form-check--consent and GDPR/newsletter fields (fs-13)",
+  "sizes": "box var(--check-size) 18px, radius var(--r-xs) 2px, grid column gap var(--spacing-3)",
+  "tokens": "border var(--gray); checked bg+border var(--accent); focus border var(--accent) + var(--focus-ring); label var(--text-4)",
+  "states_present": [
+   "checked",
+   "focus"
+  ],
+  "states_missing": [
+   "hover (except facets)",
+   "disabled",
+   "indeterminate",
+   "error"
+  ],
+  "duplicates": [
+   {
+    "sel": ".ps-facetedsearch .form-check-input",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 181,
+    "diff": "radius var(--r-sm) (not r-xs), border 1.5px var(--gray-border), own check SVG, hover accent"
+   },
+   {
+    "sel": ":is(#checkout,…) #conditions-to-approve input[type=\"checkbox\"]",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 866,
+    "diff": "16px (--spacing-4) !important, r-sm !important, border var(--border)"
+   },
+   {
+    "sel": ":is(#checkout,…) .opc-shipping-toggle input[type=checkbox]:checked",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 425,
+    "diff": "checkout toggle checkbox, accent !important"
+   },
+   {
+    "sel": ".one-page-checkout .opc-shipping-toggle input[type=checkbox]",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 713,
+    "diff": "m4p_b2b re-skin"
+   },
+   {
+    "sel": ".m4p-contact-widget__consent input",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 408,
+    "diff": "16px, module"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Radio",
+  "selectors": [
+   {
+    "sel": ".form-check-input[type=\"radio\"]",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 75
+   }
+  ],
+  "wrapper": "none",
+  "html": "<div class=\"form-check\">\n  <input class=\"form-check-input\" type=\"radio\" name=\"ds-r\" id=\"ds-r1\" checked>\n  <label class=\"form-check-label\" for=\"ds-r1\">Kurier</label>\n</div>\n<div class=\"form-check\">\n  <input class=\"form-check-input\" type=\"radio\" name=\"ds-r\" id=\"ds-r2\">\n  <label class=\"form-check-label\" for=\"ds-r2\">Odbiór osobisty</label>\n</div>",
+  "variants": "native radio | variant pills on the product page | radio cards in checkout | colour swatches",
+  "sizes": "18px, radius 50% (legitimately round)",
+  "tokens": "as checkbox",
+  "states_present": [
+   "checked",
+   "focus"
+  ],
+  "states_missing": [
+   "hover",
+   "disabled"
+  ],
+  "duplicates": [
+   {
+    "sel": "#product .product-variant__radio label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 520,
+    "diff": "pill-like button: padding var(--spacing-3) 14px, min-width var(--spacing-14), r-md, border 1.5px var(--border); checked accent border + rgba(accent,.05)"
+   },
+   {
+    "sel": ":is(#checkout,…) .one-page-checkout .opc-option",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 212,
+    "diff": "radio card: border 1.5px var(--border), r-md; checked bg var(--surface-active)"
+   },
+   {
+    "sel": ".opc-option",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 588,
+    "diff": "radio card in m4p_b2b: border 1px #e7e9ec, radius .6rem"
+   },
+   {
+    "sel": "#product .input-color__label .color",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 548,
+    "diff": "colour swatch 40px SQUARE r-md, border 2px"
+   },
+   {
+    "sel": ".ps-facetedsearch .color-sm",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 248,
+    "diff": "colour swatch 22px ROUND"
+   },
+   {
+    "sel": ".product-miniature__variants .color",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 311,
+    "diff": "colour swatch 16px ROUND"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Switch / toggle",
+  "selectors": [
+   {
+    "sel": ".m4p-switch",
+    "file": "themes/m4p_theme/assets/css/custom/layout/switch.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-switch__track",
+    "file": "themes/m4p_theme/assets/css/custom/layout/switch.css",
+    "line": 29
+   },
+   {
+    "sel": ".m4p-switch__track::after (knob)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/switch.css",
+    "line": 38
+   },
+   {
+    "sel": ".m4p-cookies__toggle",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 269
+   },
+   {
+    "sel": ".m4p-contact-widget__switch (segmented)",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 318
+   }
+  ],
+  "wrapper": "none. A real checkbox with role=\"switch\" inside the label, followed by the track span: <label class=\"m4p-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"m4p-switch__track\" aria-hidden=\"true\"></span>Label</label>. Only for a setting that applies at once; a choice sent with a form stays a checkbox.",
+  "html": "<label class=\"m4p-switch\"><input type=\"checkbox\" role=\"switch\" checked disabled><span class=\"m4p-switch__track\" aria-hidden=\"true\"></span>Niezbędne – zawsze włączone</label><br>\n<label class=\"m4p-switch\"><input type=\"checkbox\" role=\"switch\" checked><span class=\"m4p-switch__track\" aria-hidden=\"true\"></span>Analityczne</label><br>\n<label class=\"m4p-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"m4p-switch__track\" aria-hidden=\"true\"></span>Marketingowe</label>",
+  "variants": "on | off | disabled",
+  "sizes": "track 40×24 px, radius var(--r-sm); knob 18 px, radius var(--r-xs), 3 px inset; label fs-14, gap var(--spacing-3)",
+  "tokens": "off var(--border), hover var(--gray); on var(--accent), hover var(--accent-dark); knob var(--white) with var(--shadow-sm); focus ring 2px var(--accent)",
+  "states_present": [
+   "checked",
+   "hover",
+   "focus-visible (ring on the track)",
+   "disabled (55% opacity)",
+   "prefers-reduced-motion (no knob slide)"
+  ],
+  "states_missing": [
+   "–"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-cookies__toggle",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 269,
+    "diff": "cookie banner's own pill switch in module colours; moves to .m4p-switch with the cookie banner C redesign (TODO.md)"
+   },
+   {
+    "sel": ".m4p-contact-widget__switch",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 318,
+    "diff": "two-option segmented choice (radiogroup), not an on/off switch – stays"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Quantity stepper (qty-input component)",
+  "selectors": [
+   {
+    "sel": ":is(.product-miniature__form, .m4p-deal__form) .quantity-button__group",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 374
+   },
+   {
+    "sel": ":is(…) .quantity-button__group .btn",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 385
+   },
+   {
+    "sel": ":is(…) .form-control",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 401
+   },
+   {
+    "sel": "#product .product-actions__quantity .quantity-button__group",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 695
+   },
+   {
+    "sel": "#cart .quantity-button__group input.js-cart-line-product-quantity",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 705
+   },
+   {
+    "sel": ".quantity-button__group (gap .25rem)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 383
+   }
+  ],
+  "wrapper": "REQUIRED: .product-miniature__form or .m4p-deal__form (card/deal), #product .product-actions__quantity (product page) or #cart (cart). Without it the markup renders as a Bootstrap input-group of full-height .btn (48/52px, 8px radius).",
+  "html": "<form class=\"product-miniature__form\">\n  <div class=\"quantity-button js-quantity-button\">\n    <div class=\"quantity-button__group input-group\">\n      <button class=\"btn decrement btn-square-icon js-decrement-button\" type=\"button\" aria-label=\"Zmniejsz ilość\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button>\n      <input class=\"form-control\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]+\" value=\"1\" min=\"1\" aria-label=\"Ilość\">\n      <button class=\"btn increment btn-square-icon js-increment-button\" type=\"button\" aria-label=\"Zwiększ ilość\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button>\n    </div>\n  </div>\n</form>",
+  "variants": "card (grid 32px | 1fr | 32px, 44px) | product page (52px, 1.5px border, 44px buttons) | cart (46px input)",
+  "sizes": "card: height var(--tap) 44px, border 1px var(--border), r-sm, buttons 32px wide; product: height var(--spacing-13) 52px, border 1.5px, r-sm, buttons var(--spacing-11), input var(--spacing-12). Note: forms.css/buttons.css min-height var(--control-h) is not reset on the inner .btn/.form-control, so in the 44px card group they are taller than the box and get clipped by overflow:hidden",
+  "tokens": "bg var(--surface); text var(--text); product buttons hover var(--accent)",
+  "states_present": [
+   "hover (product page)",
+   "disabled (min reached; Bootstrap opacity)",
+   "confirm/cancel icons + spinner markup (.confirmation, .spinner-border – unstyled by theme)"
+  ],
+  "states_missing": [
+   "focus-within on the group",
+   "hover on card buttons",
+   "loading style",
+   "error"
+  ],
+  "duplicates": [
+   {
+    "sel": ".hd-qty",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 37,
+    "diff": "mini cart: height var(--spacing-9) 36px (32px in .hd-mc-r), r-md, buttons 30px bg var(--carousel-bg)"
+   },
+   {
+    "sel": ".m4p-qty",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 188,
+    "diff": "mega panel: identical copy of .hd-qty (36px, r-md, 30px buttons)"
+   },
+   {
+    "sel": ".m4p-ss__qty",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 415,
+    "diff": "search: height var(--spacing-8) 32px, r-md"
+   },
+   {
+    "sel": ".m4p-reorder__qty",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-intro.css",
+    "line": 182,
+    "diff": "reorder table: 40px (module) , border var(--border), r-sm"
+   },
+   {
+    "sel": ".m4p-reorder__qty (module)",
+    "file": "modules/m4p_homeintro/views/css/front.css",
+    "line": 29,
+    "diff": "height 40px, border #ccc literal"
+   },
+   {
+    "sel": ".m4p-deal__qty (module default)",
+    "file": "modules/m4p_dealofday/views/css/front.css",
+    "line": 35,
+    "diff": "44px, 1px currentColor, radius 4px literal"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "File input / drop zone",
+  "selectors": [
+   {
+    "sel": "#send_addproductfromfile_form … .form-group .form-control-label (drop area)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 813
+   }
+  ],
+  "wrapper": "GAP in the theme. Only m4p_b2b.css re-skins the third-party \"add products from file\" form: needs #send_addproductfromfile_form .send_addproductfromfile_form_content .form-group.",
+  "html": "<form id=\"send_addproductfromfile_form\"><div class=\"send_addproductfromfile_form_content\"><div class=\"form-group\">\n  <label class=\"form-control-label\" for=\"ds-file\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-download\"></use></svg><p>Przeciągnij plik CSV lub kliknij</p></label>\n  <input id=\"ds-file\" type=\"file\" hidden>\n</div></div></form>",
+  "variants": "none in theme",
+  "sizes": "m4p_b2b: border 2px dashed, radius .75rem !important",
+  "tokens": "bg #f7f8f9, border #e7e9ec, hover bg #fff border #1f2937 – m4p_b2b literals, not theme tokens",
+  "states_present": [
+   "hover"
+  ],
+  "states_missing": [
+   "theme component",
+   "focus",
+   "dragover",
+   "error",
+   "file list"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "forms",
+  "name": "Field label",
+  "selectors": [
+   {
+    "sel": ".form-label, .form-control-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 27
+   }
+  ],
+  "wrapper": "none",
+  "html": "<label class=\"form-label\" for=\"ds-nip\">NIP</label>",
+  "variants": "default | required marker (.col-form-label.required in checkout)",
+  "sizes": "fs-14 semibold, margin-bottom 6px",
+  "tokens": "var(--text)",
+  "states_present": [],
+  "states_missing": [
+   "disabled"
+  ],
+  "duplicates": [
+   {
+    "sel": "#guest-tracking … .page-content .form-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/auth.css",
+    "line": 95,
+    "diff": "auth label variant"
+   },
+   {
+    "sel": ".m4p-popup__field label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 57,
+    "diff": "fs-13, var(--text-3)"
+   },
+   {
+    "sel": ":is(#checkout,…) .one-page-checkout .opc-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 188,
+    "diff": "checkout label"
+   },
+   {
+    "sel": ".m4p-contact-widget__field-label",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 358,
+    "diff": "contact widget label"
+   },
+   {
+    "sel": "#product .product-variant__legend",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 498,
+    "diff": "fs-13 semibold"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Help text",
+  "selectors": [
+   {
+    "sel": ".help-block, .form-text",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 79
+   }
+  ],
+  "wrapper": "none",
+  "html": "<p class=\"form-text\">Hasło musi mieć co najmniej 8 znaków.</p>",
+  "variants": "default | error (.has-error .help-block)",
+  "sizes": "fs-13, margin-top var(--spacing-1)",
+  "tokens": "var(--text-2)",
+  "states_present": [],
+  "states_missing": [],
+  "duplicates": [
+   {
+    "sel": ".m4p-popup__note",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 93,
+    "diff": "fs-13, var(--text-3)"
+   },
+   {
+    "sel": ".m4p-contact-widget__form-note",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 310,
+    "diff": "module note"
+   }
+  ]
+ },
+ {
+  "group": "forms",
+  "name": "Error state (field)",
+  "selectors": [
+   {
+    "sel": ".form-group.has-error .form-control, .form-control.is-invalid",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 86
+   },
+   {
+    "sel": ".form-group.has-error .form-control-label, .has-error .help-block, .invalid-feedback",
+    "file": "themes/m4p_theme/assets/css/custom/layout/forms.css",
+    "line": 91
+   }
+  ],
+  "wrapper": "none (.form-group.has-error or .is-invalid on the control)",
+  "html": "<div class=\"form-group has-error\">\n  <label class=\"form-control-label\" for=\"ds-err\">E-mail</label>\n  <input class=\"form-control is-invalid\" id=\"ds-err\" type=\"email\" value=\"jan@\">\n  <div class=\"invalid-feedback d-block\">Wpisz pełny adres e-mail.</div>\n</div>",
+  "variants": "field error",
+  "sizes": "ring 3px",
+  "tokens": "border var(--danger) #e02828 + ring rgba(var(--danger-rgb),0.18); text var(--danger-strong) #c0392b (two different reds)",
+  "states_present": [
+   "error"
+  ],
+  "states_missing": [
+   "error + focus combination",
+   "icon"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-popup__field .form-control[aria-invalid=\"true\"]",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 62,
+    "diff": "border var(--danger-strong), no ring"
+   },
+   {
+    "sel": ".m4p-contact-widget__input[aria-invalid=\"true\"]",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 376,
+    "diff": "module error border"
+   }
+  ],
+  "notes": "Client side: a form with novalidate and data-ps-action=\"required-fields\" shows the same .m4p-field-error under each empty required field on submit (text from data-required-<field name>), sets aria-invalid and aria-describedby, focuses the first empty field and clears the error on input (src/js/required-fields.ts; used on the login form)."
+ },
+ {
+  "group": "navigation",
+  "name": "Tabs",
+  "selectors": [
+   {
+    "sel": ".home-tabs",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 87
+   },
+   {
+    "sel": ".home-tabs__tab",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 107
+   },
+   {
+    "sel": ".home-tabs:has(#home-tab-best:checked)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 138
+   },
+   {
+    "sel": "#product .product__tabs-nav",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 953
+   },
+   {
+    "sel": "#product .product__tab-btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 959
+   },
+   {
+    "sel": "#product .product__tab-btn.active",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 971
+   }
+  ],
+  "wrapper": "home tabs: radio inputs with the exact ids #home-tab-best / #home-tab-specials / #home-tab-new (selectors are id-based). Product tabs: #product ancestor.",
+  "html": "<section class=\"home-tabs\">\n  <input class=\"home-tabs__input\" type=\"radio\" name=\"ds-tab\" id=\"home-tab-best\" checked>\n  <input class=\"home-tabs__input\" type=\"radio\" name=\"ds-tab\" id=\"home-tab-new\">\n  <h2 class=\"home-tabs__title\">Produkty</h2>\n  <div class=\"home-tabs__tabs\"><label class=\"home-tabs__tab\" for=\"home-tab-best\">Bestsellery</label><label class=\"home-tabs__tab\" for=\"home-tab-new\">Nowości</label></div>\n  <div class=\"home-tabs__panel\" data-home-tab=\"best\"><a class=\"home-tabs__all\" href=\"#\">Zobacz wszystkie <svg class=\"m4p-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-right\"></use></svg></a></div>\n</section>\n<div id=\"product\"><div class=\"product__tabs-nav\"><button class=\"product__tab-btn active\" type=\"button\">Opis</button><button class=\"product__tab-btn\" type=\"button\">Specyfikacja</button></div></div>",
+  "variants": "home section tabs (CSS-only, radio) | product page tabs (JS .active)",
+  "sizes": "home tab height var(--tap) 44px, gap var(--spacing-6), 2px underline; product tab padding var(--spacing-4) var(--spacing-5), 2px underline, fs-14 semibold",
+  "tokens": "inactive var(--text-2), hover var(--text), active var(--text) + underline var(--accent); product bar border-bottom 1px var(--border)",
+  "states_present": [
+   "hover",
+   "active/checked",
+   "focus-visible (home tabs: outline on label)"
+  ],
+  "states_missing": [
+   "product tab focus-visible specific",
+   "disabled"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "navigation",
+  "name": "Segmented tabs",
+  "selectors": [
+   {
+    "sel": ".m4p-segmented",
+    "file": "themes/m4p_theme/assets/css/custom/layout/segmented.css",
+    "line": 3
+   },
+   {
+    "sel": ".m4p-segmented__option",
+    "file": "themes/m4p_theme/assets/css/custom/layout/segmented.css",
+    "line": 12
+   },
+   {
+    "sel": ".m4p-segmented__option:is([aria-current=\"page\"], [aria-selected=\"true\"])",
+    "file": "themes/m4p_theme/assets/css/custom/layout/segmented.css",
+    "line": 37
+   }
+  ],
+  "wrapper": "none. Page switch: <nav class=\"m4p-segmented\" aria-label=\"…\"> with links <a class=\"m4p-segmented__option\">, the current page with aria-current=\"page\". Panel switch: role=\"tablist\" with <button class=\"m4p-segmented__option\" role=\"tab\" aria-selected>. Two or three options of equal width.",
+  "html": "<nav class=\"m4p-segmented\" aria-label=\"Logowanie albo rejestracja\" style=\"max-width:430px\"><a class=\"m4p-segmented__option\" href=\"#\" aria-current=\"page\">Mam konto</a><a class=\"m4p-segmented__option\" href=\"#\">Załóż konto</a></nav>",
+  "variants": "page links (aria-current) | panel tabs (role=tab, aria-selected)",
+  "sizes": "track padding var(--spacing-1), radius var(--r-md); option min height var(--tap) 44px, radius var(--r-sm), fs-15 medium, active semibold",
+  "tokens": "track var(--carousel-bg) (#efefeb; the decision names --bg-2, not in tokens.css); option var(--text), hover var(--accent); active var(--surface) + var(--accent-dark) (decision: --accent-ink, same value, not in tokens.css) + shadow 0 1px 2px rgba(var(--surface-dark-rgb), .12); focus ring 2px var(--accent)",
+  "states_present": [
+   "hover",
+   "current/selected",
+   "focus-visible"
+  ],
+  "states_missing": [
+   "disabled"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-contact-widget__switch",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 318,
+    "diff": "two-option radio choice with a 1px outline and a divider instead of a track; candidate to move to .m4p-segmented"
+   }
+  ],
+  "notes": "Used on the login and registration pages (customer/_partials/auth-switch.tpl)."
+ },
+ {
+  "group": "navigation",
+  "name": "Breadcrumb",
+  "selectors": [
+   {
+    "sel": ".crumbs, .breadcrumb",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 139
+   },
+   {
+    "sel": ".breadcrumb .breadcrumb-item + .breadcrumb-item::before",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 152
+   },
+   {
+    "sel": ".breadcrumb__wrapper",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 160
+   }
+  ],
+  "wrapper": "none",
+  "html": "<nav class=\"breadcrumb__wrapper\" aria-label=\"breadcrumb\"><div class=\"container\"><ol class=\"breadcrumb\">\n  <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\"><span>Start</span></a></li>\n  <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\"><span>Mąki</span></a></li>\n  <li class=\"breadcrumb-item\"><span>Mąka pszenna typ 650</span></li>\n</ol></div></nav>",
+  "variants": ".breadcrumb (template) | .crumbs (plain list)",
+  "sizes": "fs-14, gap var(--spacing-1) var(--spacing-2), separator \"/\"",
+  "tokens": "links var(--accent) hover var(--accent-hover); current + separator var(--text-2)",
+  "states_present": [
+   "hover"
+  ],
+  "states_missing": [
+   "focus-visible specific",
+   "truncation on phone"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "navigation",
+  "name": "Pagination",
+  "selectors": [
+   {
+    "sel": "… .pagination",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 282
+   },
+   {
+    "sel": "… .page-link",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 291
+   },
+   {
+    "sel": "… .page-item.active .page-link",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 309
+   },
+   {
+    "sel": "… .page-link:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 323
+   }
+  ],
+  "wrapper": "REQUIRED: <body id=\"category\"> (or #search, #prices-drop, #best-sales, #new-products). The design page body must carry one of these ids, otherwise Bootstrap default pagination renders.",
+  "html": "<nav class=\"pagination__container\"><ul class=\"pagination\">\n  <li class=\"page-item\"><button class=\"page-link previous disabled\" disabled aria-label=\"Poprzednia strona\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"></path></svg></button></li>\n  <li class=\"page-item active\"><button class=\"page-link\" aria-current=\"page\">1</button></li>\n  <li class=\"page-item\"><button class=\"page-link\">2</button></li>\n  <li class=\"page-item disabled\"><span class=\"page-link\">&hellip;</span></li>\n  <li class=\"page-item\"><button class=\"page-link\">9</button></li>\n  <li class=\"page-item\"><button class=\"page-link next\" aria-label=\"Następna strona\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"></path></svg></button></li>\n</ul></nav>",
+  "variants": "listing | product comments",
+  "sizes": "38px square (no token), r-md, border 1px, gap var(--spacing-2), fs-14 semibold. Arrows are inline SVG in pagination.tpl, not the sprite",
+  "tokens": "border #e1e6eb literal (should be --border); bg var(--surface); active var(--surface-dark) + white (24.11); hover border/text var(--accent); disabled opacity .5, colour var(--text-placeholder)",
+  "states_present": [
+   "hover",
+   "active",
+   "disabled"
+  ],
+  "states_missing": [
+   "focus-visible specific"
+  ],
+  "duplicates": [
+   {
+    "sel": "#product #product-comments-list-pagination .page-link",
+    "file": "themes/m4p_theme/assets/css/custom/layout/comments.css",
+    "line": 100,
+    "diff": "36px (--spacing-9), r-sm, border var(--border)"
+   },
+   {
+    "sel": ".m4p-blog-pagination (module)",
+    "file": "modules/m4p_blog/views/css/front.css",
+    "line": 95,
+    "diff": "blog pagination, module defaults"
+   }
+  ]
+ },
+ {
+  "group": "navigation",
+  "name": "Menu row + mega panel",
+  "selectors": [
+   {
+    "sel": ".m4p-cats",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 3
+   },
+   {
+    "sel": ".m4p-cats__tab, .m4p-cats__hot a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 37
+   },
+   {
+    "sel": ".m4p-cats__ind",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 63
+   },
+   {
+    "sel": ".m4p-mshell",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 85
+   },
+   {
+    "sel": ".m4p-mega__in",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 103
+   },
+   {
+    "sel": ".m4p-mega__all",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 118
+   },
+   {
+    "sel": ".m4p-mg",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 138
+   },
+   {
+    "sel": ".m4p-mp",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 156
+   },
+   {
+    "sel": ".m4p-cats__scrim",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 263
+   }
+  ],
+  "wrapper": ".m4p-cats (nav root, position:relative). The panel shell is absolute (top:100%) and its height comes from --mh set by row.js: remove [hidden] from .m4p-mshell and .m4p-mega and give the demo enough height. Hidden below 720px.",
+  "html": "<nav class=\"m4p-cats\" aria-label=\"Kategorie\">\n  <div class=\"m4p-cats__wrap\"><ul class=\"m4p-cats__list\">\n    <li class=\"m4p-cats__item\"><button class=\"m4p-cats__tab\" type=\"button\" aria-expanded=\"true\">Mąki i kasze</button></li>\n    <li class=\"m4p-cats__item\"><button class=\"m4p-cats__tab\" type=\"button\" aria-expanded=\"false\">Oleje</button></li>\n    <li class=\"m4p-cats__hot\"><a href=\"#\">Promocje</a></li>\n  </ul><span class=\"m4p-cats__ind is-on\" style=\"--iw:110px\" aria-hidden=\"true\"></span></div>\n  <div class=\"m4p-mshell\" style=\"--mh:auto\"><div class=\"m4p-mega\" style=\"position:relative\"><div class=\"m4p-mega__in\">\n    <div class=\"m4p-mega__h\"><a class=\"m4p-mega__all\" href=\"#\">Mąki i kasze <span>(48)</span><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-chevron-right\"></use></svg></a></div>\n    <div class=\"m4p-mega__groups\"><section class=\"m4p-mg\"><a class=\"m4p-mg__h\" href=\"#\"><span>Mąki pszenne<small>24 produkty</small></span></a><ul><li><a href=\"#\">Typ 450</a></li><li><a href=\"#\">Typ 650</a></li></ul></section></div>\n    <aside class=\"m4p-mp\"><div class=\"m4p-mp__i\"></div><div class=\"m4p-mp__b\"><span class=\"m4p-mp__k\">Polecane w tej kategorii</span><a class=\"m4p-mp__n\" href=\"#\">Mąka pszenna typ 650, 25 kg</a><span class=\"m4p-mp__p\"><b>89,00 zł</b> <small>/ worek netto</small></span>\n      <form class=\"m4p-mp__qa\"><span class=\"m4p-qty\"><button type=\"button\" aria-label=\"Mniej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button><input type=\"text\" value=\"1\" aria-label=\"Ilość\"><button type=\"button\" aria-label=\"Więcej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button></span><button class=\"m4p-mp__add\" type=\"button\">Dodaj</button></form></div></aside>\n  </div></div></div>\n</nav>",
+  "variants": "tab (opens panel) | hot link (promo colour, 2nd accent) | panel with or without side card (.m4p-mega__in--full)",
+  "sizes": "row items min-height 46px, padding 0 9px (0 7px <=1320px), fs-14 medium; indicator 2px; panel padding var(--spacing-6) var(--gutter) var(--spacing-7), grid 1fr | 300px; side card r-lg; image 4/3 radius 8px literal",
+  "tokens": "row bg var(--bg), borders var(--border-soft)/var(--border); tab hover/expanded var(--accent); hot link var(--promo); indicator var(--accent); shell shadow rgb(var(--scrim-rgb)/.35); scrim rgb(var(--scrim-rgb)/.32)",
+  "states_present": [
+   "hover",
+   "expanded",
+   "focus-visible",
+   "reduced motion"
+  ],
+  "states_missing": [
+   "active (current category) marker"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "navigation",
+  "name": "Mobile drawer",
+  "selectors": [
+   {
+    "sel": ".dw",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 140
+   },
+   {
+    "sel": ".dw-in",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 142
+   },
+   {
+    "sel": ".dw-acc",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 145
+   },
+   {
+    "sel": ".hd .dw-tools a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 150
+   },
+   {
+    "sel": ".dw-ct",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 152
+   },
+   {
+    "sel": ".hd-dwscrim",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 156
+   },
+   {
+    "sel": ".dw-cats :is(button, a), .dw-rows a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 297
+   },
+   {
+    "sel": ".dw-hot a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 343
+   },
+   {
+    "sel": ".ps-facetedsearch--mobile.offcanvas (filters drawer)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 16
+   }
+  ],
+  "wrapper": "REQUIRED: .hd ancestor (header root: `.hd a`, `.hd .dw-tools a`, `.hd .dw-ct a`), position:relative parent; `.dw` is display:none !important at >=720px, so render it in a <=719px frame. Remove [hidden].",
+  "html": "<header class=\"hd\" style=\"position:relative;min-height:600px\">\n  <div class=\"dw\" role=\"dialog\" aria-label=\"Menu\">\n    <div class=\"dw-in\"><div class=\"dw-lv\">\n      <div class=\"dw-acc\"><a class=\"hd-btn\" href=\"#\">Zaloguj się</a><a class=\"hd-btn hd-btn--ghost\" href=\"#\">Zostań klientem</a></div>\n      <p class=\"dw-h\">Kategorie</p>\n      <ul class=\"dw-cats\"><li><button type=\"button\"><span>Mąki i kasze</span><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-chevron-right\"></use></svg></button></li><li><button type=\"button\"><span>Oleje</span><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-chevron-right\"></use></svg></button></li></ul>\n      <ul class=\"dw-hot\"><li><a href=\"#\">Promocje</a></li><li><a href=\"#\">Nowości</a></li></ul>\n      <div class=\"dw-ct\"><b>Dział sprzedaży</b><a href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-phone\"></use></svg>22 123 45 67</a><small>pn–pt 7:30–16:00</small></div>\n    </div></div>\n  </div>\n</header>",
+  "variants": "root level | sub level with back link (.dw-back, .dw-t, .dw-rows) | logged (.dw-co, .dw-tools) / guest (.dw-acc)",
+  "sizes": "width min(360px, 90%), height var(--dwh, 80vh); rows min-height 56px literal, last row no border; hot links 44px r-md; tools var(--tap) r-md; contact block radius 8px literal",
+  "tokens": "bg var(--white); rows border var(--border-soft); hot links bg var(--carousel-bg) text var(--promo)/var(--accent); contact bg var(--surface-dark); scrim rgba(var(--surface-dark-rgb),.32)",
+  "states_present": [
+   "open animation",
+   "reduced motion"
+  ],
+  "states_missing": [
+   "focus trap styling",
+   "hover on rows"
+  ],
+  "duplicates": [
+   {
+    "sel": ".ps-facetedsearch--mobile.offcanvas",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 16,
+    "diff": "Bootstrap offcanvas filter drawer, separate implementation"
+   }
+  ]
+ },
+ {
+  "group": "navigation",
+  "name": "Back link",
+  "selectors": [
+   {
+    "sel": ".dw-back",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 323
+   },
+   {
+    "sel": ".dw-back:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 338
+   }
+  ],
+  "wrapper": ".dw-back has no ancestor requirement",
+  "html": "<button class=\"dw-back\" type=\"button\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-left\"></use></svg>Wszystkie kategorie</button>\n<a class=\"btn btn-outline-tertiary account-menu__back\" href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-chevron-left\"></use></svg>Moje konto</a>",
+  "variants": "drawer back (.dw-back) | account back (.account-menu__back = Bootstrap .btn-outline-tertiary, no theme rule)",
+  "sizes": ".dw-back min-height 40px literal, padding 0 10px 0 var(--spacing-1), r-md, fs-14 semibold",
+  "tokens": "text var(--accent), hover bg var(--accent-wash)",
+  "states_present": [
+   "hover"
+  ],
+  "states_missing": [
+   "focus-visible specific"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "overlays",
+  "name": "Popover",
+  "selectors": [
+   {
+    "sel": ".hd-pop",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 84
+   },
+   {
+    "sel": ".hd-pp",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 85
+   },
+   {
+    "sel": ".hd-pp-t",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 92
+   },
+   {
+    "sel": ".hd .hd-acc-l a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 99
+   },
+   {
+    "sel": ".hd-mc",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 109
+   }
+  ],
+  "wrapper": "REQUIRED: .hd (header root; sets --hd-pop-shadow and link colours) > .hd-pop (position:relative). Remove [hidden] from .hd-pp.",
+  "html": "<div class=\"hd\" style=\"padding-bottom:280px\"><div class=\"hd-pop\" style=\"display:inline-block;margin-left:360px\">\n  <button class=\"hd-tool\" type=\"button\" aria-expanded=\"true\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-user\"></use></svg><span class=\"hd-lbl\"><span>Konto</span></span></button>\n  <div class=\"hd-pp hd-acc\" role=\"dialog\" aria-label=\"Konto firmowe\">\n    <div class=\"hd-acc-h\"><b>Piekarnia Kowalski</b><small>NIP 525-000-00-00</small></div>\n    <ul class=\"hd-acc-l\"><li><a href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-rotate-ccw\"></use></svg>Zamówienia</a></li><li><a href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-heart\"></use></svg>Listy zakupowe</a></li></ul>\n    <a class=\"hd-acc-o\" href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-log-out\"></use></svg>Wyloguj</a>\n  </div>\n</div></div>",
+  "variants": "account popover (.hd-acc) | mini cart (.hd-mc, 400px) – both become bottom sheets <=719px",
+  "sizes": "width 360px (mini cart 400px), padding var(--spacing-4), gap 14px, radius var(--r-lg), offset var(--spacing-2) below trigger; menu rows min-height var(--spacing-10), r-md",
+  "tokens": "bg var(--white), border var(--border-soft), shadow --hd-pop-shadow (local literal: 0 4px 8px -2px rgba(surface-dark,.10), 0 24px 48px -16px rgba(surface-dark,.32)); rows hover var(--carousel-bg)",
+  "states_present": [
+   "open (aria-expanded)",
+   "hover rows",
+   "focus-visible"
+  ],
+  "states_missing": [
+   "arrow/caret",
+   "enter animation (desktop)"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-ss__list",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 149,
+    "diff": "same shadow re-declared as --m4p-ss-shadow, radius r-lg"
+   },
+   {
+    "sel": ".products__sort-dropdown .dropdown-menu",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 168,
+    "diff": "r-md and shadow-md instead of r-lg + pop shadow"
+   },
+   {
+    "sel": ".m4p-contact-widget__panel",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 113,
+    "diff": "contact panel, radius var(--m4p-cw-radius) = r-lg, shadow --shadow-window"
+   }
+  ]
+ },
+ {
+  "group": "overlays",
+  "name": "Modal",
+  "selectors": [
+   {
+    "sel": ".m4p-popup",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-popup::backdrop",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 11
+   },
+   {
+    "sel": ".m4p-popup__body",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 13
+   },
+   {
+    "sel": ".m4p-popup__title",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 40
+   },
+   {
+    "sel": ".m4p-popup__close",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 18
+   },
+   {
+    "sel": ".m4p-popup (module base)",
+    "file": "modules/m4p_advancedpopup/views/css/front.css",
+    "line": 13
+   },
+   {
+    "sel": ".m4p-popup__close (module, radius 50%)",
+    "file": "modules/m4p_advancedpopup/views/css/front.css",
+    "line": 39
+   },
+   {
+    "sel": ".modal .btn-close",
+    "file": "themes/m4p_theme/assets/css/custom/layout/buttons.css",
+    "line": 109
+   },
+   {
+    "sel": ".modal.show .modal-dialog",
+    "file": "themes/m4p_theme/assets/css/custom/layout/layout-fixes.css",
+    "line": 28
+   }
+  ],
+  "wrapper": "m4p-popup: native <dialog class=\"m4p-popup\" open> (module front.css must load first for the base layout). Bootstrap modals: .modal.show.d-block with theme.css.",
+  "html": "<dialog class=\"m4p-popup m4p-popup--dialog\" open style=\"position:relative\">\n  <button type=\"button\" class=\"m4p-popup__close\" aria-label=\"Zamknij\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button>\n  <div class=\"m4p-popup__body\">\n    <ul class=\"m4p-popup__tags\"><li>Nowość</li></ul>\n    <h2 class=\"m4p-popup__title\">Cennik hurtowy na 2027</h2>\n    <div class=\"m4p-popup__content\"><p>Pobierz aktualny cennik w PDF.</p></div>\n    <button class=\"btn btn-primary m4p-popup__submit\" type=\"button\">Pobierz cennik</button>\n    <p class=\"m4p-popup__note\">Plik wyślemy na adres e-mail. <a href=\"#\">Zasady</a></p>\n  </div>\n</dialog>",
+  "variants": "centred dialog (.m4p-popup) | side panel (.m4p-popup--panel) | Bootstrap .modal (product images, wishlist, comments, terms) | customer-verify modal | cookie preferences modal",
+  "sizes": "m4p-popup width min(640px, 100%-32px), radius var(--r-lg), padding var(--spacing-7) var(--spacing-8); close 40px (round, from module)",
+  "tokens": "bg var(--surface), text var(--text-2), shadow var(--shadow-window), backdrop rgb(var(--scrim-deep-rgb)/.45); close border var(--border) hover var(--surface-muted) focus var(--focus-ring)",
+  "states_present": [
+   "open",
+   "close hover",
+   "close focus-visible",
+   "form done/error"
+  ],
+  "states_missing": [
+   "enter animation",
+   "loading on submit"
+  ],
+  "duplicates": [
+   {
+    "sel": ".product-images-modal .modal-content",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 190,
+    "diff": "fullscreen gallery modal, bg rgba(245,245,244,.97) literal"
+   },
+   {
+    "sel": ".m4p-cv-modal__dialog",
+    "file": "modules/m4p_customerverify/views/css/front.css",
+    "line": 24,
+    "diff": "own overlay + dialog, radius 12px literal, 64px round icon"
+   },
+   {
+    "sel": ".m4p-cookies--modal .m4p-cookies__window",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 90,
+    "diff": "radius 14px, border #eef0f3 – module palette"
+   },
+   {
+    "sel": "#post-product-comment-modal .modal-dialog",
+    "file": "themes/m4p_theme/assets/css/custom/layout/comments.css",
+    "line": 114,
+    "diff": "review form modal"
+   }
+  ]
+ },
+ {
+  "group": "overlays",
+  "name": "Bottom sheet",
+  "selectors": [
+   {
+    "sel": ".hd-pp, .hd-mc (<=719px)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 204
+   },
+   {
+    "sel": ".m4p-popup--panel (<=719px)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 119
+   }
+  ],
+  "wrapper": "Only inside @media (max-width:719px): render in a phone-width frame. Header sheet needs .hd root.",
+  "html": "<div class=\"hd\"><div class=\"hd-pop\">\n  <div class=\"hd-pp hd-acc\" role=\"dialog\" aria-label=\"Konto\">\n    <button class=\"hd-pp-x\" type=\"button\" aria-label=\"Zamknij\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button>\n    <p class=\"hd-pp-t\">Konto firmowe</p>\n    <ul class=\"hd-acc-l\"><li><a href=\"#\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-rotate-ccw\"></use></svg>Zamówienia</a></li></ul>\n  </div>\n</div></div>",
+  "variants": "header popovers as sheets | popup side panel as sheet | filters offcanvas (side drawer, not a sheet)",
+  "sizes": "header: fixed bottom, max-height 80vh, radius 12px 12px 0 0 literal, bottom padding 18px + safe-area; popup panel: radius var(--r-lg) var(--r-lg) 0 0",
+  "tokens": "as popover",
+  "states_present": [
+   "open"
+  ],
+  "states_missing": [
+   "drag handle",
+   "enter animation"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "overlays",
+  "name": "Tooltip / hint",
+  "selectors": [],
+  "wrapper": "GAP: no tooltip or hint component in the theme or the m4p modules (Bootstrap .tooltip from theme.css is unstyled by the theme and not initialised). The closest is the contact widget bubble (.m4p-contact-widget__bubble).",
+  "html": "",
+  "variants": "none",
+  "sizes": "",
+  "tokens": "",
+  "states_present": [],
+  "states_missing": [
+   "all"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-contact-widget__bubble",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 122,
+    "diff": "speech bubble next to the contact FAB, width 260px"
+   }
+  ]
+ },
+ {
+  "group": "overlays",
+  "name": "Toast / notification",
+  "selectors": [
+   {
+    "sel": ".m4p-toasts (#notifications)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/notifications.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-msg.m4p-toast",
+    "file": "themes/m4p_theme/assets/css/custom/layout/notifications.css",
+    "line": 14
+   },
+   {
+    "sel": ".m4p-toast.is-leaving",
+    "file": "themes/m4p_theme/assets/css/custom/layout/notifications.css",
+    "line": 21
+   },
+   {
+    "sel": "window.m4pToast.show() / create()",
+    "file": "themes/m4p_theme/assets/js/toast.js",
+    "line": 1
+   }
+  ],
+  "wrapper": "#notifications.m4p-toasts (fixed top-right; _partials/notifications.tpl renders it on every page with the server notifications inside). Each toast is the message component: .m4p-msg .m4p-msg--<type> .m4p-toast with icon, .m4p-msg__body and .m4p-msg__close. From JS: window.m4pToast.show(html, {type, title}); theme.js useToast() and the blockwishlist toast go through it. Fixed position: override for a static demo.",
+  "html": "<div class=\"m4p-toasts\" style=\"position:static;max-width:100%\">\n  <div class=\"m4p-msg m4p-msg--success m4p-toast\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-circle-check\"></use></svg><div class=\"m4p-msg__body\"><p class=\"m4p-msg__title\">Dodano do koszyka</p><div class=\"m4p-msg__text\">Masło extra 82% – 10 kg</div></div><button type=\"button\" class=\"m4p-msg__close\" aria-label=\"Zamknij\" title=\"Zamknij\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button></div>\n  <div class=\"m4p-msg m4p-msg--danger m4p-toast\" role=\"alert\" aria-atomic=\"true\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-circle-alert\"></use></svg><div class=\"m4p-msg__body\"><p class=\"m4p-msg__title\">Nie udało się zapisać adresu</p><div class=\"m4p-msg__text\">Sprawdź kod pocztowy.</div></div><button type=\"button\" class=\"m4p-msg__close\" aria-label=\"Zamknij\" title=\"Zamknij\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button></div>\n</div>",
+  "variants": "success | danger | warning | info (the message component's colours and icons); with or without a title",
+  "sizes": "width 320px, top/right var(--spacing-4), gap var(--spacing-2), at most 4 at once; below 720px full width with var(--spacing-4) gutters at the top; close button var(--control-h-sm)",
+  "tokens": "message component tokens; shadow var(--shadow-window); motion var(--duration) var(--ease-out)",
+  "states_present": [
+   "enter (slide + fade)",
+   "auto-hide after 5 s",
+   "pause on hover/focus of the stack",
+   "close button and Escape",
+   "stack of up to 4",
+   "prefers-reduced-motion (no animation)",
+   "error role=\"alert\", others role=\"status\" aria-live=\"polite\""
+  ],
+  "states_missing": [
+   "–"
+  ],
+  "duplicates": [
+   {
+    "sel": ".wishlist-toast",
+    "file": "modules/blockwishlist (Vue toast)",
+    "line": "",
+    "diff": "hidden by notifications.css; toast.js shows its text in the stack"
+   },
+   {
+    "sel": "components/toast-container.tpl (#js-toast-container)",
+    "file": "themes/m4p_theme/templates/components/toast-container.tpl",
+    "line": "",
+    "diff": "Bootstrap toast template, used by useToast() only when toast.js is missing"
+   }
+  ]
+ },
+ {
+  "group": "overlays",
+  "name": "Cookie banner",
+  "selectors": [
+   {
+    "sel": ".m4p-cookies (variables)",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 10
+   },
+   {
+    "sel": ".m4p-cookies__window",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 49
+   },
+   {
+    "sel": ".m4p-cookies__btn",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 161
+   },
+   {
+    "sel": ".m4p-cookies__category",
+    "file": "modules/m4p_cookies/views/css/cookies.css",
+    "line": 237
+   }
+  ],
+  "wrapper": "REQUIRED: #m4p-cookies.m4p-cookies.m4p-cookies--bottom.m4p-cookies--visible (fixed, pointer-events none until visible). cookies.css is printed inline in <body>, after every head stylesheet. The theme sets none of the --m4p-cookies-* variables.",
+  "html": "<div id=\"m4p-cookies\" class=\"m4p-cookies m4p-cookies--bottom m4p-cookies--visible\" style=\"position:relative\">\n  <div class=\"m4p-cookies__window\" role=\"document\"><div class=\"m4p-cookies__view m4p-cookies__view--banner\">\n    <div class=\"m4p-cookies__body\"><p class=\"m4p-cookies__title\">Pliki cookie</p><p class=\"m4p-cookies__text\">Używamy plików cookie do analizy ruchu. <a class=\"m4p-cookies__policy\" href=\"#\">Polityka prywatności</a></p></div>\n    <div class=\"m4p-cookies__actions\"><button type=\"button\" class=\"btn m4p-cookies__btn m4p-cookies__btn--ghost\">Ustawienia</button><button type=\"button\" class=\"btn m4p-cookies__btn m4p-cookies__btn--secondary\">Odrzuć</button><button type=\"button\" class=\"btn m4p-cookies__btn m4p-cookies__btn--primary\">Akceptuję</button></div>\n  </div></div>\n</div>",
+  "variants": "bottom/top bar | preferences modal (.m4p-cookies--modal) with category toggles",
+  "sizes": "buttons padding 11px 24px, min-width 150px, radius 10px (also get .btn min-height var(--control-h)); modal radius 14px; categories radius 10px",
+  "tokens": "module palette only: primary #232f3e, link #ad1f00, text #555, border #ddd, subtle #eef0f3, backdrop rgba(65,65,65,.55)",
+  "states_present": [
+   "hover",
+   "focus",
+   "active",
+   "locked toggle"
+  ],
+  "states_missing": [
+   "theme colours/radii"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "content",
+  "name": "Product card (product-miniature)",
+  "selectors": [
+   {
+    "sel": ".product-miniature",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 4
+   },
+   {
+    "sel": ".product-miniature.js-product-miniature",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 18
+   },
+   {
+    "sel": ".product-miniature__image-container",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 46
+   },
+   {
+    "sel": ".product-miniature .product-flags .badge",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 156
+   },
+   {
+    "sel": ".product-miniature__infos",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 200
+   },
+   {
+    "sel": ".product-miniature__title",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 237
+   },
+   {
+    "sel": ".product-miniature__price-main",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 277
+   },
+   {
+    "sel": ".product-miniature__actions",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 337
+   },
+   {
+    "sel": ".products--list .product-miniature__inner (list view)",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 480
+   },
+   {
+    "sel": ".product-miniature (m4p_b2b: radius .75rem, lift on hover – neutralised by the two-class rule)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 246
+   }
+  ],
+  "wrapper": "none for the grid card (class js-product-miniature is REQUIRED so the two-class rule beats m4p_b2b.css). List view: .products.products--list inside body#category|#search|#prices-drop|#best-sales|#new-products. Rails: .product-rail__track > .product-rail__item.",
+  "html": "<article class=\"product-miniature js-product-miniature\" style=\"max-width:260px\"><div class=\"product-miniature__inner\">\n  <div class=\"product-miniature__top\">\n    <ul class=\"product-flags js-product-flags\"><li class=\"badge discount\">−10%</li><li class=\"badge new\">Nowość</li></ul>\n    <div class=\"product-miniature__image-container\"><a class=\"product-miniature__image-link\" href=\"#\"><picture><img class=\"product-miniature__image\" src=\"\" alt=\"\" width=\"261\" height=\"261\"></picture></a></div>\n  </div>\n  <div class=\"product-miniature__bottom\"><div class=\"product-miniature__infos\">\n    <p class=\"product-miniature__meta\"><span class=\"product-miniature__reference\">MK-650</span><span class=\"product-miniature__origin\"><svg class=\"m4p-icon\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-map-pin\"></use></svg>Polska</span></p>\n    <a class=\"product-miniature__title\" href=\"#\">Mąka pszenna typ 650, worek 25 kg</a>\n    <p class=\"product-miniature__pack\">worek 25 kg</p>\n    <div class=\"product-miniature__prices\"><p class=\"product-miniature__price\"><b class=\"product-miniature__price-main\">80,10 zł</b><span class=\"product-miniature__price-unit\">netto / worek</span><s class=\"product-miniature__price-old\">89,00 zł</s></p>\n      <span class=\"m4p_pricehistory\">Najniższa cena z 30 dni przed obniżką: <span class=\"m4p_pricehistory_lowest\">84,00 zł</span></span></div>\n  </div>\n  <div class=\"product-miniature__actions\"><form class=\"product-miniature__form\"><div class=\"quantity-button js-quantity-button\"><div class=\"quantity-button__group input-group\"><button class=\"btn decrement btn-square-icon\" type=\"button\" aria-label=\"Mniej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button><input class=\"form-control\" type=\"text\" value=\"1\" aria-label=\"Ilość\"><button class=\"btn increment btn-square-icon\" type=\"button\" aria-label=\"Więcej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button></div></div>\n    <button class=\"product-miniature__add btn btn-primary\" type=\"button\"><svg class=\"m4p-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-shopping-cart\"></use></svg><span class=\"product-miniature__add-text\">Dodaj</span></button></form></div>\n  </div>\n</div></article>",
+  "variants": "logged with price + qty form | logged, unavailable (\"Powiadom\") | guest (.product-miniature__locked + .product-miniature__login btn-outline-primary) | grid / list view | flags: default (accent), discount/on-sale (promo), out-of-stock (gray), new; deal-ends flag in .m4p-deal",
+  "sizes": "card border 1px, radius var(--r-sm), image 1/1; infos padding var(--spacing-3) 14px 0; actions padding 10px 14px 14px; title 2 lines fs-15/1.35; price 19px literal display font; flags 24px r-xs; add/login buttons var(--tap)",
+  "tokens": "bg var(--surface), border var(--border) hover var(--gray-border); image bg var(--image-bg); flags var(--accent)/var(--promo)/var(--gray); meta/unit var(--text-2)",
+  "states_present": [
+   "hover (border)",
+   "title hover (accent + underline)",
+   "wishlist reveal on hover/focus",
+   "in-wishlist"
+  ],
+  "states_missing": [
+   "focus-within on card",
+   "loading after add",
+   "skeleton"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-deal__card",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-deal.css",
+    "line": 26,
+    "diff": "deal hero card: border 2px var(--text), r-md"
+   },
+   {
+    "sel": ".m4p-mp",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 156,
+    "diff": "mega panel product card, r-lg, bg var(--bg)"
+   },
+   {
+    "sel": ".m4p-ss__p",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 299,
+    "diff": "search result row with price + qty"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Article card (blog)",
+  "selectors": [
+   {
+    "sel": ".m4p-blog-card",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 23
+   },
+   {
+    "sel": ".m4p-blog-card__media",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 36
+   },
+   {
+    "sel": ".m4p-blog-card__title",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 67
+   },
+   {
+    "sel": ".m4p-blog-card__meta > * + *::before",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 101
+   },
+   {
+    "sel": ".m4p-blog-card (module base)",
+    "file": "modules/m4p_blog/views/css/front.css",
+    "line": 22
+   }
+  ],
+  "wrapper": "none (m4p_blog front.css supplies base layout). Markup: m4p_blog _partials/post-card.tpl, used by the listing, category, author pages and the home block (headingTag h3 under the section title).",
+  "html": "<article class=\"m4p-blog-card\" style=\"max-width:360px\"><a class=\"m4p-blog-card__media\" href=\"#\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"\" alt=\"\"></a><div class=\"m4p-blog-card__body\"><a class=\"m4p-blog-card__category\" href=\"#\">Poradniki</a><h3 class=\"m4p-blog-card__title\"><a href=\"#\">Jak przechowywać gęsinę w chłodni</a></h3><p class=\"m4p-blog-card__excerpt\">Temperatura, wilgotność i rotacja zapasów w kuchni restauracji.</p><p class=\"m4p-blog-card__meta\"><span class=\"m4p-blog-card__author\">Anna Nowak</span><span class=\"m4p-blog-card__reading\">5 min czytania</span></p></div></article>",
+  "variants": "one card for the blog listing and the home block",
+  "sizes": "border 1px, radius var(--r-md), media 16/10, body padding var(--spacing-4); category var(--fs-12) 600; title Sora 600 var(--fs-18); excerpt var(--fs-14) two lines; meta var(--fs-13)",
+  "tokens": "bg var(--white), border var(--border-soft) (hover/focus-within var(--border)), media bg var(--image-bg); category var(--accent); excerpt and meta var(--text-2); separator | in var(--border)",
+  "states_present": [
+   "hover",
+   "focus-within"
+  ],
+  "states_missing": [],
+  "duplicates": []
+ },
+ {
+  "group": "content",
+  "name": "Plain card / panel",
+  "selectors": [
+   {
+    "sel": ".card-flat",
+    "file": "themes/m4p_theme/assets/css/custom/globals.css",
+    "line": 118
+   }
+  ],
+  "wrapper": "none",
+  "html": "<div class=\"card-flat\" style=\"padding:24px\">Treść panelu</div>",
+  "variants": "single utility",
+  "sizes": "border 1px, radius var(--r-md), no padding",
+  "tokens": "bg var(--surface), border var(--border)",
+  "states_present": [],
+  "states_missing": [
+   "hover",
+   "selected"
+  ],
+  "duplicates": [
+   {
+    "sel": ".card (m4p_b2b)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 374,
+    "diff": "Bootstrap .card re-skinned to radius .75rem, border #e7e9ec"
+   },
+   {
+    "sel": ":is(#checkout,…) .one-page-checkout .opc-step",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 62,
+    "diff": "radius var(--checkout-radius) 18px literal"
+   },
+   {
+    "sel": "#cart .cart-summary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 567,
+    "diff": "radius var(--checkout-radius, 18px)"
+   },
+   {
+    "sel": "#authentication … .page-content",
+    "file": "themes/m4p_theme/assets/css/custom/layout/auth.css",
+    "line": 61,
+    "diff": "auth card radius var(--r-lg), border var(--border-soft), padding var(--spacing-6) (phone 18px var(--spacing-4)), no shadow"
+   },
+   {
+    "sel": "#product .product__prices-block--b2b",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 352,
+    "diff": "price panel, bg var(--surface-muted), r-md"
+   },
+   {
+    "sel": ".listing-toolbar",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 89,
+    "diff": "muted bar r-md"
+   },
+   {
+    "sel": ".m4p-mp",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 156,
+    "diff": "r-lg"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "List row",
+  "selectors": [
+   {
+    "sel": ".hd-mc-r",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 111
+   },
+   {
+    "sel": ".hd-mc-r:last-child",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 113
+   },
+   {
+    "sel": ".dw-cats li:last-child …, .dw-rows li:last-child a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 315
+   }
+  ],
+  "wrapper": ".hd-mc-r inside .hd (mini cart) – rows sit in .hd-mc-l",
+  "html": "<div class=\"hd\"><ul class=\"hd-mc-l\" style=\"max-width:400px;list-style:none;padding:0\">\n  <li class=\"hd-mc-r\"><span class=\"hd-mc-i\"></span><a class=\"hd-mc-n\" href=\"#\">Mąka pszenna typ 650<small>MK-650 | 25 kg</small></a>\n    <div class=\"hd-qty\"><button type=\"button\" aria-label=\"Mniej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button><input type=\"text\" value=\"2\" aria-label=\"Ilość\"><button type=\"button\" aria-label=\"Więcej\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button></div><span class=\"hd-mc-p\">160,20 zł</span></li>\n  <li class=\"hd-mc-r\"><span class=\"hd-mc-i\"></span><a class=\"hd-mc-n\" href=\"#\">Olej rzepakowy 10 l</a><div class=\"hd-qty\"><button type=\"button\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-minus\"></use></svg></button><input type=\"text\" value=\"1\"><button type=\"button\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-plus\"></use></svg></button></div><span class=\"hd-mc-p\">72,00 zł</span></li>\n</ul></div>",
+  "variants": "mini cart row | drawer category row | spec row (zebra) | contact channel row | cart line",
+  "sizes": "mini cart: grid 52px | 1fr | auto, padding var(--spacing-3) 0, thumb 52px r-md; drawer rows min-height 56px",
+  "tokens": "divider 1px var(--border-soft); last row no divider (rule respected)",
+  "states_present": [
+   "busy (.is-busy price opacity .5)"
+  ],
+  "states_missing": [
+   "hover",
+   "selected"
+  ],
+  "duplicates": [
+   {
+    "sel": "#product .details__item",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 1008,
+    "diff": "spec list row, zebra var(--surface-muted), last no border"
+   },
+   {
+    "sel": ".cart-item",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 426,
+    "diff": "cart line (m4p_b2b)"
+   },
+   {
+    "sel": ".m4p-contact-widget__channel",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 217,
+    "diff": "contact channel row"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Table",
+  "selectors": [
+   {
+    "sel": "table.m4p-table / .m4p-table > table",
+    "file": "themes/m4p_theme/assets/css/custom/layout/table.css",
+    "line": 3
+   },
+   {
+    "sel": ":is(.m4p-table, .grid-table) header and rows (core ARIA grids)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/table.css",
+    "line": 32
+   },
+   {
+    "sel": ".m4p-table__num",
+    "file": "themes/m4p_theme/assets/css/custom/layout/table.css",
+    "line": 52
+   },
+   {
+    "sel": ".m4p-table__action",
+    "file": "themes/m4p_theme/assets/css/custom/layout/table.css",
+    "line": 70
+   },
+   {
+    "sel": ".doc__content table / th / td",
+    "file": "themes/m4p_theme/assets/css/custom/layout/doc.css",
+    "line": 154
+   },
+   {
+    "sel": ".m4p-blog-post__content table",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 197
+   }
+  ],
+  "wrapper": "none for <table class=\"m4p-table\"> (wrap in .m4p-table-wrap for horizontal scroll). The core's ARIA grids (.grid-table, .order-history) take the same look; below 768 px they stay stacked label–value rows with lines between them.",
+  "html": "<table class=\"m4p-table\"><thead><tr><th>Dokument</th><th>Data</th><th class=\"m4p-table__num\">Kwota brutto</th><th>Status</th><th><span class=\"visually-hidden\">PDF</span></th></tr></thead><tbody><tr><td><a href=\"#\">FV/11/2026</a></td><td>19.11.2026</td><td class=\"m4p-table__num\">2 157,38 zł</td><td><span class=\"m4p-label m4p-label--success\">Opłacone</span></td><td><a class=\"m4p-table__action\" href=\"#\" aria-label=\"Pobierz fakturę FV/11/2026\" title=\"Pobierz fakturę\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-download\"></use></svg></a></td></tr><tr><td><a href=\"#\">FV/10/2026</a></td><td>18.10.2026</td><td class=\"m4p-table__num\">1 846,20 zł</td><td><span class=\"m4p-label m4p-label--warning\">Czeka na płatność</span></td><td><a class=\"m4p-table__action\" href=\"#\" aria-label=\"Pobierz fakturę FV/10/2026\" title=\"Pobierz fakturę\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-download\"></use></svg></a></td></tr></tbody></table>",
+  "variants": "<table> | core ARIA grid (account: order history, order detail, credit slips, vouchers, returns) | document content (doc.css) | blog content",
+  "sizes": "th padding var(--spacing-2) 10px, 12.5px medium; td padding 10px, var(--fs-14); action var(--control-h-sm) square",
+  "tokens": "header var(--text-2), line under it var(--border); between rows var(--border-soft); action var(--text-2), hover var(--bg) / var(--accent)",
+  "states_present": [
+   "action hover"
+  ],
+  "states_missing": [
+   "hover row",
+   "sticky header"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-reorder__rows",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-intro.css",
+    "line": 112,
+    "diff": "reorder board on the home page: own padding, same lines"
+   },
+   {
+    "sel": "#product .discounts-table",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 596,
+    "diff": "quantity discounts on the product page"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Status badge / label",
+  "selectors": [
+   {
+    "sel": ".m4p-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/label.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-label--success / --info / --warning / --danger / --neutral",
+    "file": "themes/m4p_theme/assets/css/custom/layout/label.css",
+    "line": 18
+   },
+   {
+    "sel": ".m4p-label--flag-new / --flag-discount / --flag-out",
+    "file": "themes/m4p_theme/assets/css/custom/layout/label.css",
+    "line": 24
+   },
+   {
+    "sel": ":is(.product-miniature, .product__images) .product-flags .badge",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 167
+   }
+  ],
+  "wrapper": "none for .m4p-label. Product flags keep the core markup (.badge {type}); product-miniature.css paints them as solid flags (layered !important in theme.css needs the --bs-primary-rgb route). Order statuses: tone from $m4p_order_tones (FrontController override: paid → success, unpaid → warning, preparation/shipping → info, delivered → success, refund → neutral, cancelled/payment error → danger).",
+  "html": "<span class=\"m4p-label m4p-label--success\">Opłacone</span> <span class=\"m4p-label m4p-label--info\">W realizacji</span> <span class=\"m4p-label m4p-label--warning\">Czeka na płatność</span> <span class=\"m4p-label m4p-label--danger\">Anulowane</span> <span class=\"m4p-label\">Na stanie</span>\n<span class=\"m4p-label m4p-label--flag-new\">Nowość</span> <span class=\"m4p-label m4p-label--flag-discount\">−10%</span> <span class=\"m4p-label m4p-label--flag-out\">Brak</span>",
+  "variants": "tinted: success | info | warning | danger | neutral (default); solid flags: new (accent) | discount (danger-strong) | out of stock (ink)",
+  "sizes": "min-height var(--spacing-6) 24px, padding 2px var(--spacing-2), radius var(--r-sm), 12.5px semibold; long statuses wrap",
+  "tokens": "success var(--success-bg)/var(--success); info var(--accent-wash)/var(--accent-dark); warning var(--signal-wash)/var(--warn); danger var(--danger-bg)/var(--danger-strong); neutral var(--surface-muted)/var(--text); flags var(--accent) / var(--danger-strong) / var(--text) on var(--white)",
+  "states_present": [],
+  "states_missing": [],
+  "duplicates": [
+   {
+    "sel": ".m4p-hero__kicker",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 58,
+    "diff": "signal, r-xs, padding 5px 10px, uppercase"
+   },
+   {
+    "sel": ".slider-label",
+    "file": "themes/m4p_theme/assets/css/custom/layout/image-slider.css",
+    "line": 36,
+    "diff": "accent, r-xs, padding 6px 14px"
+   },
+   {
+    "sel": ".m4p-reorder__flag--price",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-intro.css",
+    "line": 167,
+    "diff": "signal-wash, r-xs, padding 1px 6px"
+   },
+   {
+    "sel": ".product-miniature .discount-amount",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 184,
+    "diff": "promo, r-xs, padding 1px 6px, fs-11"
+   },
+   {
+    "sel": "#product .product__b2b-save",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 426,
+    "diff": "discount label: success on color-mix tint, r-xs, padding 10px var(--spacing-5)"
+   },
+   {
+    "sel": ".m4p-popup__tags li",
+    "file": "themes/m4p_theme/assets/css/custom/layout/popup.css",
+    "line": 31,
+    "diff": "r-md"
+   },
+   {
+    "sel": ".m4p-contact-widget__badge",
+    "file": "modules/m4p_contactwidget/views/css/widget.css",
+    "line": 158,
+    "diff": "online badge with dot, r-md"
+   },
+   {
+    "sel": ".opc-step-badge",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 103,
+    "diff": "number counter 28px, radius var(--r-pill)"
+   },
+   {
+    "sel": ".hd-cnt",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 78,
+    "diff": "cart counter 18px, radius 9px literal (pill)"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Chip (filter chip)",
+  "selectors": [
+   {
+    "sel": ".ps-facetedsearch .active-filters__link.btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 99
+   },
+   {
+    "sel": ".subcategory-chips__chip",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 66
+   },
+   {
+    "sel": ".subcategory-chips__chip--active",
+    "file": "themes/m4p_theme/assets/css/custom/layout/listing.css",
+    "line": 81
+   }
+  ],
+  "wrapper": "active filter chip needs .ps-facetedsearch; the template adds Bootstrap `rounded-pill` (border-radius:50rem !important in theme.css @layer utilities) and `btn-sm`.",
+  "html": "<div class=\"ps-facetedsearch\"><ul class=\"active-filters__list\">\n  <li class=\"active-filters__item\"><a class=\"active-filters__link btn btn-outline-tertiary btn-sm\" href=\"#\">Typ 650 <svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></a></li>\n</ul></div>\n<div class=\"subcategory-chips\"><a class=\"subcategory-chips__chip subcategory-chips__chip--active\" href=\"#\">Wszystkie</a><a class=\"subcategory-chips__chip\" href=\"#\">Mąki pszenne</a></div>",
+  "variants": "removable active filter | subcategory chip (active/inactive) | recent search chip (.m4p-ss__chips a) | blog category pill",
+  "sizes": "active filter: padding 6px 11px, fs-12, declared r-sm but RENDERED PILL (rounded-pill !important), min-height var(--control-h-sm) 40px from .btn-sm; subcategory: min-height var(--control-h-sm), padding 0 14px, r-sm",
+  "tokens": "active filter bg rgba(var(--accent-rgb),.08) hover .16, text var(--accent); subcategory bg var(--surface-muted) hover var(--gray-border), active var(--surface-dark) + white",
+  "states_present": [
+   "hover",
+   "active (subcategory)"
+  ],
+  "states_missing": [
+   "focus-visible specific",
+   "remove-icon hover"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-ss__chips a",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 280,
+    "diff": "34px, border 1px var(--border), r-md"
+   },
+   {
+    "sel": ".m4p-blog-categories__item a",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 123,
+    "diff": "radius var(--r-pill), 1px border"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Price block (net/gross, Omnibus)",
+  "selectors": [
+   {
+    "sel": ".product-miniature__prices / __price / __price-main / __price-unit / __price-old",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 261
+   },
+   {
+    "sel": ".product-miniature__price-note, .product-miniature__prices .m4p_pricehistory",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 292
+   },
+   {
+    "sel": "#product .product__prices-block--b2b",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 352
+   },
+   {
+    "sel": "#product .product__b2b-line--main .product__b2b-price",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 389
+   },
+   {
+    "sel": "#product .product__b2b-line--secondary",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 404
+   },
+   {
+    "sel": "#product .m4p_pricehistory (Omnibus)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 455
+   },
+   {
+    "sel": ".product__prices-block--b2b … (m4p_b2b defaults, partly overridden)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 264
+   }
+  ],
+  "wrapper": "card: none (inside .product-miniature for the m4p_pricehistory rule). Product page: #product ancestor REQUIRED.",
+  "html": "<div id=\"product\"><div class=\"product__prices\"><div class=\"product__prices-block product__prices-block--b2b\">\n  <div class=\"product__b2b-stack\">\n    <div class=\"product__b2b-line product__b2b-line--main\"><span class=\"product__b2b-price\">80,10 zł</span><span class=\"product__b2b-tag\">netto</span><span class=\"product__b2b-old\">89,00 zł</span></div>\n    <div class=\"product__b2b-line product__b2b-line--secondary\"><span class=\"product__b2b-price\">98,52 zł</span><span class=\"product__b2b-tag\">brutto</span></div>\n    <div class=\"product__tax-infos\"><span class=\"m4p_pricehistory\">Najniższa cena z 30 dni przed obniżką: <span class=\"m4p_pricehistory_lowest\">84,00 zł</span></span></div>\n  </div>\n  <span class=\"product__b2b-save\"><span class=\"product__b2b-save-label\">Twój rabat</span> −10%</span>\n</div></div></div>",
+  "variants": "card price (main + unit/net-gross + old + per-pack note + Omnibus) | product page panel (main/secondary line, saving label, Omnibus) | deal price | mega panel price | search price | mini cart line price | checkout dual price (.opc-dual-price)",
+  "sizes": "card main 19px literal (display font, semibold); product main 34px literal bold; secondary var(--fs-16); notes var(--fs-12)–var(--fs-14); panel padding 18px var(--spacing-5), r-md",
+  "tokens": "main var(--text); unit/old/notes var(--text-2); Omnibus var(--text-2) with lowest var(--text); saving var(--success) on color-mix(success 12%, white); panel bg var(--surface-muted) border var(--border)",
+  "states_present": [],
+  "states_missing": [
+   "loading/updating state when the combination changes"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-deal__price",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-deal.css",
+    "line": 109,
+    "diff": "b var(--fs-26), span/s var(--fs-14)"
+   },
+   {
+    "sel": ".m4p-mp__p b",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 175,
+    "diff": "var(--fs-18) display"
+   },
+   {
+    "sel": ".m4p-ss__pr",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 377,
+    "diff": "search price"
+   },
+   {
+    "sel": ".opc-dual-price",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 759,
+    "diff": "checkout net/gross pair"
+   },
+   {
+    "sel": ".product-miniature__price-net / -gross / -tag",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 323,
+    "diff": "unused m4p_b2b dual-price classes for cards (1.15rem/0.9rem, graphite)"
+   },
+   {
+    "sel": ".m4p_pricehistory (module)",
+    "file": "modules/m4p_pricehistory/views/css/m4p_pricehistory.css",
+    "line": 1,
+    "diff": "margin-top 5px, padding 5px, inline-block – overridden to 0 in cards (product-miniature.css), kept on the product page"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Empty state",
+  "selectors": [
+   {
+    "sel": ".m4p-empty",
+    "file": "themes/m4p_theme/assets/css/custom/layout/empty-state.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-empty__icon",
+    "file": "themes/m4p_theme/assets/css/custom/layout/empty-state.css",
+    "line": 13
+   },
+   {
+    "sel": ".m4p-empty__actions .btn",
+    "file": "themes/m4p_theme/assets/css/custom/layout/empty-state.css",
+    "line": 47
+   },
+   {
+    "sel": ".m4p-empty--compact",
+    "file": "themes/m4p_theme/assets/css/custom/layout/empty-state.css",
+    "line": 56
+   },
+   {
+    "sel": "p.wishlist-list-empty",
+    "file": "themes/m4p_theme/assets/css/custom/layout/wishlist.css",
+    "line": 394
+   },
+   {
+    "sel": ":where(.m4p-blog-empty) (module fallback)",
+    "file": "modules/m4p_blog/views/css/front.css",
+    "line": 70
+   }
+  ],
+  "wrapper": "none. Theme markup: templates/components/empty-state.tpl (icon, title, text, primary and secondary action); the empty cart (page and mini cart) goes through checkout/_partials/cart-empty-state.tpl.",
+  "html": "<div class=\"m4p-empty\"><span class=\"m4p-empty__icon\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-shopping-cart\"></use></svg></span><h2 class=\"m4p-empty__title\">Koszyk jest pusty</h2><p class=\"m4p-empty__text\">Zamów ponownie z historii zamówień albo przejdź do katalogu.</p><div class=\"m4p-empty__actions\"><a class=\"btn btn-primary\" href=\"#\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-rotate-ccw\"></use></svg>Historia zamówień</a><a class=\"btn btn-outline-primary\" href=\"#\">Kontynuuj zakupy</a></div></div>",
+  "variants": "page (cart, search, empty listing, order history, credit slips, vouchers, returns, blog) | --compact (mini cart) | wishlist (module <p> drawn by wishlist.css, no actions)",
+  "sizes": "max-width 480px, padding var(--spacing-8) var(--spacing-4); icon tile var(--control-h-sm) var(--r-sm); title Sora 600 var(--fs-17); text var(--fs-15); buttons var(--control-h-sm)",
+  "tokens": "tile var(--accent-wash) / icon var(--accent); title var(--text); text var(--text-2)",
+  "states_present": [],
+  "states_missing": [],
+  "duplicates": [
+   {
+    "sel": ".m4p-ss__none",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 511,
+    "diff": "search suggestions dropdown: one line, not the component"
+   },
+   {
+    "sel": "#product #empty-product-comment",
+    "file": "themes/m4p_theme/assets/css/custom/layout/comments.css",
+    "line": 78,
+    "diff": "no reviews yet: inline line, not the component"
+   },
+   {
+    "sel": ".m4p-thread__empty",
+    "file": "modules/m4p_customermanager/views/css/front.css",
+    "line": 68,
+    "diff": "account manager thread: inline line"
+   },
+   {
+    "sel": ".cart-empty:not(body)",
+    "file": "modules/m4p_b2b/views/css/m4p_b2b.css",
+    "line": 548,
+    "diff": "m4p_b2b rule, no matching markup in the theme"
+   }
+  ]
+ },
+ {
+  "group": "content",
+  "name": "Skeleton",
+  "selectors": [],
+  "wrapper": "GAP: no skeleton/placeholder loading component anywhere (theme or m4p modules).",
+  "html": "",
+  "variants": "none",
+  "sizes": "",
+  "tokens": "",
+  "states_present": [],
+  "states_missing": [
+   "all"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "media",
+  "name": "Photo frame / ratio",
+  "selectors": [
+   {
+    "sel": ".product-miniature__image-container (1/1)",
+    "file": "themes/m4p_theme/assets/css/product-miniature.css",
+    "line": 46
+   },
+   {
+    "sel": ".m4p-blog-card__media (16/9)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/blog.css",
+    "line": 38
+   },
+   {
+    "sel": ".m4p-mp__i (4/3)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 167
+   },
+   {
+    "sel": ".m4p-deal__media",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-deal.css",
+    "line": 52
+   },
+   {
+    "sel": ".m4p-deal__media (module 4/3)",
+    "file": "modules/m4p_dealofday/views/css/front.css",
+    "line": 21
+   }
+  ],
+  "wrapper": "none per frame (card frame clips via the card)",
+  "html": "<div class=\"product-miniature__image-container\" style=\"width:240px\"><a class=\"product-miniature__image-link\" href=\"#\"><img class=\"product-miniature__image\" src=\"\" alt=\"\"></a></div>\n<a class=\"m4p-blog-card__media\" href=\"#\" style=\"width:320px\"><img src=\"\" alt=\"\"></a>",
+  "variants": "1/1 product | 16/9 article | 4/3 mega promo and deal | 16/10 hero and about on phones | fixed thumbs 52px (mini cart), 40px (drawer), 48px (search)",
+  "sizes": "object-fit cover; radii: none inside cards, var(--r-md) for thumbs, 8px literal for .m4p-mp__i",
+  "tokens": "placeholder bg var(--image-bg) (= --surface-muted value) or var(--surface-muted)",
+  "states_present": [],
+  "states_missing": [
+   "loading/blur-up placeholder",
+   "missing-image state (only .hd-noimg letter tile)"
+  ],
+  "duplicates": [
+   {
+    "sel": ".hd-mc-i",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 114,
+    "diff": "52px thumb, r-md"
+   },
+   {
+    "sel": ".dw-cats img",
+    "file": "themes/m4p_theme/assets/css/custom/layout/megamenu.css",
+    "line": 317,
+    "diff": "40px, r-md"
+   },
+   {
+    "sel": ".m4p-ss__i",
+    "file": "modules/m4p_searchsuggest/views/css/front.css",
+    "line": 314,
+    "diff": "search thumb"
+   },
+   {
+    "sel": ".hd-noimg",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 42,
+    "diff": "letter tile when no image"
+   }
+  ]
+ },
+ {
+  "group": "media",
+  "name": "Video with poster",
+  "selectors": [
+   {
+    "sel": ".m4p-hero__video",
+    "file": "modules/m4p_heroslider/views/css/front.css",
+    "line": 13
+   },
+   {
+    "sel": ".m4p-hero__slide.is-playing .m4p-hero__video",
+    "file": "modules/m4p_heroslider/views/css/front.css",
+    "line": 15
+   },
+   {
+    "sel": ".m4p-about__video",
+    "file": "modules/m4p_homeabout/views/css/front.css",
+    "line": 15
+   },
+   {
+    "sel": ".m4p-about__toggle",
+    "file": "modules/m4p_homeabout/views/css/front.css",
+    "line": 30
+   },
+   {
+    "sel": ".m4p-about__toggle (theme)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-about.css",
+    "line": 68
+   }
+  ],
+  "wrapper": "module structure: .m4p-hero__media / .m4p-about__media; the \"poster\" is the <picture> underneath, the <video> fades in on .is-playing (no poster attribute). Needs module JS to play.",
+  "html": "<div class=\"m4p-about__media\" style=\"--m4p-about-inline:24px\">\n  <picture class=\"m4p-about__picture\"><img src=\"\" alt=\"\"></picture>\n  <video class=\"m4p-about__video\" muted playsinline loop preload=\"none\" aria-hidden=\"true\"></video>\n  <button class=\"m4p-about__toggle\" type=\"button\" aria-label=\"Odtwórz film\"><svg class=\"m4p-about__icon-play\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\" fill=\"currentColor\"/></svg></button>\n</div>",
+  "variants": "hero slide video (autoplay, paused via hero button) | about section video with play/pause toggle",
+  "sizes": "about media height clamp(440px, 40vw, 620px), 16/10 on phones; toggle 44px CIRCLE (module), white .9",
+  "tokens": "toggle text var(--text), hover var(--white), focus outline 2px var(--signal); module bg #1c1c1a/#fff literals",
+  "states_present": [
+   "playing (.is-playing)",
+   "toggle on/off",
+   "focus-visible"
+  ],
+  "states_missing": [
+   "loading/buffering",
+   "error"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "media",
+  "name": "Slider controls (arrows, dots, progress)",
+  "selectors": [
+   {
+    "sel": ".m4p-hero__button",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 135
+   },
+   {
+    "sel": ".m4p-hero__button:hover",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 144
+   },
+   {
+    "sel": ".m4p-hero__step / span / i (progress dots)",
+    "file": "modules/m4p_heroslider/views/css/front.css",
+    "line": 20
+   },
+   {
+    "sel": ".m4p-hero__count",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-hero.css",
+    "line": 126
+   },
+   {
+    "sel": ".rail-controls__button",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product-rails.css",
+    "line": 31
+   },
+   {
+    "sel": "#ps_imageslider .carousel-indicators [data-bs-target]",
+    "file": "themes/m4p_theme/assets/css/custom/layout/image-slider.css",
+    "line": 81
+   }
+  ],
+  "wrapper": "hero controls need .m4p-hero (dark, module base CSS) > .m4p-hero__controls > .m4p-hero__controls-row; the module front.css (priority 150) must load BEFORE home-hero.css, otherwise its 44px round button wins",
+  "html": "<section class=\"m4p-hero\" style=\"padding:24px\"><div class=\"m4p-hero__controls\" style=\"position:static\"><div class=\"m4p-hero__controls-row\">\n  <span class=\"m4p-hero__count\">01 / 03</span>\n  <div class=\"m4p-hero__progress\"><button type=\"button\" class=\"m4p-hero__step\" aria-current=\"true\"><span><i style=\"transform:scaleX(.6)\"></i></span></button><button type=\"button\" class=\"m4p-hero__step\"><span><i></i></span></button><button type=\"button\" class=\"m4p-hero__step\"><span><i></i></span></button></div>\n  <div class=\"m4p-hero__buttons\"><button type=\"button\" class=\"m4p-hero__button\" aria-label=\"Poprzedni slajd\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-left\"></use></svg></button><button type=\"button\" class=\"m4p-hero__button\" aria-label=\"Następny slajd\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-arrow-right\"></use></svg></button><button type=\"button\" class=\"m4p-hero__button\" aria-label=\"Wstrzymaj\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"/></svg></button></div>\n</div></div></section>",
+  "variants": "hero arrows + pause (on photo) | product rail arrows (on page) | hero progress steps | ps_imageslider bars (unused on home) | product gallery chevrons | gallery modal arrows",
+  "sizes": "hero button var(--control-h) square (48/52), border 1.5px, radius var(--r-sm) – CONFIRMED same box as the secondary button declaration; rail button var(--tap) 44px, border 1px, r-sm; hero step hit area 44px, bar 3px radius 2px",
+  "tokens": "hero button border rgba(var(--white-rgb),0.7), transparent, hover bg var(--white) text var(--text), focus outline var(--signal); steps track rgba(255,255,255,.4) fill #fff (module literals); rail: var(--border)/var(--accent)",
+  "states_present": [
+   "hover",
+   "focus-visible",
+   "paused/playing icon swap",
+   "rail disabled"
+  ],
+  "states_missing": [
+   "hero button active/disabled",
+   "hero arrow hidden at ends"
+  ],
+  "duplicates": [
+   {
+    "sel": ".products-carousel__arrow",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home.css",
+    "line": 223,
+    "diff": "36px CIRCLE (50%) – conflicts with the r-sm arrows"
+   },
+   {
+    "sel": "#product .product__carousel .carousel-control-prev/next",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 60,
+    "diff": "bare 22px chevron in 44px hit area, no chrome, visible on hover"
+   },
+   {
+    "sel": ".product-images-modal .carousel-control-prev/next",
+    "file": "themes/m4p_theme/assets/css/custom/layout/product.css",
+    "line": 253,
+    "diff": "52px CIRCLE white with shadow-md"
+   },
+   {
+    "sel": "#ps_imageslider .carousel-control-prev/next",
+    "file": "themes/m4p_theme/assets/css/custom/layout/image-slider.css",
+    "line": 87,
+    "diff": "display:none !important (dead rules for position/hover follow)"
+   },
+   {
+    "sel": ".m4p-hero__button (module default)",
+    "file": "modules/m4p_heroslider/views/css/front.css",
+    "line": 24,
+    "diff": "44px, 1px rgba(255,255,255,.55), 50% radius, rgba(28,28,26,.55) bg – overridden by home-hero.css (except bg/color)"
+   }
+  ]
+ },
+ {
+  "group": "feedback",
+  "name": "Progress bar",
+  "selectors": [
+   {
+    "sel": ".hd-bar",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 127
+   },
+   {
+    "sel": ".hd-bar i",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 128
+   },
+   {
+    "sel": ".hd-bar.is-ok i",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 129
+   },
+   {
+    "sel": ".m4p-deal__bar",
+    "file": "themes/m4p_theme/assets/css/custom/layout/home-deal.css",
+    "line": 132
+   },
+   {
+    "sel": ".m4p-deal__bar (module)",
+    "file": "modules/m4p_dealofday/views/css/front.css",
+    "line": 30
+   },
+   {
+    "sel": ".m4p-hero__step span (module, hero slide progress)",
+    "file": "modules/m4p_heroslider/views/css/front.css",
+    "line": 21
+   }
+  ],
+  "wrapper": ".hd-bar: none (fill width from --hd-progress); .m4p-deal__bar: module base CSS + --m4p-deal-fill on <i>",
+  "html": "<div class=\"hd-bar\" style=\"--hd-progress:62%;max-width:320px\"><i></i></div>\n<div class=\"hd-bar is-ok\" style=\"--hd-progress:100%;max-width:320px\"><i></i></div>\n<span class=\"m4p-deal__bar\" style=\"display:block;max-width:320px\"><i style=\"--m4p-deal-fill:40%\"></i></span>",
+  "variants": "minimum-order meter (signal → accent when reached) | deal pool meter | hero slide progress | progress-ring component (components/progress-circle.tpl, no theme CSS)",
+  "sizes": "height var(--bar-h) (6px); radius var(--r-xs) (hd, deal theme), module fallbacks var(--bar-h, 6px) / var(--r-xs, 2px) (hero); m4p_dealofday base radius 3px literal",
+  "tokens": "track var(--surface-muted) / var(--border-soft); fill var(--signal) (hd) or var(--accent) (deal, hd .is-ok)",
+  "states_present": [
+   "complete (.is-ok)",
+   "animated width"
+  ],
+  "states_missing": [
+   "indeterminate",
+   "label pattern"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "feedback",
+  "name": "Countdown",
+  "selectors": [
+   {
+    "sel": ".m4p-countdown",
+    "file": "themes/m4p_theme/assets/css/custom/layout/countdown.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-countdown__time",
+    "file": "themes/m4p_theme/assets/css/custom/layout/countdown.css",
+    "line": 16
+   },
+   {
+    "sel": ".hd-cut .hd-timer",
+    "file": "themes/m4p_theme/assets/css/custom/layout/header.css",
+    "line": 52
+   },
+   {
+    "sel": ".m4p-deal__clock (module base)",
+    "file": "modules/m4p_dealofday/views/css/front.css",
+    "line": 19
+   }
+  ],
+  "wrapper": "none. Header strip: the clock icon sits at the start of .hd-msg and only the time (.m4p-countdown__time) is bold white; the [1]…[/1] markers in the translation mark the time.",
+  "html": "<p class=\"m4p-countdown\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-clock\"></use></svg>Do końca promocji <b class=\"m4p-countdown__time\">2 h 15 min</b></p>\n<p class=\"m4p-deal__clock m4p-countdown\"><svg class=\"m4p-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-clock\"></use></svg><time datetime=\"PT3H12M45S\">03:12:45</time><span>do 14:00 dziś</span></p>",
+  "variants": "inline text (deal card, sections) | header strip on the dark band (time in var(--white))",
+  "sizes": "var(--fs-14), icon 16–20 px, gap var(--spacing-2)",
+  "tokens": "icon var(--warn); text inherits; time var(--fw-semibold), tabular-nums",
+  "states_present": [
+   "closed state (data-state, label swap)",
+   "[hidden]"
+  ],
+  "states_missing": [
+   "urgent (<1h) style"
+  ],
+  "duplicates": []
+ },
+ {
+  "group": "feedback",
+  "name": "Loader",
+  "selectors": [
+   {
+    "sel": ".m4p-loader",
+    "file": "themes/m4p_theme/assets/css/custom/layout/loader.css",
+    "line": 2
+   },
+   {
+    "sel": ".m4p-loader--lg",
+    "file": "themes/m4p_theme/assets/css/custom/layout/loader.css",
+    "line": 18
+   },
+   {
+    "sel": ".btn[aria-busy] / .btn:has(> .m4p-loader) (icon swap)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/loader.css",
+    "line": 30
+   },
+   {
+    "sel": ".page-loader",
+    "file": "themes/m4p_theme/assets/css/custom/layout/loader.css",
+    "line": 43
+   }
+  ],
+  "wrapper": "none. Inside a .btn the ring replaces the .m4p-icon and the label stays; set aria-busy=\"true\" on the button. In a panel: .m4p-loader-panel with role=\"status\" and a visually hidden or visible text line.",
+  "html": "<button class=\"btn btn-primary\" type=\"button\" aria-busy=\"true\" disabled><span class=\"m4p-loader\" aria-hidden=\"true\"></span>Zapisywanie</button> <button class=\"btn btn-outline-primary\" type=\"button\" aria-busy=\"true\" disabled><span class=\"m4p-loader\" aria-hidden=\"true\"></span>Sprawdzanie</button>\n<div class=\"m4p-loader-panel\" role=\"status\"><span class=\"m4p-loader m4p-loader--lg\" aria-hidden=\"true\"></span><span>Wczytujemy produkty</span></div>",
+  "variants": "in a button (20 px, 2px stroke; light ring on solid buttons) | panel / page loader --lg (32 px, 3px stroke)",
+  "sizes": "var(--spacing-5) / --lg var(--spacing-8); stroke 2px / 3px",
+  "tokens": "head var(--accent), track rgba(var(--accent-rgb), .2) / --lg var(--accent-wash); on solid buttons var(--white) on rgba(var(--white-rgb), .35)",
+  "states_present": [
+   "aria-busy (icon hidden)",
+   "prefers-reduced-motion (slower)"
+  ],
+  "states_missing": [
+   "skeleton"
+  ],
+  "duplicates": [
+   {
+    "sel": ".opc-cta.is-loading::after",
+    "file": "themes/m4p_theme/assets/css/custom/layout/checkout.css",
+    "line": 269,
+    "diff": "ps_onepagecheckout draws its own ring in a pseudo-element; the theme gives it the same size, colours and animation"
+   },
+   {
+    "sel": ".faceted-overlay { display:none }",
+    "file": "themes/m4p_theme/assets/css/custom/layout/filters.css",
+    "line": 384,
+    "diff": "facets module overlay suppressed; the page loader shows instead"
+   },
+   {
+    "sel": "qty-input.tpl .spinner-border",
+    "file": "themes/m4p_theme/templates/components/qty-input.tpl",
+    "line": 36,
+    "diff": "kept as the hook theme.js toggles; drawn by .m4p-loader"
+   }
+  ]
+ },
+ {
+  "group": "feedback",
+  "name": "Success / error message (inline)",
+  "selectors": [
+   {
+    "sel": ".m4p-msg` + `.m4p-msg--success / --danger / --warning / --info",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": "2, :21"
+   },
+   {
+    "sel": ".m4p-msg__icon (sprite _partials/message-icon.tpl)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": 30
+   },
+   {
+    "sel": ".m4p-msg__body / __title / __text",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": "38, :49"
+   },
+   {
+    "sel": ".m4p-msg__action",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": 52
+   },
+   {
+    "sel": ".m4p-msg__close",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": 60
+   },
+   {
+    "sel": ".m4p-field-error (field error)",
+    "file": "themes/m4p_theme/assets/css/custom/layout/messages.css",
+    "line": 86
+   }
+  ],
+  "wrapper": "none. Bootstrap `.alert` / `.alert-success / -danger / -warning / -info` outside `#notifications` take the same look (module and core markup); `#notifications` toasts are not part of it",
+  "html": "<div class=\"m4p-msg m4p-msg--success\" role=\"status\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-circle-check\"></use></svg><div class=\"m4p-msg__body\"><p class=\"m4p-msg__title\">Cennik wysłany</p><p class=\"m4p-msg__text\">Sprawdź skrzynkę podanego adresu.</p><a class=\"m4p-msg__action\" href=\"#\">Zobacz katalog</a></div><button type=\"button\" class=\"m4p-msg__close\" aria-label=\"Zamknij\" title=\"Zamknij\"><svg class=\"m4p-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-x\"></use></svg></button></div>\n<div class=\"m4p-msg m4p-msg--danger\" role=\"alert\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-circle-alert\"></use></svg><p class=\"m4p-msg__body\">Wybierz metodę dostawy.</p></div>\n<div class=\"m4p-msg m4p-msg--warning\" role=\"status\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-triangle-alert\"></use></svg><p class=\"m4p-msg__body\">Najpierw wybierz metodę dostawy.</p></div>\n<div class=\"m4p-msg m4p-msg--info\" role=\"status\"><svg class=\"m4p-icon m4p-msg__icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-info\"></use></svg><p class=\"m4p-msg__body\">Nie masz jeszcze zamówień.</p></div>\n<input class=\"form-control\" id=\"ds-email\" aria-invalid=\"true\" aria-describedby=\"ds-email-error\" value=\"jan@\"><div class=\"m4p-field-error\" id=\"ds-email-error\"><svg class=\"m4p-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-circle-alert\"></use></svg><ul><li>Wpisz pełny adres e-mail.</li></ul></div>",
+  "variants": "success / danger / warning / info; field error (13 px line under a control)",
+  "sizes": "padding var(--spacing-3) var(--spacing-4), gap var(--spacing-3), radius var(--r-md), no border, fs-14 / lh-relaxed; icon 20 px; close button var(--control-h-sm) square, r-sm; field error fs-13, icon 16 px",
+  "tokens": "bg: success var(--success-bg), danger var(--danger-bg), warning var(--signal-wash), info var(--accent-wash); icon: var(--success) / var(--danger-strong) / var(--warn) / var(--accent); title var(--text) 600, sentence after a title var(--text-2), single sentence var(--text); action var(--accent) 600 underlined; field error text var(--danger-strong)",
+  "states_present": [
+   "hidden (`[hidden]`), dismiss (`data-bs-dismiss=\"alert\"` on `.alert`), close hover; jQuery `.show()` keeps flex"
+  ],
+  "states_missing": [
+   "–"
+  ],
+  "duplicates": [
+   {
+    "sel": ".m4p-popup__status",
+    "file": "modules/m4p_advancedpopup",
+    "line": "",
+    "diff": "outputs `m4p-msg m4p-msg--success/--danger`, module fallback styles under `:where()`"
+   },
+   {
+    "sel": ".m4p-reorder__status",
+    "file": "modules/m4p_homeintro",
+    "line": "",
+    "diff": "reorder board status: outputs `m4p-msg m4p-msg--info/--success/--warning/--danger` (adding / added / partly added / not added) with the cart link as `m4p-msg__action`, module fallback under `:where()`; inset in the board by home-intro.css:110"
+   },
+   {
+    "sel": ".hd-mc-err",
+    "file": "themes/m4p_theme/assets/js/header.js",
+    "line": 160,
+    "diff": "mini cart line error: `m4p-msg m4p-msg--danger` built by showCartError()"
+   },
+   {
+    "sel": ".m4p-ss__err",
+    "file": "modules/m4p_searchsuggest",
+    "line": "",
+    "diff": "add-to-cart error under a suggestion: outputs `m4p-msg m4p-msg--danger`, module fallback under `:where()`"
+   },
+   {
+    "sel": ".m4p-contact-widget__msg / __field-error",
+    "file": "modules/m4p_contactwidget",
+    "line": "",
+    "diff": "sending error `m4p-msg--danger`, thank-you `m4p-msg--success`; wrong phone / e-mail and missing consent as `m4p-field-error` under the control (`aria-invalid`, `aria-describedby`); module fallback under `:where()`, `--m4p-cw-error-wash`"
+   },
+   {
+    "sel": ".m4p-cv-notice",
+    "file": "modules/m4p_customerverify/views/js/notice.js",
+    "line": 1,
+    "diff": "one-time account notices on the home page: `alert alert-success m4p-msg m4p-msg--success` with the circle-check icon, title and sentence; placed above the home content by home.css (max 760 px, var(--spacing-2) above, var(--spacing-7) below)"
+   }
+  ],
+  "notes": "Markup: error `role=\"alert\"`, the others `role=\"status\"`; a field with an error carries `aria-invalid=\"true\"` and `aria-describedby=\"<id>-error\"` pointing to `.m4p-field-error` (`_partials/form-errors.tpl` with `field_id`)."
+ }
+]

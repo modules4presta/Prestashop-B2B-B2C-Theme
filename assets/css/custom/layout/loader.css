@@ -1,0 +1,51 @@
+/* Ring spinner. Light ring for solid buttons, accent ring elsewhere; --lg for panels and the page loader. */
+.m4p-loader {
+  --loader-size: var(--spacing-5);
+  --loader-stroke: 2px;
+  --loader-track: rgba(var(--accent-rgb), 0.2);
+  --loader-head: var(--accent);
+  display: inline-block;
+  flex: none;
+  width: var(--loader-size);
+  height: var(--loader-size);
+  border: var(--loader-stroke) solid var(--loader-track);
+  border-top-color: var(--loader-head);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: m4p-loader-spin 0.8s linear infinite;
+}
+
+.m4p-loader--lg {
+  --loader-size: var(--spacing-8);
+  --loader-stroke: 3px;
+  --loader-track: var(--accent-wash);
+}
+
+.btn:is(.btn-primary, .btn-dark, .btn-success, .btn-danger) .m4p-loader {
+  --loader-track: rgba(var(--white-rgb), 0.35);
+  --loader-head: var(--white);
+}
+
+/* The ring takes the icon's place; the label stays. */
+:is(.btn, button)[aria-busy="true"] { cursor: progress; }
+:is(.btn, button)[aria-busy="true"] > .m4p-icon,
+:is(.btn, button):has(> .m4p-loader:not(.d-none)) > .m4p-icon { display: none; }
+
+.m4p-loader-panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-6);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.page-loader {
+  background: rgba(var(--white-rgb), 0.75);
+}
+
+@keyframes m4p-loader-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-loader { animation-duration: 3s; }
+}

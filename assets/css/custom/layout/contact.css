@@ -1,0 +1,42 @@
+/* Contact page (variant B): three ways of contact, the form card and the address */
+.m4p-ct-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-4); margin: 0 0 var(--spacing-6); padding: 0; list-style: none; }
+.m4p-ct-box { display: grid; gap: var(--spacing-3); align-content: start; min-width: 0; padding: 18px var(--spacing-5); border: 1px solid var(--border-soft); border-radius: var(--r-card); background: var(--surface); }
+.m4p-ct-box__label { display: flex; align-items: center; gap: var(--spacing-2); margin: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
+.m4p-ct-box__label .m4p-icon { color: var(--accent); }
+.m4p-ct-box__value { margin: 0; font-weight: var(--fw-semibold); color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+a.m4p-ct-box__value:hover { color: var(--accent); }
+.m4p-ct-box__note { margin: 0; font-size: var(--fs-13); line-height: var(--lh-relaxed); color: var(--text-2); }
+.m4p-ct-box__btn { justify-self: start; }
+
+.m4p-ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--spacing-6); align-items: start; }
+.m4p-ct-card { min-width: 0; padding: var(--spacing-6); border: 1px solid var(--border-soft); border-radius: var(--r-card); background: var(--surface); }
+.m4p-ct-card__title { margin: 0 0 var(--spacing-4); font: var(--fw-semibold) var(--fs-18) / var(--lh-snug) var(--font-display); color: var(--text); }
+.m4p-ct-address__lines { margin: 0; line-height: var(--lh-relaxed); color: var(--text); }
+.m4p-ct-address__lines b { font-weight: var(--fw-semibold); }
+.m4p-ct-address__btn { width: 100%; }
+
+/* contact form of the contactform module */
+/* the fields keep the 1rem of Bootstrap's .mb-3 (a layered !important utility) as the space between them */
+.m4p-cf__form > .m4p-msg { margin: 0 0 var(--spacing-4); }
+.m4p-cf__form textarea.form-control { min-height: 140px; resize: vertical; }
+.m4p-cf__form .form-control[readonly] { background: var(--surface-soft); color: var(--text-2); }
+.m4p-cf__optional { font-weight: var(--fw-normal); color: var(--text-2); }
+.m4p-cf__drop { position: relative; display: flex; align-items: center; gap: var(--spacing-3); padding: 14px var(--spacing-4); border: 1px dashed var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--text); cursor: pointer; }
+.m4p-cf__drop:hover, .m4p-cf__drop:focus-within { border-color: var(--accent); }
+.m4p-cf__drop > .m4p-icon { flex: none; color: var(--accent); }
+.m4p-cf__drop span { display: grid; gap: 2px; min-width: 0; }
+.m4p-cf__drop b { font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.m4p-cf__drop small { font-size: var(--fs-13); color: var(--text-2); }
+.m4p-cf__file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.m4p-cf__submit { width: 100%; min-height: var(--control-h); }
+.m4p-cf__sent { display: grid; gap: var(--spacing-4); }
+.m4p-cf__sent > .m4p-msg { margin: 0; }
+.m4p-cf__sent-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-3); }
+
+@media (max-width: 1023px) {
+  .m4p-ct-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575px) {
+  .m4p-ct-card { padding: 18px var(--spacing-4); }
+  .m4p-ct-paths { grid-template-columns: minmax(0, 1fr); }
+}

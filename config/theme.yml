@@ -1,0 +1,480 @@
+name: m4p_theme
+display_name: "M4P B2B & B2C Theme"
+version: 1.0.1
+author:
+  name: "Nice Code sp. z o.o. (Modules4Presta)"
+  email: "contact@modules4presta.io"
+  url: "https://modules4presta.io"
+
+meta:
+  compatibility:
+    from: 9.1.0
+    to: ~9.1.0
+    framework: bootstrap-v5.3.3
+
+  available_layouts:
+    layout-full-width:
+      name: Full Width
+      description: No side columns, ideal for distraction-free pages such as product pages.
+    layout-both-columns:
+      name: Three Columns
+      description: One large central column and 2 side columns.
+    layout-left-column:
+      name: Two Columns, small left column
+      description: Two columns with a small left column
+    layout-right-column:
+      name: Two Columns, small right column
+      description: Two columns with a small right column
+
+assets:
+  # Theme sections, one file each. The list order is the cascade order (all at priority 1000; the sort is
+  # stable), so b2b-base stays last and the product card (1001) comes after every section. Module stylesheets
+  # registered at 1000 in actionFrontControllerSetMedia land after the theme. Do not @import between them.
+  css:
+    all:
+      - id: theme-globals
+        path: /assets/css/custom/globals.css
+        media: all
+        priority: 1000
+      - id: theme-buttons
+        path: /assets/css/custom/layout/buttons.css
+        media: all
+        priority: 1000
+      - id: theme-header
+        path: /assets/css/custom/layout/header.css
+        media: all
+        priority: 1000
+      - id: theme-home
+        path: /assets/css/custom/layout/home.css
+        media: all
+        priority: 1000
+      - id: theme-product-rails
+        path: /assets/css/custom/layout/product-rails.css
+        media: all
+        priority: 1000
+      - id: theme-home-hero
+        path: /assets/css/custom/layout/home-hero.css
+        media: all
+        priority: 1000
+      - id: theme-home-intro
+        path: /assets/css/custom/layout/home-intro.css
+        media: all
+        priority: 1000
+      - id: theme-home-onboarding
+        path: /assets/css/custom/layout/home-onboarding.css
+        media: all
+        priority: 1000
+      - id: theme-home-catalog
+        path: /assets/css/custom/layout/home-catalog.css
+        media: all
+        priority: 1000
+      - id: theme-home-deal
+        path: /assets/css/custom/layout/home-deal.css
+        media: all
+        priority: 1000
+      - id: theme-home-banners
+        path: /assets/css/custom/layout/home-banners.css
+        media: all
+        priority: 1000
+      - id: theme-home-brands
+        path: /assets/css/custom/layout/home-brands.css
+        media: all
+        priority: 1000
+      - id: theme-home-blog
+        path: /assets/css/custom/layout/home-blog.css
+        media: all
+        priority: 1000
+      - id: theme-home-about
+        path: /assets/css/custom/layout/home-about.css
+        media: all
+        priority: 1000
+      - id: theme-listing
+        path: /assets/css/custom/layout/listing.css
+        media: all
+        priority: 1000
+      - id: theme-filters
+        path: /assets/css/custom/layout/filters.css
+        media: all
+        priority: 1000
+      - id: theme-not-found
+        path: /assets/css/custom/layout/not-found.css
+        media: all
+        priority: 1000
+      - id: theme-product
+        path: /assets/css/custom/layout/product.css
+        media: all
+        priority: 1000
+      - id: theme-banner
+        path: /assets/css/custom/layout/banner.css
+        media: all
+        priority: 1000
+      - id: theme-newsletter
+        path: /assets/css/custom/layout/newsletter.css
+        media: all
+        priority: 1000
+      - id: theme-image-slider
+        path: /assets/css/custom/layout/image-slider.css
+        media: all
+        priority: 1000
+      - id: theme-footer
+        path: /assets/css/custom/layout/footer.css
+        media: all
+        priority: 1000
+      - id: theme-comments
+        path: /assets/css/custom/layout/comments.css
+        media: all
+        priority: 1000
+      - id: theme-auth
+        path: /assets/css/custom/layout/auth.css
+        media: all
+        priority: 1000
+      - id: theme-checkout
+        path: /assets/css/custom/layout/checkout.css
+        media: all
+        priority: 1000
+      - id: theme-cart-modal
+        path: /assets/css/custom/layout/cart-modal.css
+        media: all
+        priority: 1000
+      - id: theme-cart
+        path: /assets/css/custom/layout/cart.css
+        media: all
+        priority: 1000
+      - id: theme-order-summary
+        path: /assets/css/custom/layout/order-summary.css
+        media: all
+        priority: 1000
+      - id: theme-order-confirmation
+        path: /assets/css/custom/layout/order-confirmation.css
+        media: all
+        priority: 1000
+      - id: theme-account
+        path: /assets/css/custom/layout/account.css
+        media: all
+        priority: 1000
+      - id: theme-wishlist
+        path: /assets/css/custom/layout/wishlist.css
+        media: all
+        priority: 1000
+      - id: theme-pages
+        path: /assets/css/custom/layout/pages.css
+        media: all
+        priority: 1000
+      - id: theme-blog
+        path: /assets/css/custom/layout/blog.css
+        media: all
+        priority: 1000
+      - id: theme-contact-widget
+        path: /assets/css/custom/layout/contact-widget.css
+        media: all
+        priority: 1000
+      - id: theme-contact
+        path: /assets/css/custom/layout/contact.css
+        media: all
+        priority: 1000
+      - id: theme-popup
+        path: /assets/css/custom/layout/popup.css
+        media: all
+        priority: 1000
+      - id: theme-cookies
+        path: /assets/css/custom/layout/cookies.css
+        media: all
+        priority: 1000
+      - id: theme-mobile-parity
+        path: /assets/css/custom/layout/mobile-parity.css
+        media: all
+        priority: 1000
+      - id: theme-reviews-inline
+        path: /assets/css/custom/layout/reviews-inline.css
+        media: all
+        priority: 1000
+      - id: theme-notifications
+        path: /assets/css/custom/layout/notifications.css
+        media: all
+        priority: 1000
+      - id: theme-forms
+        path: /assets/css/custom/layout/forms.css
+        media: all
+        priority: 1000
+      - id: theme-switch
+        path: /assets/css/custom/layout/switch.css
+        media: all
+        priority: 1000
+      - id: theme-segmented
+        path: /assets/css/custom/layout/segmented.css
+        media: all
+        priority: 1000
+      - id: theme-password-field
+        path: /assets/css/custom/layout/password-field.css
+        media: all
+        priority: 1000
+      - id: theme-messages
+        path: /assets/css/custom/layout/messages.css
+        media: all
+        priority: 1000
+      - id: theme-loader
+        path: /assets/css/custom/layout/loader.css
+        media: all
+        priority: 1000
+      - id: theme-countdown
+        path: /assets/css/custom/layout/countdown.css
+        media: all
+        priority: 1000
+      - id: theme-empty-state
+        path: /assets/css/custom/layout/empty-state.css
+        media: all
+        priority: 1000
+      - id: theme-label
+        path: /assets/css/custom/layout/label.css
+        media: all
+        priority: 1000
+      - id: theme-table
+        path: /assets/css/custom/layout/table.css
+        media: all
+        priority: 1000
+      - id: theme-cms
+        path: /assets/css/custom/layout/cms.css
+        media: all
+        priority: 1000
+      - id: theme-doc
+        path: /assets/css/custom/layout/doc.css
+        media: all
+        priority: 1000
+      - id: theme-layout-fixes
+        path: /assets/css/custom/layout/layout-fixes.css
+        media: all
+        priority: 1000
+      - id: theme-b2b-base
+        path: /assets/css/custom/layout/b2b-base.css
+        media: all
+        priority: 1000
+      - id: theme-product-miniature
+        path: /assets/css/product-miniature.css
+        media: all
+        priority: 1001
+
+# Modules the theme is built for; a theme ZIP carries them in dependencies/modules.
+dependencies:
+  modules:
+    - m4p_core
+    - m4p_megamenu
+    - m4p_searchsuggest
+    - m4p_heroslider
+    - m4p_homeintro
+    - m4p_homefeatures
+    - m4p_homecategories
+    - m4p_dealofday
+    - m4p_homebanner
+    - m4p_homebrands
+    - m4p_blog
+    - m4p_homeabout
+    - m4p_contactwidget
+    - m4p_cookies
+
+global_settings:
+  configuration:
+    PS_IMAGE_QUALITY: jpg
+    PS_IMAGE_FORMAT: "jpg,webp"
+    PS_JPEG_QUALITY: 80
+    HOME_FEATURED_NBR: 10
+    NEW_PRODUCTS_NBR: 10
+    BLOCKSPECIALS_SPECIALS_NBR: 10
+    PS_BLOCK_BESTSELLERS_TO_DISPLAY: 10
+    PRODUCTS_VIEWED_NBR: 4
+    CATEGORYPRODUCTS_DISPLAY_PRODUCTS: 4
+    PSR_ICON_COLOR: "#0f5257"
+    PSR_TEXT_COLOR: "#212529"
+    PS_CSS_THEME_CACHE: 1
+    PS_JS_THEME_CACHE: 1
+  modules:
+    to_enable:
+      - m4p_core
+      - m4p_megamenu
+      - m4p_searchsuggest
+      - m4p_heroslider
+      - m4p_homeintro
+      - m4p_homefeatures
+      - m4p_homecategories
+      - m4p_dealofday
+      - m4p_homebanner
+      - m4p_homebrands
+      - m4p_blog
+      - m4p_homeabout
+      - m4p_contactwidget
+      - m4p_cookies
+      - blockwishlist
+    to_disable:
+      - blockreassurance
+      - ps_sharebuttons
+      - ps_imageslider
+      - ps_brandlist
+      - ps_supplierlist
+  hooks:
+    modules_to_unhook:
+      displayFooter:
+        - ps_socialfollow
+      displaySearch:
+        - ps_searchbar
+      displayHome:
+        - ps_newproducts
+        - ps_specials
+        - ps_customtext
+        - ps_banner
+    modules_to_hook:
+      displayNav1:
+        - ps_contactinfo
+        # Keep existing hooks and append them after
+        - ~
+      displayNav2:
+        - ps_shoppingcart
+        # Keep existing hooks and append them after
+        - ~
+      displayHome:
+        - m4p_heroslider
+        - m4p_homeintro
+        - m4p_homefeatures
+        - m4p_homecategories
+        - m4p_dealofday
+        - ps_bestsellers
+        - m4p_homebanner
+        - ps_featuredproducts
+        - m4p_homebrands
+        - m4p_blog
+        - m4p_homeabout
+        # Keep existing hooks and append them after
+        - ~
+      displayFooterBefore:
+        - ps_socialfollow
+        - ps_emailsubscription
+        # Keep existing hooks and append them after
+        - ~
+      displayFooter:
+        - ps_linklist
+        - ps_customeraccountlinks
+        - ps_contactinfo
+        # Keep existing hooks and append them after
+        - ~
+      displayLeftColumn:
+        - ps_facetedsearch
+        # Keep existing hooks and append them after
+        - ~
+      displayContactLeftColumn:
+        - ps_contactinfo
+        # Keep existing hooks and append them after
+        - ~
+      displayContactRightColumn:
+        - ps_contactinfo
+        # Keep existing hooks and append them after
+        - ~
+      displayContactContent:
+        - contactform
+        # Keep existing hooks and append them after
+        - ~
+      displayProductAdditionalInfo:
+        - productcomments
+        - ps_emailalerts
+        - ps_viewedproduct
+        # Keep existing hooks and append them after
+        - ~
+      displayProductListReviews:
+        - productcomments
+        # Keep existing hooks and append them after
+        - ~
+      displayFooterProduct:
+        - productcomments
+        - ps_categoryproducts
+        - ps_viewedproduct
+        # Keep existing hooks and append them after
+        - ~
+      displayCrossSellingShoppingCart:
+        - ps_featuredproducts
+        # Keep existing hooks and append them after
+        - ~
+      displayCustomerAccount:
+        - ps_emailalerts
+        - psgdpr
+        # Keep existing hooks and append them after
+        - ~
+      displayGDPRConsent:
+        - psgdpr
+        # Keep existing hooks and append them after
+        - ~
+
+  image_types:
+    cart_default:
+      width: 125
+      height: 125
+      scope: [products]
+    small_default:
+      width: 98
+      height: 98
+      scope: [products, categories, manufacturers, suppliers]
+    medium_default:
+      width: 452
+      height: 452
+      scope: [products, manufacturers, suppliers]
+    large_default:
+      width: 800
+      height: 800
+      scope: [products, manufacturers, suppliers]
+    home_default:
+      width: 250
+      height: 250
+      scope: [products]
+    category_default:
+      width: 180
+      height: 180
+      scope: [categories]
+    stores_default:
+      width: 287
+      height: 160
+      scope: [stores]
+    default_xs:
+      width: 160
+      height: 160
+      scope: [products, manufacturers, suppliers, categories]
+    default_sm:
+      width: 216
+      height: 216
+      scope: [categories, products]
+    default_md:
+      width: 261
+      height: 261
+      scope: [manufacturers, suppliers, products, categories]
+    default_lg:
+      width: 336
+      height: 336
+      scope: [categories, products]
+    default_xl:
+      width: 400
+      height: 400
+      scope: [products]
+    product_main:
+      width: 720
+      height: 720
+      scope: [products]
+    category_cover:
+      width: 1000
+      height: 200
+      scope: [categories]
+    product_main_2x:
+      width: 1440
+      height: 1440
+      scope: [products]
+    category_cover_2x:
+      width: 2000
+      height: 400
+      scope: [categories]
+
+theme_settings:
+  rtl_generation: false
+  default_layout: layout-full-width
+  layouts:
+    category: layout-left-column
+    search: layout-left-column
+    best-sales: layout-left-column
+    new-products: layout-left-column
+    prices-drop: layout-left-column
+    contact: layout-full-width
+    manufacturer: layout-left-column
+    supplier: layout-left-column

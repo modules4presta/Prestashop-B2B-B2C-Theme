@@ -1,0 +1,607 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="theme" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="7dd62c1e561d1bafbf8084f06c31cd91">
+        <source>%count% products found</source>
+        <target>Znaleziono %count% produktów</target>
+      </trans-unit>
+      <trans-unit id="72332aef5b786e0e30673ecfcd9a5c29">
+        <source>%price% is charged separately</source>
+        <target>Osobno zapłacisz %price%</target>
+      </trans-unit>
+      <trans-unit id="01f7ac959c1e6ebbb2e0ee706a7a5255">
+        <source>Best sellers</source>
+        <target>Najczęściej kupowane</target>
+      </trans-unit>
+      <trans-unit id="fcebe56087b9373f15514831184fa572">
+        <source>In stock</source>
+        <target>Dostępny na stanie</target>
+      </trans-unit>
+      <trans-unit id="7f45e202f0fe7c70b90fd394cb84c310">
+        <source>No products in this section</source>
+        <target>Brak dostępnych produktów w tej sekcji</target>
+      </trans-unit>
+      <trans-unit id="b55197a49e8c4cd8c314bc2aa39d6feb">
+        <source>Out of stock</source>
+        <target>Brak dostępności</target>
+      </trans-unit>
+      <trans-unit id="e40a14933d49685e6489ee88f97792bd">
+        <source>Sign in to see prices</source>
+        <target>Zaloguj się, aby zobaczyć ceny</target>
+      </trans-unit>
+      <trans-unit id="06f1559411a2c991479949a227206035">
+        <source>There are no products here yet. Check back soon.</source>
+        <target>Obecnie nie ma tu żadnych produktów. Zajrzyj ponownie wkrótce!</target>
+      </trans-unit>
+      <trans-unit id="4d33fed8f64262da1cd98f77523c061c">
+        <source>Your discount</source>
+        <target>Twój rabat</target>
+      </trans-unit>
+      <trans-unit id="ad1dc80acc06cb722feada5f3c0d26ee">
+        <source>Price after logging in</source>
+        <target>Cena po zalogowaniu</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>Produkty</target>
+      </trans-unit>
+      <trans-unit id="c34cb53d6871448492dfdf11fcbad811">
+        <source>Most ordered</source>
+        <target>Najczęściej zamawiane</target>
+      </trans-unit>
+      <trans-unit id="70719754b29b359a20c297898ee618f8">
+        <source>Promotions</source>
+        <target>Promocje</target>
+      </trans-unit>
+      <trans-unit id="a0d0ebc37673b9ea77dd7c1a02160e2d">
+        <source>New arrivals</source>
+        <target>Nowości</target>
+      </trans-unit>
+      <trans-unit id="15422d54ec0d47000dc86a9820a5237e">
+        <source>Featured</source>
+        <target>Polecane</target>
+      </trans-unit>
+      <trans-unit id="0b4db271fc4624853e634ef6882ea8be">
+        <source>View all</source>
+        <target>Wszystkie</target>
+      </trans-unit>
+      <trans-unit id="db85aad967d3a3ccf983432d4d5fe93c">
+        <source>Previous products</source>
+        <target>Poprzednie produkty</target>
+      </trans-unit>
+      <trans-unit id="3ad4b6ffef669d687ade73fa2fc8532c">
+        <source>Next products</source>
+        <target>Następne produkty</target>
+      </trans-unit>
+      <trans-unit id="626a54d37d402d449d6d7541911e0952">
+        <source>Promotion</source>
+        <target>Promocja</target>
+      </trans-unit>
+      <trans-unit id="13c829518de5a083ac6a1f431732d322">
+        <source>New arrival</source>
+        <target>Nowość</target>
+      </trans-unit>
+      <trans-unit id="40fa73c9d0083043c6576dd2b40511e4">
+        <source>net</source>
+        <target>netto</target>
+      </trans-unit>
+      <trans-unit id="58d949771b2a49016259a9fb4fa7499e">
+        <source>gross</source>
+        <target>brutto</target>
+      </trans-unit>
+      <trans-unit id="a42afe455bacbd6f1605a687a419d1ab">
+        <source>per pack approx. %amount% %currency%, settled after weighing</source>
+        <target>za opakowanie ok. %amount% %currency%, rozliczenie po zważeniu</target>
+      </trans-unit>
+      <trans-unit id="89738fc42cc75be2173c5afc49e7f7b8">
+        <source>Carrier: %carrier_name%</source>
+        <target state="final">Przewoźnik: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="2ebe388cb82225492a45c9043c271585">
+        <source>Payment method: %payment_method%</source>
+        <target state="final">Płatność: %payment_method%</target>
+      </trans-unit>
+      <trans-unit id="15876a65ebf38e9cac21039e04bee5be">
+        <source>Reference: %reference%</source>
+        <target state="final">Indeks: %reference%</target>
+      </trans-unit>
+      <trans-unit id="702085cd8b96c1e778c9e59ffba0394d">
+        <source>1 product</source>
+        <target state="final">1 produkt</target>
+      </trans-unit>
+      <trans-unit id="eed4f58129e8282776589d8957eae991">
+        <source>%count% products (2–4)</source>
+        <target state="final">%count% produkty</target>
+      </trans-unit>
+      <trans-unit id="7b7068cdd9858f9fa041b69151705fdf">
+        <source>%count% products (5+)</source>
+        <target state="final">%count% produktów</target>
+      </trans-unit>
+      <trans-unit id="af1b98adf7f686b84cd0b443e022b7a0">
+        <source>Categories</source>
+        <target state="final">Kategorie</target>
+      </trans-unit>
+      <trans-unit id="5439d960e54c44a16c6bc73f8fd455cd">
+        <source>Only available on %day%</source>
+        <target state="final">Tylko dostępne na %day%</target>
+      </trans-unit>
+      <trans-unit id="c6344c71e7d1c5913b5100c85f478251">
+        <source>The price filter is available after signing in to a company account.</source>
+        <target state="final">Filtr ceny po zalogowaniu na konto firmowe.</target>
+      </trans-unit>
+      <trans-unit id="89d44922102372726139865b9f1fb00f">
+        <source>Categories in the results</source>
+        <target state="final">Kategorie wyników</target>
+      </trans-unit>
+      <trans-unit id="51b8d6971e654d4c1605bc89fc9564c0">
+        <source>Search: %facet%</source>
+        <target state="final">Szukaj: %facet%</target>
+      </trans-unit>
+      <trans-unit id="1fee6fdc76789732c4fd2bc39b4e0e8f">
+        <source>Show all (%count%)</source>
+        <target state="final">Pokaż wszystkie (%count%)</target>
+      </trans-unit>
+      <trans-unit id="6b46ae48421828d9973deec5fa9aa0c3">
+        <source>Sort</source>
+        <target state="final">Sortuj</target>
+      </trans-unit>
+      <trans-unit id="f3f43e30c8c7d78c6ac0173515e57a00">
+        <source>Filters</source>
+        <target state="final">Filtry</target>
+      </trans-unit>
+      <trans-unit id="9eda5327f4f7eca9bc11f3602993455a">
+        <source>Net prices are shown after signing in.</source>
+        <target state="final">Ceny netto widać po zalogowaniu.</target>
+      </trans-unit>
+      <trans-unit id="45ecd8cff039f333b91012ec3eba97cb">
+        <source>A company account is opened with a NIP; once verified, the company price list is shown.</source>
+        <target state="final">Konto firmowe zakłada się z NIP-em; po weryfikacji widać cennik firmy.</target>
+      </trans-unit>
+      <trans-unit id="1fb1096386ea6af34927f9ef57f2edf2">
+        <source>Open a company account</source>
+        <target state="final">Załóż konto firmowe</target>
+      </trans-unit>
+      <trans-unit id="c29df8e0cc98f5fea0370306c7070aba">
+        <source>Close the note about prices</source>
+        <target state="final">Zamknij informację o cenach</target>
+      </trans-unit>
+      <trans-unit id="ed2d826fb50d5c81e4a315757e52c0e1">
+        <source>%from%–%to% of %total%</source>
+        <target state="final">%from%–%to% z %total%</target>
+      </trans-unit>
+      <trans-unit id="4dc23b29ac04ff8a10ee727ebf8f9560">
+        <source>Per page</source>
+        <target state="final">Na stronie</target>
+      </trans-unit>
+      <trans-unit id="498f79c4c5bbde77f1bceb6c86fd0f6d">
+        <source>Show</source>
+        <target state="final">Pokaż</target>
+      </trans-unit>
+      <trans-unit id="af2a4d2810d86aa0169c117f82682f9a">
+        <source>Frequently asked questions</source>
+        <target state="final">Najczęstsze pytania</target>
+      </trans-unit>
+      <trans-unit id="7ec466bbef09f57195dc0f2f4dd5cadc">
+        <source>About the category</source>
+        <target state="final">O kategorii</target>
+      </trans-unit>
+      <trans-unit id="b2262064692c7201950fd28b9f021463">
+        <source>Name, reference or EAN</source>
+        <target state="final">Nazwa, indeks albo EAN</target>
+      </trans-unit>
+      <trans-unit id="01f9cd54ed67eff31b7aa50db127ab75">
+        <source>This page does not exist</source>
+        <target state="final">Tej strony nie ma</target>
+      </trans-unit>
+      <trans-unit id="198a8b20c0583456b8de82d6abe8ccd0">
+        <source>The address is out of date or has a typo. The product may have been withdrawn from the offer.</source>
+        <target state="final">Adres jest nieaktualny albo zawiera literówkę. Produkt mógł zostać wycofany z oferty.</target>
+      </trans-unit>
+      <trans-unit id="985686e88ca58bf729ae23fb2fe83eaa">
+        <source>Results for "%search_term%"</source>
+        <target state="final">Wyniki dla „%search_term%”</target>
+      </trans-unit>
+      <trans-unit id="2e67c0a79d35c15af2436c8d80ca072d">
+        <source>What are you looking for?</source>
+        <target state="final">Czego szukasz?</target>
+      </trans-unit>
+      <trans-unit id="e57a31ea41b83b13a4113e2efe8ac988">
+        <source>Type a product name, a reference (e.g. NB-4024) or the EAN code from the package.</source>
+        <target state="final">Wpisz nazwę produktu, indeks (np. NB-4024) albo kod EAN z opakowania.</target>
+      </trans-unit>
+      <trans-unit id="b43557a2facbfd45b13e1da2caf8b4a5">
+        <source>We found no products for "%search_term%"</source>
+        <target state="final">Nie znaleźliśmy produktów dla „%search_term%”</target>
+      </trans-unit>
+      <trans-unit id="a24fa230d0dcd402e56b8bf299bb34d1">
+        <source>Check the spelling or type a reference (e.g. NB-4024) or the EAN code from the package.</source>
+        <target state="final">Sprawdź pisownię albo wpisz indeks (np. NB-4024) lub kod EAN z opakowania.</target>
+      </trans-unit>
+      <trans-unit id="57c8b09ce8be98fb6ba8a3d1dd502e3e">
+        <source>Show all photos (%count%)</source>
+        <target state="final">Pokaż wszystkie zdjęcia (%count%)</target>
+      </trans-unit>
+      <trans-unit id="3b989f0f59aba04da622bd1cc9657bc8">
+        <source>Open photo %number% of %count%</source>
+        <target state="final">Otwórz zdjęcie %number% z %count%</target>
+      </trans-unit>
+      <trans-unit id="56f45eb2293b6f6960d855424cb8c101">
+        <source>+%count% photo</source>
+        <target state="final">+%count% zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="a16b7861937cee08fa4c206f0ca78abe">
+        <source>+%count% photos (2 to 4)</source>
+        <target state="final">+%count% zdjęcia</target>
+      </trans-unit>
+      <trans-unit id="5ffaee9a0ad69ddfc916ae90f2d3c145">
+        <source>+%count% photos</source>
+        <target state="final">+%count% zdjęć</target>
+      </trans-unit>
+      <trans-unit id="4d67a36075bdf9fc2ded8ec0e288e80a">
+        <source>approx. %price% per pack</source>
+        <target state="final">za opakowanie ok. %price%</target>
+      </trans-unit>
+      <trans-unit id="860f19435547fa95cdf212c701d42c43">
+        <source>Net prices after logging in</source>
+        <target state="final">Ceny netto po zalogowaniu</target>
+      </trans-unit>
+      <trans-unit id="694e8d1f2ee056f98ee488bdc4982d73">
+        <source>Quantity</source>
+        <target state="final">Ilość</target>
+      </trans-unit>
+      <trans-unit id="a7e84a372c547f57698e58947f3af18e">
+        <source>You pay for the actual weight. The cart shows an estimated amount, the invoice the amount after weighing at picking.</source>
+        <target state="final">Płacisz za rzeczywistą wagę. W koszyku widać kwotę szacunkową, na fakturze kwotę po zważeniu przy kompletacji.</target>
+      </trans-unit>
+      <trans-unit id="00a17136268b26fe1726916581f45220">
+        <source>From %quantity%</source>
+        <target state="final">Od %quantity%</target>
+      </trans-unit>
+      <trans-unit id="dc6c32f4320d95f02c77e4fc7b7ea6e5">
+        <source>pcs.</source>
+        <target state="final">szt.</target>
+      </trans-unit>
+      <trans-unit id="065ab3a28ca4f16f55f103adc7d0226f">
+        <source>Delivery</source>
+        <target state="final">Dostawa</target>
+      </trans-unit>
+      <trans-unit id="a7cf697864e7979e73e97f5271777b7e">
+        <source>for orders by %time%</source>
+        <target state="final">przy zamówieniu do %time%</target>
+      </trans-unit>
+      <trans-unit id="8e404a1cd5d698e85b1075fbe728459d">
+        <source>Lowest price in the %days% days before the discount:</source>
+        <target state="final">Najniższa cena z %days% dni przed obniżką:</target>
+      </trans-unit>
+      <trans-unit id="44d9039037b206d0b6831fad8d1c4600">
+        <source>Your account manager: %name%</source>
+        <target state="final">Twój opiekun: %name%</target>
+      </trans-unit>
+      <trans-unit id="662c4560eabcf9d9dc75441ed6426aa6">
+        <source>Write to your account manager</source>
+        <target state="final">Napisz do opiekuna</target>
+      </trans-unit>
+      <trans-unit id="5452a2724389747965d75f13900b3e59">
+        <source>Next delivery from the producer: %date%</source>
+        <target state="final">Następna dostawa od producenta: %date%</target>
+      </trans-unit>
+      <trans-unit id="f9082c93ab96b9fd4ebbaf4758863ec6">
+        <source>E-mail for the notice</source>
+        <target state="final">E-mail do powiadomienia</target>
+      </trans-unit>
+      <trans-unit id="e090990b4c08a70b3d2f7b753e42c6dc">
+        <source>When the product is back, we will send an e-mail to %email%.</source>
+        <target state="final">Gdy produkt wróci, wyślemy e-mail na %email%.</target>
+      </trans-unit>
+      <trans-unit id="546e02eaa9a986c83cc347e273269f2c">
+        <source>Notify me when available</source>
+        <target state="final">Powiadom mnie o dostępności</target>
+      </trans-unit>
+      <trans-unit id="727e21175bba5023399a87695c561351">
+        <source>Pick the list the product goes to.</source>
+        <target state="final">Wybierz listę, na którą trafi produkt.</target>
+      </trans-unit>
+      <trans-unit id="0dfa571878873577ef425b48520618c6">
+        <source>New list</source>
+        <target state="final">Nowa lista</target>
+      </trans-unit>
+      <trans-unit id="200e10a3707131d56ce7adb9682ccbfa">
+        <source>Shopping lists are kept in the customer account. Log in to add the product.</source>
+        <target state="final">Listy zakupowe są zapisane na koncie klienta. Zaloguj się, aby dodać produkt.</target>
+      </trans-unit>
+      <trans-unit id="4a32807b8672bc14fc765689533c948d">
+        <source>Frequently bought together</source>
+        <target state="final">Często kupowane razem</target>
+      </trans-unit>
+      <trans-unit id="c10c275f3591825ed7637731c9fd974a">
+        <source>From this category</source>
+        <target state="final">Z tej kategorii</target>
+      </trans-unit>
+      <trans-unit id="3bf4ed96b1930eaa5b8634217eecd43a">
+        <source>Recently viewed</source>
+        <target state="final">Ostatnio oglądane</target>
+      </trans-unit>
+      <trans-unit id="635c8dcb5a9c7f405ebf10ee3351a158">
+        <source>Matching products</source>
+        <target state="final">Pasujące produkty</target>
+      </trans-unit>
+      <trans-unit id="23bcf854b2aca4c518daf8e706116e51">
+        <source>Not in stock</source>
+        <target state="final">Brak w magazynie</target>
+      </trans-unit>
+      <trans-unit id="81abc9a8623ea0c0cb5f80bcfd919498">
+        <source>No %facet% matches this search.</source>
+        <target>Nic nie pasuje do wpisanego tekstu.</target>
+      </trans-unit>
+      <trans-unit id="2cbb58e99a8dc6902e8514a5f7b4895d">
+        <source>%count% review</source>
+        <target state="final">%count% opinia</target>
+      </trans-unit>
+      <trans-unit id="b7aed441078737bfdbc7fce9fdafc2c2">
+        <source>%count% reviews</source>
+        <target state="final">%count% opinie</target>
+      </trans-unit>
+      <trans-unit id="ca6a655f5cdf28cb2f26b31dfde284b0">
+        <source>%count% reviews, many</source>
+        <target state="final">%count% opinii</target>
+      </trans-unit>
+      <trans-unit id="c31732fda0c6f01c446db7163b214de4">
+        <source>Write a review</source>
+        <target state="final">Napisz opinię</target>
+      </trans-unit>
+      <trans-unit id="39f0fed039b498e5dfb5563c95e6b058">
+        <source>Write the first review</source>
+        <target state="final">Napisz pierwszą opinię</target>
+      </trans-unit>
+      <trans-unit id="e36bf5b801b4fa4d76ee685b6db99bcf">
+        <source>This product has no reviews yet.</source>
+        <target state="final">Ten produkt nie ma jeszcze opinii.</target>
+      </trans-unit>
+      <trans-unit id="b18486b72cedd61f65a6ef1f543d387a">
+        <source>Rating %grade% out of 5</source>
+        <target state="final">Ocena %grade% na 5</target>
+      </trans-unit>
+      <trans-unit id="a303627b12fd691d465e27eea0d1a8c0">
+        <source>Review pages</source>
+        <target state="final">Strony opinii</target>
+      </trans-unit>
+      <trans-unit id="3e1c94b3220e66f93cc69d3a333e0c98">
+        <source>Reviews are added and rated by signed-in customers.</source>
+        <target state="final">Opinie dodają i oceniają zalogowani klienci.</target>
+      </trans-unit>
+      <trans-unit id="61405461a7787b1e2d04803bd6b97dd9">
+        <source>The vote could not be saved</source>
+        <target state="final">Nie udało się zapisać głosu</target>
+      </trans-unit>
+      <trans-unit id="69cf236de7b0c32ba071451c9889705f">
+        <source>Report this review?</source>
+        <target state="final">Zgłosić tę opinię?</target>
+      </trans-unit>
+      <trans-unit id="b3b6d7a0ef38dc4b370cb758115b6985">
+        <source>A moderator will check the review.</source>
+        <target state="final">Opinię sprawdzi moderator.</target>
+      </trans-unit>
+      <trans-unit id="1e1669fa3b08541f2e785fb96309df65">
+        <source>Report sent</source>
+        <target state="final">Zgłoszenie wysłane</target>
+      </trans-unit>
+      <trans-unit id="965427aa66086fa5697839667ea36540">
+        <source>Thank you. A moderator will check the review.</source>
+        <target state="final">Dziękujemy. Opinię sprawdzi moderator.</target>
+      </trans-unit>
+      <trans-unit id="ee40552b961714b0bea392b4af09d57a">
+        <source>The report could not be sent</source>
+        <target state="final">Nie udało się wysłać zgłoszenia</target>
+      </trans-unit>
+      <trans-unit id="e0aa021e21dddbd6d8cecec71e9cf564">
+        <source>OK</source>
+        <target state="final">OK</target>
+      </trans-unit>
+      <trans-unit id="4b1b4dc8cf38b3c64b1d657da8f5ac8c">
+        <source>Report</source>
+        <target state="final">Zgłoś</target>
+      </trans-unit>
+      <trans-unit id="175fd8a23b58b6b7ce1958698686d284">
+        <source>Helpful?</source>
+        <target state="final">Przydatna?</target>
+      </trans-unit>
+      <trans-unit id="3c5db2447415c261cf024be85458ce35">
+        <source>Helpful</source>
+        <target state="final">Przydatna</target>
+      </trans-unit>
+      <trans-unit id="214c85ce1555950780114abb91def844">
+        <source>Not helpful</source>
+        <target state="final">Nieprzydatna</target>
+      </trans-unit>
+      <trans-unit id="ea09e6e8b8f004e78fb25f27f1f6c595">
+        <source>Report review</source>
+        <target state="final">Zgłoś opinię</target>
+      </trans-unit>
+      <trans-unit id="d9f8add11c945bd5e8bc62d65959577b">
+        <source>Your rating</source>
+        <target state="final">Twoja ocena</target>
+      </trans-unit>
+      <trans-unit id="05501d183f618e8525f851ace1fd09d2">
+        <source>Name shown with the review</source>
+        <target state="final">Imię widoczne przy opinii</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target state="final">Tytuł</target>
+      </trans-unit>
+      <trans-unit id="457dd55184faedb7885afd4009d70163">
+        <source>Review</source>
+        <target state="final">Treść opinii</target>
+      </trans-unit>
+      <trans-unit id="c566d99a689f00ba65de6727febdcde9">
+        <source>Send review</source>
+        <target state="final">Wyślij opinię</target>
+      </trans-unit>
+      <trans-unit id="8ddbc03f7855e6ea14d1e89dc375a28a">
+        <source>Thank you. The review will appear once approved.</source>
+        <target state="final">Dziękujemy. Opinia pojawi się po zatwierdzeniu.</target>
+      </trans-unit>
+      <trans-unit id="c6b13a14e8ce43eeecffad6075869cf9">
+        <source>Thank you. The review has been added.</source>
+        <target state="final">Dziękujemy. Opinia została dodana.</target>
+      </trans-unit>
+      <trans-unit id="b0e34b92ce3d4073d645119d68c5d551">
+        <source>Review sent</source>
+        <target state="final">Opinia wysłana</target>
+      </trans-unit>
+      <trans-unit id="8330897b5443a45eb806658408caff34">
+        <source>The review could not be sent</source>
+        <target state="final">Nie udało się wysłać opinii</target>
+      </trans-unit>
+      <trans-unit id="a3b6a4d0897451813950029a3066f219">
+        <source>ean13</source>
+        <target state="final">EAN</target>
+      </trans-unit>
+      <trans-unit id="ae5318837e97c4d3e010b4b7acea5038">
+        <source>Usually ordered together</source>
+        <target>Zwykle zamawiane razem</target>
+      </trans-unit>
+      <trans-unit id="5c284b4089253aedc3f5a302c83ce04d">
+        <source>Composition and allergens</source>
+        <target state="final">Skład i alergeny</target>
+      </trans-unit>
+      <trans-unit id="e66b8054726670b1d9032e287d2b03b7">
+        <source>Nutrition facts</source>
+        <target state="final">Wartości odżywcze</target>
+      </trans-unit>
+      <trans-unit id="68c16c941c3fb4e5dad94a7837ea7d1e">
+        <source>Logistics</source>
+        <target state="final">Logistyka</target>
+      </trans-unit>
+      <trans-unit id="eefd5b63a98fd9c397cee509403f864e">
+        <source>Nutrition per %basis%</source>
+        <target state="final">Wartość odżywcza w %basis%</target>
+      </trans-unit>
+      <trans-unit id="12b83b3edbdb3a16811d65ea18697839">
+        <source>VAT rate</source>
+        <target state="final">Stawka VAT</target>
+      </trans-unit>
+      <trans-unit id="d2cb1bafbfe1dc7ce9274b698ee13d5f">
+        <source>Rate the product</source>
+        <target state="final">Oceń produkt</target>
+      </trans-unit>
+      <trans-unit id="f1ae709b393b65281877af0cd11e07a8">
+        <source>Rate in two criteria</source>
+        <target state="final">Oceń w dwóch kryteriach</target>
+      </trans-unit>
+      <trans-unit id="d3f1540aceef127004bce31a2e6174c0">
+        <source>Rate in three criteria</source>
+        <target state="final">Oceń w trzech kryteriach</target>
+      </trans-unit>
+      <trans-unit id="2777e8c5fb37a4aa4f40f8afdcee9ce5">
+        <source>Rate in %count% criteria</source>
+        <target state="final">Oceń w %count% kryteriach</target>
+      </trans-unit>
+      <trans-unit id="d3e23ec7124ce9138e3486f98ef07f9a">
+        <source>Your average of %count% criteria</source>
+        <target state="final">Twoja średnia z %count% kryteriów</target>
+      </trans-unit>
+      <trans-unit id="6927a3a7218a3195858411433ec20a21">
+        <source>average</source>
+        <target state="final">średnia</target>
+      </trans-unit>
+      <trans-unit id="d32ef282990734099126e416ff0ca842">
+        <source>Rate every criterion.</source>
+        <target state="final">Oceń każde kryterium.</target>
+      </trans-unit>
+      <trans-unit id="081e6049c2258c2c9af20e12a01b04a3">
+        <source>Enter a short title.</source>
+        <target state="final">Wpisz krótki tytuł.</target>
+      </trans-unit>
+      <trans-unit id="90c999aa70b3f5eac48ae7275dbb1a09">
+        <source>Write a few words about the product.</source>
+        <target state="final">Napisz kilka słów o produkcie.</target>
+      </trans-unit>
+      <trans-unit id="2c90bbc5cb0bdb96521c385f7fc326c5">
+        <source>Enter your name.</source>
+        <target state="final">Wpisz imię.</target>
+      </trans-unit>
+      <trans-unit id="059423f679b95392223ff7004ae0d4eb">
+        <source>What do you use it for?</source>
+        <target state="final">Do czego używasz?</target>
+      </trans-unit>
+      <trans-unit id="7ebf516010ed2bd6a2a1131cfb70d8ac">
+        <source>We use it for: </source>
+        <target state="final">Używamy go do: </target>
+      </trans-unit>
+      <trans-unit id="8c489d0946f66d17d73f26366a4bf620">
+        <source>Weight</source>
+        <target state="final">Gramatura</target>
+      </trans-unit>
+      <trans-unit id="f308fca948e2dee5eaf2795907d28dd4">
+        <source>Weight and portioning: </source>
+        <target state="final">Gramatura i porcjowanie: </target>
+      </trans-unit>
+      <trans-unit id="1133d2bf7f5b4142defc76f5f25e89db">
+        <source>Shelf life and delivery</source>
+        <target state="final">Termin i dostawa</target>
+      </trans-unit>
+      <trans-unit id="33db2e1895862b49cfe34b5aa44dcb91">
+        <source>Shelf life and delivery: </source>
+        <target state="final">Termin i dostawa: </target>
+      </trans-unit>
+      <trans-unit id="811aa80fd7b694b7ec83c0605c1b2eaf">
+        <source>Topic suggestions</source>
+        <target state="final">Podpowiedzi tematów</target>
+      </trans-unit>
+      <trans-unit id="3228f3bdd9d3e385a69c4d30782f1b05">
+        <source>For example: Steady quality, even portions</source>
+        <target state="final">Np. Stała jakość, równe porcje</target>
+      </trans-unit>
+      <trans-unit id="1756f1c929d21a21db6ec8c8046d424a">
+        <source>The review will appear once approved.</source>
+        <target state="final">Opinia pojawi się po zatwierdzeniu.</target>
+      </trans-unit>
+      <trans-unit id="57ed35599aafe5644b224a097dccaacf">
+        <source>Thank you for your review</source>
+        <target state="final">Dziękujemy za opinię</target>
+      </trans-unit>
+      <trans-unit id="25553ad8f1e6a7a9aec9236e88497b69">
+        <source>It will appear on the product page once the sales team approves it.</source>
+        <target state="final">Pojawi się na karcie produktu po zatwierdzeniu przez dział sprzedaży.</target>
+      </trans-unit>
+      <trans-unit id="c1d40085f9acf8f5f575d8b205159417">
+        <source>It is now on the product page.</source>
+        <target state="final">Jest już na karcie produktu.</target>
+      </trans-unit>
+      <trans-unit id="402784f5f14c30e7309a135ba6be531f">
+        <source>Back to the product</source>
+        <target state="final">Wróć do produktu</target>
+      </trans-unit>
+      <trans-unit id="25cc9410988f64748c111b926b0dfdf9">
+        <source>Price at the last order: %price%</source>
+        <target>Cena przy ostatnim zamówieniu: %price%</target>
+      </trans-unit>
+      <trans-unit id="65caa145aa847b6378209153f5e47d7e">
+        <source>Last time: %quantity% × %unit%</source>
+        <target>Ostatnio: %quantity% × %unit%</target>
+      </trans-unit>
+      <trans-unit id="604cebbf2d1e632dda544dade5bcd634">
+        <source>Last time: %quantity%</source>
+        <target>Ostatnio: %quantity%</target>
+      </trans-unit>
+      <trans-unit id="d1a25a55159ab3d55e2d7552522136d2">
+        <source>Substitute: %product_name%</source>
+        <target>Zamiennik: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="1ecafdbccca46d204b61428e42375b05">
+        <source>New price</source>
+        <target>Nowa cena</target>
+      </trans-unit>
+      <trans-unit id="7fc86532b5f8f7491d1421b62f2484cd">
+        <source>The shop sells to companies. An account is opened with a tax number; once it is verified, the company price list, quantity prices and delivery dates are shown.</source>
+        <target state="final">Sklep sprzedaje firmom. Konto zakłada się z NIP-em; po weryfikacji widać cennik firmy, progi ilościowe i terminy dostaw.</target>
+      </trans-unit>
+      <trans-unit id="f510df77d0349cc29515bd1b614ab47a">
+        <source>What will help other buyers?</source>
+        <target state="final">Co przyda się innym kupującym?</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

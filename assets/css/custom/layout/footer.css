@@ -1,0 +1,132 @@
+/* On the page background; the selectors outrank the `.footer` re-skin of b2b-base.css. */
+#footer.footer { background: var(--bg); }
+
+/* The band above the footer (newsletter) sits on the page ground; b2b-base.css paints every .footer. */
+.footer.footer__before {
+  padding-bottom: var(--section-y);
+  border-top: 0;
+  background: transparent;
+}
+
+.fa {
+  --fa-line: 1px solid var(--dark-border);
+  margin-top: var(--section-y);
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  font-size: var(--fs-15);
+}
+.footer__before + .fa { margin-top: 0; }
+.fa a { color: var(--on-dark-strong); text-decoration: none; }
+.fa a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.fa a:focus-visible,
+.fa summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.fa ::selection { background: var(--signal); color: var(--surface-dark); }
+.fa .fa-h {
+  margin: 0 0 var(--spacing-4);
+  color: var(--on-dark-3);
+  font: var(--fw-semibold) var(--fs-14) / var(--lh-snug) var(--font-display);
+  letter-spacing: 0.02em;
+}
+.fa ul { display: grid; gap: var(--spacing-1); margin: 0; padding: 0; list-style: none; }
+
+.fa-top {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-10);
+  padding-block: var(--spacing-14) var(--spacing-10);
+}
+@media (min-width: 720px) { .fa-top:not(:has(.fa-contact)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fa-top ul a { display: inline-flex; align-items: center; min-height: var(--spacing-8); }
+.fa-logo { display: inline-block; margin-bottom: var(--spacing-6); }
+.fa-logo img { display: block; width: auto; height: var(--spacing-8); }
+.fa-logo__name { font: var(--fw-semibold) var(--fs-18) / var(--lh-snug) var(--font-display); }
+.fa .fa-tel {
+  display: inline-block;
+  color: var(--white);
+  font: var(--fw-semibold) var(--fs-26) / var(--lh-tight) var(--font-display);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.fa-hours { margin: var(--spacing-3) 0 var(--spacing-1); line-height: var(--lh-relaxed); }
+.fa-mail { display: inline-flex; align-items: center; gap: var(--spacing-2); min-height: var(--spacing-8); overflow-wrap: anywhere; }
+.fa-mail .m4p-icon { flex: none; color: var(--on-dark-3); }
+
+.fa-col { min-width: 0; }
+.fa-col summary { display: block; list-style: none; pointer-events: none; }
+.fa-col summary .fa-h { display: block; }
+.fa-col summary::-webkit-details-marker { display: none; }
+.fa-col summary .m4p-icon { display: none; }
+
+.fa-pay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-10);
+  padding-block: var(--spacing-6);
+  border-top: var(--fa-line);
+}
+.fa-pay__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4); }
+.fa-pay .fa-h { margin: 0; }
+.fa-pay ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-4); }
+.fa-pay li { display: inline-flex; align-items: center; gap: 6px; color: var(--on-dark-strong); font-size: var(--fs-14); }
+.fa-pay .fa-chip {
+  display: inline-grid;
+  place-items: center;
+  height: var(--spacing-8);
+  padding: 0 10px;
+  border: var(--fa-line);
+  border-radius: var(--r-sm);
+  background: var(--dark-chip);
+  color: var(--on-dark-chip);
+  font: var(--fw-semibold) var(--fs-12) / var(--lh-none) var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.fa-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-6);
+  padding-block: var(--spacing-5) var(--spacing-7);
+  border-top: var(--fa-line);
+  color: var(--on-dark-3);
+  font-size: var(--fs-13);
+}
+/* Room for the floating contact button, so it does not cover the last line at the end of the page. */
+body:has(.m4p-contact-widget) .fa-legal { padding-bottom: calc(var(--spacing-7) + var(--spacing-16)); }
+.fa-legal p { max-width: 90ch; margin: 0; }
+.fa-legal__seg { white-space: nowrap; }
+.fa-who a { display: inline-block; padding-block: var(--spacing-1); font-weight: var(--fw-semibold); }
+
+@media (min-width: 720px) {
+  /* Columns render closed for phones; on wider screens they stay open before header.js runs, without the
+     accordion animation (globals.css), so nothing moves when the width changes. */
+  .fa-col.m4p-disclosure::details-content { display: contents; block-size: auto; content-visibility: visible; transition: none; }
+}
+
+@media (max-width: 1000px) {
+  .fa-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fa-contact { grid-column: 1 / -1; }
+}
+
+@media (max-width: 719px) {
+  .fa-top { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--spacing-10) var(--spacing-8); }
+  .fa-contact { margin-bottom: var(--spacing-6); }
+  .fa-col { border-top: var(--fa-line); }
+  .fa-col summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .fa-col summary .fa-h { margin: 0; }
+  .fa-col summary .m4p-icon { display: block; color: var(--on-dark-3); }
+  .fa-col ul { padding-bottom: var(--spacing-4); }
+  .fa-pay,
+  .fa-legal { flex-direction: column; }
+  .fa-pay { gap: var(--spacing-6); }
+  .fa-legal__part { display: block; }
+  .fa-legal__sep { display: none; }
+}

@@ -1,0 +1,48 @@
+/* Two or three equal options in a track. Page switch: <nav class="m4p-segmented"><a class="m4p-segmented__option" aria-current="page">;
+   panel switch: role="tablist" with <button class="m4p-segmented__option" role="tab" aria-selected>. */
+.m4p-segmented {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: var(--spacing-1);
+  border-radius: var(--r-md);
+  background: var(--carousel-bg);
+}
+
+.m4p-segmented__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--spacing-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) ease, color var(--duration) ease;
+}
+
+.m4p-segmented__option:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.m4p-segmented__option:is([aria-current="page"], [aria-selected="true"]) {
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-xs);
+  cursor: default;
+}
+
+.m4p-segmented__option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

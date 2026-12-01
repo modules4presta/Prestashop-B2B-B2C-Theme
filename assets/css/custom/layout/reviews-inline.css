@@ -1,0 +1,11 @@
+/* Product Comments */
+.product-reviews-inline {
+  display: inline-flex; align-items: center; gap: var(--spacing-1); font-size: var(--fs-13); color: var(--text-2); white-space: nowrap;
+}
+.product-reviews-inline__stars {
+  color: var(--star); font-size: var(--fs-16); line-height: var(--lh-none); letter-spacing: -1px; transform: translateY(-1px);
+}
+.product-reviews-inline__text {
+  font-weight: var(--fw-medium);
+}
+

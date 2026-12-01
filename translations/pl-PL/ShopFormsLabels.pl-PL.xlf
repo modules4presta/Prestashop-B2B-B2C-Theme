@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="theme" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="e4d334912a865fca8ba6a4b76ca0fecc">
+        <source>-- choose a product --</source>
+        <target state="final">-- wybierz produkt --</target>
+      </trans-unit>
+      <trans-unit id="5e74f2daf4ae8030571ceee5b4837579">
+        <source>Social title</source>
+        <target state="final">Zwrot grzecznościowy</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

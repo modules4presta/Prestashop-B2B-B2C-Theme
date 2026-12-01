@@ -1,0 +1,1035 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="theme" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="18da2156fab5e1f2b57c2f8f9cccc638">
+        <source>Open your account links</source>
+        <target>Rozwiń linki twojego konta</target>
+      </trans-unit>
+      <trans-unit id="46774573a61204e0aac6c4ab10247d3e">
+        <source>Follow your order's status step-by-step</source>
+        <target state="final">Historia statusów</target>
+      </trans-unit>
+      <trans-unit id="e682495785e844d491378817aa34aa3f">
+        <source>Download your invoice as a PDF file.</source>
+        <target state="final">Pobierz fakturę w pliku PDF.</target>
+      </trans-unit>
+      <trans-unit id="8c130e851b1bfb044143390145d93be4">
+        <source>Order Reference: %reference% - placed on %date%</source>
+        <target state="final">Zamówienie %reference% z dnia %date%</target>
+      </trans-unit>
+      <trans-unit id="99dea78007133396a7b8ed70578ac6ae">
+        <source>Login</source>
+        <target>Logowanie</target>
+      </trans-unit>
+      <trans-unit id="fb10adfd759ce65ca01e9406af580ead">
+        <source>Log in or register</source>
+        <target>Logowanie albo rejestracja</target>
+      </trans-unit>
+      <trans-unit id="7edaed702d94d2c7807d20d662c7067a">
+        <source>I have an account</source>
+        <target>Mam konto</target>
+      </trans-unit>
+      <trans-unit id="08bd40c7543007ad06e4fce31618f6ec">
+        <source>Account</source>
+        <target>Konto</target>
+      </trans-unit>
+      <trans-unit id="42369faa6a6b243aac58683f3874bf99">
+        <source>Create account</source>
+        <target>Załóż konto</target>
+      </trans-unit>
+      <trans-unit id="aa2920076a451cc0e42d6fcecc8eb554">
+        <source>No account yet? Create one in the next tab – for a company or for private use.</source>
+        <target>Nie masz konta? Założysz je w zakładce obok – dla firmy albo prywatnie.</target>
+      </trans-unit>
+      <trans-unit id="7f6e7da81c87db73e64c2c8a5c1dfc70">
+        <source>Incorrect e-mail or password</source>
+        <target>Nieprawidłowy e-mail lub hasło</target>
+      </trans-unit>
+      <trans-unit id="bd4c42766eb38f2b91496a3e62f8c028">
+        <source>Check both fields. If you forgot your password, set a new one with the link under the form.</source>
+        <target>Sprawdź oba pola. Jeśli nie pamiętasz hasła, ustaw nowe linkiem pod formularzem.</target>
+      </trans-unit>
+      <trans-unit id="d8335f4a5d918134bd0bdc47cc487d74">
+        <source>Enter your e-mail</source>
+        <target>Wpisz e-mail</target>
+      </trans-unit>
+      <trans-unit id="e8d28194f9b3498d21fbda21321d0226">
+        <source>Enter your password</source>
+        <target>Wpisz hasło</target>
+      </trans-unit>
+      <trans-unit id="6ea2e85c3fe6b7106f6ab73b7579bc66">
+        <source>Fill in this field</source>
+        <target>Uzupełnij to pole</target>
+      </trans-unit>
+      <trans-unit id="52208c658258515fbb2eabda4bef4f2a">
+        <source>Enter your first name</source>
+        <target state="final">Wpisz imię</target>
+      </trans-unit>
+      <trans-unit id="4fb9609670b56c0dfef5098d59dda189">
+        <source>Enter your last name</source>
+        <target state="final">Wpisz nazwisko</target>
+      </trans-unit>
+      <trans-unit id="68025bd828b04fd80a907a21caef0fb6">
+        <source>Tick the consent to create the account</source>
+        <target state="final">Zaznacz zgodę, aby założyć konto</target>
+      </trans-unit>
+      <trans-unit id="45fd042ec5e489d96190364f21736ed2">
+        <source>At least %s characters. A longer password is safer than special characters.</source>
+        <target state="final">Co najmniej %s znaków. Dłuższe hasło jest bezpieczniejsze niż znaki specjalne.</target>
+      </trans-unit>
+      <trans-unit id="9c8103affa6d40934d8e7759f625c666">
+        <source>Too short – at least %s characters are needed.</source>
+        <target state="final">Za krótkie – potrzeba co najmniej %s znaków.</target>
+      </trans-unit>
+      <trans-unit id="38475a92aed158281829117fb37374e7">
+        <source>Weak – add a few characters or a word.</source>
+        <target state="final">Słabe – dodaj kilka znaków albo słowo.</target>
+      </trans-unit>
+      <trans-unit id="4914c6a446d462784cd18a35376bf8b4">
+        <source>Good password.</source>
+        <target state="final">Dobre hasło.</target>
+      </trans-unit>
+      <trans-unit id="a43cd3a77cb123c21a182c9d150be000">
+        <source>Strong password.</source>
+        <target state="final">Mocne hasło.</target>
+      </trans-unit>
+      <trans-unit id="2be69d2c4f6a31bb2ae7db875035037e">
+        <source>NIP</source>
+        <target state="final">NIP</target>
+      </trans-unit>
+      <trans-unit id="ca034043cf01c83a7ef7e04cef13cd57">
+        <source>E-mail for signing in</source>
+        <target state="final">E-mail do logowania</target>
+      </trans-unit>
+      <trans-unit id="bba647bcc19675aa746bcdf5aa6e99ca">
+        <source>Mr / Ms (optional)</source>
+        <target state="final">Pan / Pani (opcjonalnie)</target>
+      </trans-unit>
+      <trans-unit id="31def5bcbb4d4377608fb40f6c3969b5">
+        <source>Send me promotions and short-dated products by e-mail (newsletter)</source>
+        <target state="final">Chcę dostawać e-mailem promocje i krótkie daty (newsletter)</target>
+      </trans-unit>
+      <trans-unit id="2938c7f7e560ed972f8a4f68e80ff834">
+        <source>Dashboard</source>
+        <target state="final">Pulpit</target>
+      </trans-unit>
+      <trans-unit id="7442e29d7d53e549b78d93c46b8cdcfc">
+        <source>Orders</source>
+        <target state="final">Zamówienia</target>
+      </trans-unit>
+      <trans-unit id="2cfd17293be80d4782c3d9c9b76ca794">
+        <source>Shopping lists</source>
+        <target state="final">Listy zakupowe</target>
+      </trans-unit>
+      <trans-unit id="afe8600392b1a8be6256bbc64622a58d">
+        <source>Stock alerts</source>
+        <target state="final">Powiadomienia o dostępności</target>
+      </trans-unit>
+      <trans-unit id="c2feec45791118847f9d450d46427d9c">
+        <source>Discount codes</source>
+        <target state="final">Kody rabatowe</target>
+      </trans-unit>
+      <trans-unit id="9c0fa8cf5c2f381472e75d7355988ae1">
+        <source>Invoice corrections</source>
+        <target state="final">Korekty faktur</target>
+      </trans-unit>
+      <trans-unit id="284b47b0bb63ae2df3b29f0e691d6fcf">
+        <source>Addresses</source>
+        <target state="final">Adresy</target>
+      </trans-unit>
+      <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
+        <source>API key</source>
+        <target state="final">Klucz API</target>
+      </trans-unit>
+      <trans-unit id="1d4ed6b0af083550da5c350ed65fc418">
+        <source>My data</source>
+        <target state="final">Moje dane</target>
+      </trans-unit>
+      <trans-unit id="207a77e9da7599c316fedf72b16ea876">
+        <source>Company details and login</source>
+        <target state="final">Dane firmy i logowanie</target>
+      </trans-unit>
+      <trans-unit id="478c0dfd689253ba6c2b91c2bb8684cf">
+        <source>Personal details and login</source>
+        <target state="final">Dane osobowe i logowanie</target>
+      </trans-unit>
+      <trans-unit id="1cdb526d06b363e067a455dacf115db9">
+        <source>Breadcrumb</source>
+        <target state="final">Okruszki</target>
+      </trans-unit>
+      <trans-unit id="7b19b37e7fc3dfe3c3e1ad5b84c7f565">
+        <source>Home page</source>
+        <target state="final">Strona główna</target>
+      </trans-unit>
+      <trans-unit id="d95cf4ab2cbf1dfb63f066b50558b07d">
+        <source>My account</source>
+        <target state="final">Moje konto</target>
+      </trans-unit>
+      <trans-unit id="7a4ebfb4228a1cc726cd6288a01814f4">
+        <source>Order %reference%</source>
+        <target state="final">Zamówienie %reference%</target>
+      </trans-unit>
+      <trans-unit id="80771298d325e36ee39d10067846774c">
+        <source>My account: %page%</source>
+        <target state="final">Moje konto: %page%</target>
+      </trans-unit>
+      <trans-unit id="b4b5e091be238ed9df46d35b241611bc">
+        <source>Purchases</source>
+        <target state="final">Zakupy</target>
+      </trans-unit>
+      <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
+        <source>Company</source>
+        <target state="final">Firma</target>
+      </trans-unit>
+      <trans-unit id="4394c8d8e63c470de62ced3ae85de5ae">
+        <source>Log out</source>
+        <target state="final">Wyloguj</target>
+      </trans-unit>
+      <trans-unit id="759f023d3a02250b2413a3dc53fffa10">
+        <source>Your account manager</source>
+        <target state="final">Twój opiekun</target>
+      </trans-unit>
+      <trans-unit id="f16f20955e18b3a93c116578f24da969">
+        <source>Good morning, %name%</source>
+        <target state="final">Dzień dobry, %name%</target>
+      </trans-unit>
+      <trans-unit id="d957e2652355299cb367c4b7e07d9141">
+        <source>Last order</source>
+        <target state="final">Ostatnie zamówienie</target>
+      </trans-unit>
+      <trans-unit id="632fff2cc81bdf8bc865040119bfb57c">
+        <source>Earlier orders</source>
+        <target state="final">Wcześniejsze zamówienia</target>
+      </trans-unit>
+      <trans-unit id="a081c9610c122ca2d1fe29935930f908">
+        <source>All orders</source>
+        <target state="final">Wszystkie zamówienia</target>
+      </trans-unit>
+      <trans-unit id="a7ec49d602705b570a98ddbbe036cae1">
+        <source>Order again</source>
+        <target state="final">Zamów ponownie</target>
+      </trans-unit>
+      <trans-unit id="3ec365dd533ddb7ef3d1c111186ce872">
+        <source>Details</source>
+        <target state="final">Szczegóły</target>
+      </trans-unit>
+      <trans-unit id="288ffb3532e8f1e4e27a50d642b6ae7b">
+        <source>Planned delivery: %day%</source>
+        <target state="final">Planowana dostawa: %day%</target>
+      </trans-unit>
+      <trans-unit id="44749712dbec183e983dcd78a7736c41">
+        <source>Date</source>
+        <target state="final">Data</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target state="final">Status</target>
+      </trans-unit>
+      <trans-unit id="5012af45088eb8e999bb8350077b12ca">
+        <source>Net</source>
+        <target state="final">Netto</target>
+      </trans-unit>
+      <trans-unit id="526664ec12dc5105f2c3171ca0909570">
+        <source>Gross</source>
+        <target state="final">Brutto</target>
+      </trans-unit>
+      <trans-unit id="40fa73c9d0083043c6576dd2b40511e4">
+        <source>net</source>
+        <target state="final">netto</target>
+      </trans-unit>
+      <trans-unit id="06df33001c1d7187fdd81ea1f5b277aa">
+        <source>Actions</source>
+        <target state="final">Akcje</target>
+      </trans-unit>
+      <trans-unit id="6429df26b27ac148d2b139f7301607c3">
+        <source>Go to the catalogue</source>
+        <target state="final">Przejdź do katalogu</target>
+      </trans-unit>
+      <trans-unit id="2c5eaeea9987710e7eff821c042512fd">
+        <source>Order %reference% is waiting for a transfer of %amount%</source>
+        <target state="final">Zamówienie %reference% czeka na wpłatę %amount%</target>
+      </trans-unit>
+      <trans-unit id="f073f0e757447df5702fad8a22b3fae5">
+        <source>We will send it once the transfer is booked.</source>
+        <target state="final">Wyślemy je po zaksięgowaniu przelewu.</target>
+      </trans-unit>
+      <trans-unit id="fa21a6fe2ed97bf84785594525f14d39">
+        <source>Show the transfer details</source>
+        <target state="final">Pokaż dane do przelewu</target>
+      </trans-unit>
+      <trans-unit id="35fa1ab476ecac640c34c5248cc1b158">
+        <source>Invoice %reference% (PDF)</source>
+        <target state="final">Faktura %reference% (PDF)</target>
+      </trans-unit>
+      <trans-unit id="e720f99bb62c14b258b79c102ce17ab2">
+        <source>Your last order is waiting for a transfer of %amount%</source>
+        <target state="final">Ostatnie zamówienie czeka na wpłatę %amount%</target>
+      </trans-unit>
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target state="final">Wszystkie</target>
+      </trans-unit>
+      <trans-unit id="b6e0b0c90cfbddfe767f137f8066d1df">
+        <source>In progress</source>
+        <target state="final">W realizacji</target>
+      </trans-unit>
+      <trans-unit id="be4892516c13d5a482b947520ff1f2f8">
+        <source>To pay</source>
+        <target state="final">Do zapłaty</target>
+      </trans-unit>
+      <trans-unit id="70a17ffa722a3985b86d30b034ad06d7">
+        <source>order</source>
+        <target state="final">zamówienie</target>
+      </trans-unit>
+      <trans-unit id="3b5c949e5a7f93592ece65422e0496df">
+        <source>Search orders</source>
+        <target state="final">Szukaj zamówień</target>
+      </trans-unit>
+      <trans-unit id="01a091c2d397c71eb8e67bd456d68412">
+        <source>Number, product or product code</source>
+        <target state="final">Numer, produkt albo indeks</target>
+      </trans-unit>
+      <trans-unit id="57297718fdb439175177cf6b196172d1">
+        <source>Order status</source>
+        <target state="final">Status zamówienia</target>
+      </trans-unit>
+      <trans-unit id="c453a4b8e8d98e82f35b67f433e3b4da">
+        <source>Payment</source>
+        <target state="final">Płatność</target>
+      </trans-unit>
+      <trans-unit id="f3e8a2205a09a60c89fd2d3d7cf4bd8f">
+        <source>Transfer details</source>
+        <target state="final">Dane do przelewu</target>
+      </trans-unit>
+      <trans-unit id="f5a3352a2acce6b759be3fc1ffe3dfcb">
+        <source>No orders to pay.</source>
+        <target state="final">Brak zamówień do zapłaty.</target>
+      </trans-unit>
+      <trans-unit id="51129a603d96847b7b8b738d2619e6b0">
+        <source>No orders in progress.</source>
+        <target state="final">Brak zamówień w realizacji.</target>
+      </trans-unit>
+      <trans-unit id="b2922b6c5cf1ad493fc4501d3e8e328c">
+        <source>No orders match "%query%".</source>
+        <target state="final">Brak zamówień pasujących do „%query%”.</target>
+      </trans-unit>
+      <trans-unit id="ad0750ccecf0c31c43ce46ea7e665ea5">
+        <source>Show all orders</source>
+        <target state="final">Pokaż wszystkie zamówienia</target>
+      </trans-unit>
+      <trans-unit id="a76a55134ba82b416dc678df7960e6ce">
+        <source>Order pages</source>
+        <target state="final">Strony zamówień</target>
+      </trans-unit>
+      <trans-unit id="005ded253d7681e4e8b4c2d5984aab7c">
+        <source>Page %number%</source>
+        <target state="final">Strona %number%</target>
+      </trans-unit>
+      <trans-unit id="9f6ed088413f3201c4dd9969463ed472">
+        <source>Account: %name%</source>
+        <target state="final">Konto: %name%</target>
+      </trans-unit>
+      <trans-unit id="6c957f72dc8cdacc75762f2cbdcdfaf2">
+        <source>Unit price</source>
+        <target state="final">Cena jedn.</target>
+      </trans-unit>
+      <trans-unit id="b3d7f627e2b086b5267596359d2d91e1">
+        <source>Unit price, net</source>
+        <target state="final">Cena jedn. netto</target>
+      </trans-unit>
+      <trans-unit id="689202409e48743b914713f96d93947c">
+        <source>Value</source>
+        <target state="final">Wartość</target>
+      </trans-unit>
+      <trans-unit id="120c1fe51c790a1938e82aaad4507b35">
+        <source>Value, net</source>
+        <target state="final">Wartość netto</target>
+      </trans-unit>
+      <trans-unit id="8be592ae0ad6699379a6ba45dcb5f0e0">
+        <source>Invoice PDF</source>
+        <target state="final">Faktura PDF</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target state="final">Produkt</target>
+      </trans-unit>
+      <trans-unit id="694e8d1f2ee056f98ee488bdc4982d73">
+        <source>Quantity</source>
+        <target state="final">Ilość</target>
+      </trans-unit>
+      <trans-unit id="a149e85a44aeec9140e92733d9ed694e">
+        <source>Cancelled</source>
+        <target state="final">Anulowane</target>
+      </trans-unit>
+      <trans-unit id="5068c162a60b5859f973f701333f45c5">
+        <source>Tracking number</source>
+        <target state="final">Numer przesyłki</target>
+      </trans-unit>
+      <trans-unit id="4422db6dbadf8e15dec32da8bc2e885f">
+        <source>Track the shipment</source>
+        <target state="final">Śledź przesyłkę</target>
+      </trans-unit>
+      <trans-unit id="2d0ff28a3df0158ab828fdf9f4fab2d0">
+        <source>Message about the order</source>
+        <target state="final">Wiadomość do zamówienia</target>
+      </trans-unit>
+      <trans-unit id="7395b4b835b1b1181877e30985d38ed9">
+        <source>Write a message</source>
+        <target state="final">Napisz wiadomość</target>
+      </trans-unit>
+      <trans-unit id="090aee683b82f00f66478b7eb431a09c">
+        <source>For example: please deliver before 7:00</source>
+        <target state="final">np. prośba o dostawę przed 7:00</target>
+      </trans-unit>
+      <trans-unit id="94966d90747b97d1f0f206c98a8b1ac3">
+        <source>Send</source>
+        <target state="final">Wyślij</target>
+      </trans-unit>
+      <trans-unit id="49ee3087348e8d44e1feda1917443987">
+        <source>Name</source>
+        <target state="final">Nazwa</target>
+      </trans-unit>
+      <trans-unit id="aad2fa3132f6be5f8724aab6e50854aa">
+        <source>To change the company name or tax ID, contact [1]your account manager[/1].</source>
+        <target state="final">Zmianę nazwy albo NIP-u zgłoś [1]opiekunowi[/1].</target>
+      </trans-unit>
+      <trans-unit id="257548fcc33881767d79aa21a473a78a">
+        <source>Contact person</source>
+        <target state="final">Osoba do kontaktu</target>
+      </trans-unit>
+      <trans-unit id="412ea409d67f71433cb618cf04e76488">
+        <source>Personal details</source>
+        <target state="final">Dane osobowe</target>
+      </trans-unit>
+      <trans-unit id="dc647eb65e6711e155375218212b3964">
+        <source>Password</source>
+        <target state="final">Hasło</target>
+      </trans-unit>
+      <trans-unit id="d9c2d86a66aa5a45326c3757f3a272cc">
+        <source>Current password</source>
+        <target state="final">Obecne hasło</target>
+      </trans-unit>
+      <trans-unit id="8db6ee630ce3d8172dde2f3385c485c4">
+        <source>Needed to save any change.</source>
+        <target state="final">Potrzebne do zapisania każdej zmiany.</target>
+      </trans-unit>
+      <trans-unit id="801bd6e7e423ceb1794003af35a064f0">
+        <source>New password (optional)</source>
+        <target state="final">Nowe hasło (opcjonalnie)</target>
+      </trans-unit>
+      <trans-unit id="daa6b483e9f6ca081ec7e0b4a352f9e9">
+        <source>Save changes</source>
+        <target state="final">Zapisz zmiany</target>
+      </trans-unit>
+      <trans-unit id="6bc011e375bcee14786bb43acdf00a8a">
+        <source>Add address</source>
+        <target state="final">Dodaj adres</target>
+      </trans-unit>
+      <trans-unit id="e8c67ed16a30a256e42a7aa985dd8c69">
+        <source>You have no address yet</source>
+        <target state="final">Nie masz jeszcze adresu</target>
+      </trans-unit>
+      <trans-unit id="62bb1f82889bb7205f8435df9e6665ef">
+        <source>Add the address for deliveries and invoices – the checkout fills it in for you.</source>
+        <target state="final">Dodaj adres do dostaw i faktur – kasa wypełni go za Ciebie.</target>
+      </trans-unit>
+      <trans-unit id="e59ad92fde22d2ea0512279e6f3024c5">
+        <source>Address name</source>
+        <target state="final">Nazwa adresu</target>
+      </trans-unit>
+      <trans-unit id="5d6103b662f41b07e10687f03aca8fdc">
+        <source>Recipient</source>
+        <target state="final">Odbiorca</target>
+      </trans-unit>
+      <trans-unit id="dd7bf230fde8d4836917806aff6a6b27">
+        <source>Address</source>
+        <target state="final">Adres</target>
+      </trans-unit>
+      <trans-unit id="bcc254b55c4a1babdf1dcb82c207506b">
+        <source>Phone</source>
+        <target state="final">Telefon</target>
+      </trans-unit>
+      <trans-unit id="6eb3f29ed156c6ded4f2196a4ab318e2">
+        <source>Edit the address %name%</source>
+        <target state="final">Edytuj adres %name%</target>
+      </trans-unit>
+      <trans-unit id="91ff5535043a9fae493cb2a87acf022d">
+        <source>Delete the address %name%</source>
+        <target state="final">Usuń adres %name%</target>
+      </trans-unit>
+      <trans-unit id="09ac3c0ca16312953cf2003a28a61be6">
+        <source>Delete the address "%name%"?</source>
+        <target state="final">Usunąć adres „%name%”?</target>
+      </trans-unit>
+      <trans-unit id="f2a6c498fb90ee345d997f888fce3b18">
+        <source>Delete</source>
+        <target state="final">Usuń</target>
+      </trans-unit>
+      <trans-unit id="cda7288d7ba9a2a79bec223efc5d15d7">
+        <source>Edit address</source>
+        <target state="final">Edycja adresu</target>
+      </trans-unit>
+      <trans-unit id="393d8c6bc7a04264bd9523dc8c92b818">
+        <source>New address</source>
+        <target state="final">Nowy adres</target>
+      </trans-unit>
+      <trans-unit id="df88d91000daacce2b33cd123beb1ae9">
+        <source>Save address</source>
+        <target state="final">Zapisz adres</target>
+      </trans-unit>
+      <trans-unit id="3544848f820b9d94a3f3871a382cf138">
+        <source>New password</source>
+        <target state="final">Nowe hasło</target>
+      </trans-unit>
+      <trans-unit id="0b39c5aca15b84b1ad53a94d6b3feb78">
+        <source>Change password</source>
+        <target state="final">Zmiana hasła</target>
+      </trans-unit>
+      <trans-unit id="a388722e32941c3cdca20d539dcd4c72">
+        <source>Messages with your account manager</source>
+        <target state="final">Wiadomości z opiekunem</target>
+      </trans-unit>
+      <trans-unit id="9c84e2b9302627e683f348e57fd14e6b">
+        <source>Conversation</source>
+        <target state="final">Rozmowa</target>
+      </trans-unit>
+      <trans-unit id="cae8d14edd025e72c59dbab6f378c95a">
+        <source>You</source>
+        <target state="final">Ty</target>
+      </trans-unit>
+      <trans-unit id="5ce7eacb330d3e80fbd942e1e0ba8eea">
+        <source>Write your first message – your account manager replies here.</source>
+        <target state="final">Napisz pierwszą wiadomość – opiekun odpowie w tym miejscu.</target>
+      </trans-unit>
+      <trans-unit id="b55a2d6e1009d3881156a3495dd26de5">
+        <source>New message</source>
+        <target state="final">Nowa wiadomość</target>
+      </trans-unit>
+      <trans-unit id="9fc5c0060276ba598e16c52b8d6ebd29">
+        <source>For example: a question about a delivery or a price</source>
+        <target state="final">np. pytanie o dostawę albo cenę</target>
+      </trans-unit>
+      <trans-unit id="f752f758ff0b5c465d65c2d0bcc579cd">
+        <source>new message</source>
+        <target state="final">nowa wiadomość</target>
+      </trans-unit>
+      <trans-unit id="1e884e3078d9978e216a027ecd57fb34">
+        <source>E-mail</source>
+        <target state="final">E-mail</target>
+      </trans-unit>
+      <trans-unit id="04870efacb7f8172ae61beced39ddbdf">
+        <source>account address</source>
+        <target state="final">adres konta</target>
+      </trans-unit>
+      <trans-unit id="97e7c9a7d06eac006a28bf05467fcc8b">
+        <source>Link</source>
+        <target state="final">Link</target>
+      </trans-unit>
+      <trans-unit id="ef9b117516d19fd0009bc58b9e2704d3">
+        <source>valid for %hours%</source>
+        <target state="final">ważny %hours%</target>
+      </trans-unit>
+      <trans-unit id="e1a33386d94754c3bd7cbe5941574db3">
+        <source>and logging in</source>
+        <target state="final">i logowanie</target>
+      </trans-unit>
+      <trans-unit id="72ab9d0304d3e84c6aa2dd15eda282f2">
+        <source>1 hour</source>
+        <target state="final">1 godzinę</target>
+      </trans-unit>
+      <trans-unit id="83a5abd298b561f915e939881c36a083">
+        <source>%count% hours (2-4)</source>
+        <target state="final">%count% godziny</target>
+      </trans-unit>
+      <trans-unit id="47f57f11b9787b2a094e21ae7a720e44">
+        <source>%count% hours</source>
+        <target state="final">%count% godzin</target>
+      </trans-unit>
+      <trans-unit id="0147cca8584aa10f2f860182898c37c1">
+        <source>after 1 hour</source>
+        <target state="final">po 1 godzinie</target>
+      </trans-unit>
+      <trans-unit id="791cd25778a21b3d62760f48223ad9ad">
+        <source>after %count% hours</source>
+        <target state="final">po %count% godzinach</target>
+      </trans-unit>
+      <trans-unit id="4d7113f9157c63f0c4af0c1e0ec54ef8">
+        <source>The password change link has expired</source>
+        <target state="final">Link do zmiany hasła wygasł</target>
+      </trans-unit>
+      <trans-unit id="74777c4e41d018890d3b689de856db87">
+        <source>The link works for %hours% and only once. Send a new one – it will go to the same address.</source>
+        <target state="final">Link działa %hours% i tylko raz. Wyślij nowy – trafi na ten sam adres.</target>
+      </trans-unit>
+      <trans-unit id="b5635b897259074d0e1e5cba1d3a0906">
+        <source>Enter the e-mail of your account. We will send a link to set a new password.</source>
+        <target state="final">Wpisz e-mail konta. Wyślemy link do ustawienia nowego hasła.</target>
+      </trans-unit>
+      <trans-unit id="51cb8604dba2ec5aee5012c675429137">
+        <source>Enter the full e-mail address, e.g. name@company.com</source>
+        <target state="final">Wpisz pełny adres e-mail, np. jan.kowalski@firma.pl</target>
+      </trans-unit>
+      <trans-unit id="992546db69c569d87cbd7e6469009504">
+        <source>Send a new link</source>
+        <target state="final">Wyślij nowy link</target>
+      </trans-unit>
+      <trans-unit id="4c0d06bb8b2968f055bf36bf61bb66ab">
+        <source>Send link</source>
+        <target state="final">Wyślij link</target>
+      </trans-unit>
+      <trans-unit id="d1d2be9cf5509f81b16d012cf978ec12">
+        <source>Link sent</source>
+        <target state="final">Link wysłany</target>
+      </trans-unit>
+      <trans-unit id="84e695937725e377ab71db8de0cc2c9b">
+        <source>If an account with the address [1]%email%[/1] exists, we have sent a link to change the password to it. The link works for %hours%.</source>
+        <target state="final">Jeśli konto z adresem [1]%email%[/1] istnieje, wysłaliśmy na nie link do zmiany hasła. Link działa %hours%.</target>
+      </trans-unit>
+      <trans-unit id="9eee016a4165b7be1ea55371608e9117">
+        <source>Cannot see the message? Check the spam folder. Another link can be sent %after%.</source>
+        <target state="final">Nie widać wiadomości? Sprawdź folder spam. Kolejny link można wysłać %after%.</target>
+      </trans-unit>
+      <trans-unit id="e446f4315c5b29bf67a7229a147b89ff">
+        <source>Account: [1]%email%[/1]</source>
+        <target state="final">Konto: [1]%email%[/1]</target>
+      </trans-unit>
+      <trans-unit id="997409c9e14bcb907392c3d582571135">
+        <source>Repeat the new password</source>
+        <target state="final">Powtórz nowe hasło</target>
+      </trans-unit>
+      <trans-unit id="7d9660caf5415a9e233edaae75113a9d">
+        <source>Save the new password</source>
+        <target state="final">Zapisz nowe hasło</target>
+      </trans-unit>
+      <trans-unit id="0dfa571878873577ef425b48520618c6">
+        <source>New list</source>
+        <target state="final">Nowa lista</target>
+      </trans-unit>
+      <trans-unit id="58d949771b2a49016259a9fb4fa7499e">
+        <source>gross</source>
+        <target state="final">brutto</target>
+      </trans-unit>
+      <trans-unit id="56fb2ec3a14adea62c97c40342df1778">
+        <source>approx.</source>
+        <target state="final">ok.</target>
+      </trans-unit>
+      <trans-unit id="149576197901a08272782f1546be46d3">
+        <source>Selected: %selected% of %total%</source>
+        <target state="final">Zaznaczone: %selected% z %total%</target>
+      </trans-unit>
+      <trans-unit id="0e2808e62a839aa255e9084d8bad41f7">
+        <source>Adding to cart: %done% of %total%</source>
+        <target state="final">Dodawanie do koszyka: %done% z %total%</target>
+      </trans-unit>
+      <trans-unit id="4b270a56c0abaf6cbedb72804beeab55">
+        <source>Added to cart: %count%.</source>
+        <target state="final">Dodano do koszyka: %count%.</target>
+      </trans-unit>
+      <trans-unit id="de62242ebf2c64e946613b36f00f60c5">
+        <source>Added to cart: %done% of %total%. Check the marked products.</source>
+        <target state="final">Dodano do koszyka: %done% z %total%. Sprawdź oznaczone produkty.</target>
+      </trans-unit>
+      <trans-unit id="d967747ae4812f3698814f595c7ffd55">
+        <source>Go to cart</source>
+        <target state="final">Przejdź do koszyka</target>
+      </trans-unit>
+      <trans-unit id="7f73851842b9fd570b987cdd4b54ee38">
+        <source>This product could not be added to the cart.</source>
+        <target state="final">Nie udało się dodać produktu do koszyka.</target>
+      </trans-unit>
+      <trans-unit id="64497d2964556a59a5d8a659c34156fc">
+        <source>The change was not saved. Try again in a moment.</source>
+        <target state="final">Zmiana nie została zapisana. Spróbuj ponownie za chwilę.</target>
+      </trans-unit>
+      <trans-unit id="b1f225856893396d957e8554eea542da">
+        <source>You have no shopping lists yet</source>
+        <target state="final">Nie masz jeszcze list zakupowych</target>
+      </trans-unit>
+      <trans-unit id="209a6803818054c0858f76a7a485d249">
+        <source>Save the products you order every week and add them to the cart in one click. Add a product to a list with the heart on the product page or in the product list.</source>
+        <target state="final">Zapisz produkty, które zamawiasz co tydzień, i dodawaj je do koszyka jednym kliknięciem. Produkt dodasz do listy sercem na karcie produktu albo na liście produktów.</target>
+      </trans-unit>
+      <trans-unit id="8ff55c0a444de8b1da9625f52c4c6394">
+        <source>Create your first list</source>
+        <target state="final">Utwórz pierwszą listę</target>
+      </trans-unit>
+      <trans-unit id="b8d8037edc45dccb8b3a6efa758faecd">
+        <source>Your lists</source>
+        <target state="final">Twoje listy</target>
+      </trans-unit>
+      <trans-unit id="f5bf48aa40cad7891eb709fcf1fde128">
+        <source>product</source>
+        <target state="final">produkt</target>
+      </trans-unit>
+      <trans-unit id="9c7a6d63cb051358020857290d51c455">
+        <source>changed %date%</source>
+        <target state="final">zmieniona %date%</target>
+      </trans-unit>
+      <trans-unit id="904a8304056d77e4547744781b7ceb50">
+        <source>Rename</source>
+        <target state="final">Zmień nazwę</target>
+      </trans-unit>
+      <trans-unit id="953dd1a47bad0bf749774be04ff5147d">
+        <source>Delete list</source>
+        <target state="final">Usuń listę</target>
+      </trans-unit>
+      <trans-unit id="9e372fbf606897ff397b6c07db9edc39">
+        <source>This list is empty. Add products with the heart on the product page or in the product list.</source>
+        <target state="final">Lista jest pusta. Produkty dodasz sercem na karcie produktu albo na liście produktów.</target>
+      </trans-unit>
+      <trans-unit id="f5c9a07ecd29939a63f511dec465f21b">
+        <source>Select %product%</source>
+        <target state="final">Zaznacz: %product%</target>
+      </trans-unit>
+      <trans-unit id="847ee1ef639089aa7fc6bf8bcd0bd0b6">
+        <source>Not available now</source>
+        <target state="final">Teraz niedostępny</target>
+      </trans-unit>
+      <trans-unit id="563a232c2d94021a40cf82b3dd281269">
+        <source>Remove %product% from the list</source>
+        <target state="final">Usuń z listy: %product%</target>
+      </trans-unit>
+      <trans-unit id="8ee84ed07edaed371d95b76ea08d08a0">
+        <source>Add selected to cart</source>
+        <target state="final">Dodaj zaznaczone do koszyka</target>
+      </trans-unit>
+      <trans-unit id="5102491a98e03dd7a68c4118f97f3715">
+        <source>List name</source>
+        <target state="final">Nazwa listy</target>
+      </trans-unit>
+      <trans-unit id="ea4788705e6873b424c65e91c2846b19">
+        <source>Cancel</source>
+        <target state="final">Anuluj</target>
+      </trans-unit>
+      <trans-unit id="39e874901eaa3eb49ca252c58657b938">
+        <source>Create list</source>
+        <target state="final">Utwórz listę</target>
+      </trans-unit>
+      <trans-unit id="1d5e158fa9d35f327168f89fe13b40b8">
+        <source>Rename the list</source>
+        <target state="final">Zmień nazwę listy</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target state="final">Zapisz</target>
+      </trans-unit>
+      <trans-unit id="9d23a9590b45fe0d9795c88f344e0800">
+        <source>Delete the list “%name%”? The products stay in the shop, only the list disappears.</source>
+        <target state="final">Usunąć listę „%name%”? Produkty zostają w sklepie, znika tylko lista.</target>
+      </trans-unit>
+      <trans-unit id="0a8af4958e7c3d5c39af92643b8e5969">
+        <source>Add to cart: %product%</source>
+        <target state="final">Dodaj do koszyka: %product%</target>
+      </trans-unit>
+      <trans-unit id="b24ce0cd392a5b0b8dedc66c25213594">
+        <source>Free</source>
+        <target state="final">Darmowa</target>
+      </trans-unit>
+      <trans-unit id="7108537956afa2a526f96cc9da7b0c36">
+        <source>delivery</source>
+        <target state="final">dostawa</target>
+      </trans-unit>
+      <trans-unit id="f250555b416c2597a64b2aabd01d7d17">
+        <source>off the order</source>
+        <target state="final">rabatu na zamówienie</target>
+      </trans-unit>
+      <trans-unit id="6166ce9fc297c4e3bd8330d4076a08f4">
+        <source>order from %amount% net</source>
+        <target state="final">zamówienie od %amount% netto</target>
+      </trans-unit>
+      <trans-unit id="37bb4f9a2aaa9f6b78a45c1a9156fa1c">
+        <source>order from %amount% gross</source>
+        <target state="final">zamówienie od %amount% brutto</target>
+      </trans-unit>
+      <trans-unit id="3473e39c4e290f4f6cd2e216534d980e">
+        <source>free delivery</source>
+        <target state="final">darmowa dostawa</target>
+      </trans-unit>
+      <trans-unit id="d62d9938cb5617ace312a26f7e12dee4">
+        <source>valid until %date%</source>
+        <target state="final">ważny do %date%</target>
+      </trans-unit>
+      <trans-unit id="5ef76d30bf9232902687324b5bfa0bd2">
+        <source>use</source>
+        <target state="final">użycie</target>
+      </trans-unit>
+      <trans-unit id="811882fecd5c7618d7099ebbd39ea254">
+        <source>left</source>
+        <target state="final">do wykorzystania</target>
+      </trans-unit>
+      <trans-unit id="b8bc5e8cbf113631e79ee011788abfad">
+        <source>combines with other codes</source>
+        <target state="final">łączy się z innymi kodami</target>
+      </trans-unit>
+      <trans-unit id="613940a13dfbbe3969697d27a31e8406">
+        <source>does not combine with other codes</source>
+        <target state="final">nie łączy się z innymi kodami</target>
+      </trans-unit>
+      <trans-unit id="b3630392819a26d1adaf5197d265590c">
+        <source>Ends today</source>
+        <target state="final">Wygasa dziś</target>
+      </trans-unit>
+      <trans-unit id="f6532dd1a2b280427a35c076beb4e3a8">
+        <source>Ends in %days%</source>
+        <target state="final">Wygasa za %days%</target>
+      </trans-unit>
+      <trans-unit id="628b7db04235f228d40adc671413a8c8">
+        <source>day</source>
+        <target state="final">dzień</target>
+      </trans-unit>
+      <trans-unit id="a588b1abc58b8b758c4b34b69b9e10bb">
+        <source>Copied</source>
+        <target state="final">Skopiowano</target>
+      </trans-unit>
+      <trans-unit id="9b782b894e642bbf4fd95a3a31fcdf7c">
+        <source>Copy the code %code%</source>
+        <target state="final">Kopiuj kod %code%</target>
+      </trans-unit>
+      <trans-unit id="7bbbb4dbf160e0f973df6b583e453a34">
+        <source>Copy code</source>
+        <target state="final">Kopiuj kod</target>
+      </trans-unit>
+      <trans-unit id="4ccc8421c55769c4d4dec5c2d5ba2837">
+        <source>Enter the code in the cart, in the “Promo code” field.</source>
+        <target state="final">Kod wpisz w koszyku, w polu „Kod rabatowy”.</target>
+      </trans-unit>
+      <trans-unit id="e1523fa8ce13110116aa74abf5a4f360">
+        <source>You have no discount codes</source>
+        <target state="final">Nie masz kodów rabatowych</target>
+      </trans-unit>
+      <trans-unit id="c9712c15dd2d99982184aac7852854fa">
+        <source>Codes from your account manager and from promotions appear here with their conditions and end date.</source>
+        <target state="final">Kody od opiekuna i z akcji promocyjnych pojawią się tutaj razem z warunkami i datą ważności.</target>
+      </trans-unit>
+      <trans-unit id="0daabe86db05084d0e159843e1ba2199">
+        <source>Ask your account manager about a discount</source>
+        <target state="final">Zapytaj opiekuna o rabat</target>
+      </trans-unit>
+      <trans-unit id="c7ed6885509d656650f7a214476325b5">
+        <source>Correction %number%</source>
+        <target state="final">Korekta %number%</target>
+      </trans-unit>
+      <trans-unit id="b339f8f586c61b909f97da7eb2579244">
+        <source>to the order</source>
+        <target state="final">do zamówienia</target>
+      </trans-unit>
+      <trans-unit id="63479d346c98bd3a71fd0b2bab1da0f8">
+        <source>Correction %number% – PDF</source>
+        <target state="final">Korekta %number% – PDF</target>
+      </trans-unit>
+      <trans-unit id="21f5e669bf2cb78c3a29e6c0d0543a79">
+        <source>You have no invoice corrections</source>
+        <target state="final">Nie masz korekt faktur</target>
+      </trans-unit>
+      <trans-unit id="cd37ef4d7a448035cc581402fce470fe">
+        <source>When the amount of an order changes after delivery, we issue a correction. It appears here with its PDF.</source>
+        <target state="final">Gdy kwota zamówienia zmieni się po dostawie, wystawimy korektę. Pojawi się tutaj razem z plikiem PDF.</target>
+      </trans-unit>
+      <trans-unit id="310cd8cb2310d328c0df5aec35c645e3">
+        <source>When a product is back in stock, we send one message to [1]%email%[/1].</source>
+        <target state="final">Gdy produkt wróci do magazynu, wyślemy jedną wiadomość na [1]%email%[/1].</target>
+      </trans-unit>
+      <trans-unit id="b3dfe19f81b84491ce6cc6f34456fd15">
+        <source>You are not waiting for any product</source>
+        <target state="final">Nie czekasz na żaden produkt</target>
+      </trans-unit>
+      <trans-unit id="5e795f3e91f08fb84bfa6a9182d5aa1c">
+        <source>When a product is out of stock, click “Notify me when available” on its page. We send an e-mail when it is back in stock.</source>
+        <target state="final">Gdy produktu zabraknie, na jego karcie kliknij „Powiadom mnie o dostępności”. Wyślemy e-mail, kiedy wróci do magazynu.</target>
+      </trans-unit>
+      <trans-unit id="ed85dcbee74578dc2adca5be7b4f0c4d">
+        <source>Stop notifying about %product%</source>
+        <target state="final">Nie powiadamiaj o: %product%</target>
+      </trans-unit>
+      <trans-unit id="b55197a49e8c4cd8c314bc2aa39d6feb">
+        <source>Out of stock</source>
+        <target state="final">Brak w magazynie</target>
+      </trans-unit>
+      <trans-unit id="5fb63579fc981698f97d55bfecb213ea">
+        <source>Copy</source>
+        <target state="final">Kopiuj</target>
+      </trans-unit>
+      <trans-unit id="6a6fbcc6de16b45709a69a8896d81f68">
+        <source>Copy of your data</source>
+        <target state="final">Kopia danych</target>
+      </trans-unit>
+      <trans-unit id="16e8da9d405ba2014b6bc786c1d91edb">
+        <source>Your account details, addresses and orders in a PDF or CSV file.</source>
+        <target state="final">Dane konta, adresy i zamówienia w pliku PDF albo CSV.</target>
+      </trans-unit>
+      <trans-unit id="55497d0f7196a11dd14354a48fe3a9b9">
+        <source>Correcting your data</source>
+        <target state="final">Poprawienie danych</target>
+      </trans-unit>
+      <trans-unit id="fd35fb5e0673b6749c1ddace8bd48f13">
+        <source>You change the contact person, e-mail and password yourself. The company name and tax ID are changed by your account manager.</source>
+        <target state="final">Osobę do kontaktu, e-mail i hasło zmienisz sam. Nazwę firmy i NIP zmienia opiekun.</target>
+      </trans-unit>
+      <trans-unit id="8021b301c617a1bf22167ea6a639ecf8">
+        <source>You change your name, e-mail and password yourself.</source>
+        <target state="final">Imię, nazwisko, e-mail i hasło zmienisz sam.</target>
+      </trans-unit>
+      <trans-unit id="cde491a6ff88e784c9d25d8715f9ff80">
+        <source>&lt;key&gt;</source>
+        <target state="final">&lt;klucz&gt;</target>
+      </trans-unit>
+      <trans-unit id="f179eeab3c9552a08b8b267073de350b">
+        <source>API profile</source>
+        <target state="final">Profil API</target>
+      </trans-unit>
+      <trans-unit id="6ede27579cbd76557205f1e0ba706768">
+        <source>Product catalogue</source>
+        <target state="final">Katalog produktów</target>
+      </trans-unit>
+      <trans-unit id="af1b98adf7f686b84cd0b443e022b7a0">
+        <source>Categories</source>
+        <target state="final">Kategorie</target>
+      </trans-unit>
+      <trans-unit id="4f75f47ae441259d18f5058476430c0a">
+        <source>Stock levels</source>
+        <target state="final">Stany magazynowe</target>
+      </trans-unit>
+      <trans-unit id="0e0a8dda4067c60bc8713cc53fe6392a">
+        <source>Reading orders</source>
+        <target state="final">Odczyt zamówień</target>
+      </trans-unit>
+      <trans-unit id="6de7feb9e4d25963dd09aa039e98f582">
+        <source>Placing orders</source>
+        <target state="final">Składanie zamówień</target>
+      </trans-unit>
+      <trans-unit id="221d2a347ebfc15d48665188f639d1cb">
+        <source>Webhooks</source>
+        <target state="final">Webhooki</target>
+      </trans-unit>
+      <trans-unit id="248be782a9b21be84f020786d30c5797">
+        <source>The API key is for dropshipping partners</source>
+        <target state="final">Klucz API jest dla partnerów dropshippingu</target>
+      </trans-unit>
+      <trans-unit id="3fa3fb634d887e70c7d9c416e3b95319">
+        <source>Ask your account manager to open dropshipping for your account.</source>
+        <target state="final">Poproś opiekuna o włączenie dropshippingu na Twoim koncie.</target>
+      </trans-unit>
+      <trans-unit id="10887de6cb1b0913316098d0a5535c26">
+        <source>Key generated</source>
+        <target state="final">Klucz wygenerowany</target>
+      </trans-unit>
+      <trans-unit id="c3b1281ee55d7f3b82ab849b8a4d214a">
+        <source>Copy it now. After you refresh the page, we show only its beginning.</source>
+        <target state="final">Skopiuj go teraz. Po odświeżeniu strony pokażemy tylko początek.</target>
+      </trans-unit>
+      <trans-unit id="64e144c4c2d2fdd5f88206404e1a214c">
+        <source>Copy the key</source>
+        <target state="final">Kopiuj klucz</target>
+      </trans-unit>
+      <trans-unit id="78be46d11e4a3a7303c5d1e1559b9d15">
+        <source>Your key</source>
+        <target state="final">Twój klucz</target>
+      </trans-unit>
+      <trans-unit id="897356954c2cd3d41b221e3f24f99bba">
+        <source>Key</source>
+        <target state="final">Klucz</target>
+      </trans-unit>
+      <trans-unit id="4d3d769b812b6faa6b76e1a8abaece2d">
+        <source>Active</source>
+        <target state="final">Aktywny</target>
+      </trans-unit>
+      <trans-unit id="135daaf0d59548436c6858c7f0798c45">
+        <source>Last used</source>
+        <target state="final">Ostatnie użycie</target>
+      </trans-unit>
+      <trans-unit id="5fd0c97b8d12e870d0eccacfb6e66d37">
+        <source>Not used yet</source>
+        <target state="final">Jeszcze nieużywany</target>
+      </trans-unit>
+      <trans-unit id="80d2677cf518f4d04320042f4ea6c146">
+        <source>Limit</source>
+        <target state="final">Limit</target>
+      </trans-unit>
+      <trans-unit id="10573b873d2fa5a365d558a45e328e47">
+        <source>request</source>
+        <target state="final">zapytanie</target>
+      </trans-unit>
+      <trans-unit id="39fe0c6df91f1c51ede32480d4b6e2ca">
+        <source>per minute</source>
+        <target state="final">na minutę</target>
+      </trans-unit>
+      <trans-unit id="e16dd6e118732c5d1586d6aba0b62f3a">
+        <source>Prices</source>
+        <target state="final">Ceny</target>
+      </trans-unit>
+      <trans-unit id="b3cda3b1c4b5461962523872489f9d0c">
+        <source>for an external recipient</source>
+        <target state="final">dla odbiorcy zewnętrznego</target>
+      </trans-unit>
+      <trans-unit id="3c2fd58d65721878245417231c1c8cd4">
+        <source>from your price list, net</source>
+        <target state="final">z Twojego cennika, netto</target>
+      </trans-unit>
+      <trans-unit id="227fc692457cf0973cef8b097666dbb8">
+        <source>Logistics minimum</source>
+        <target state="final">Minimum logistyczne</target>
+      </trans-unit>
+      <trans-unit id="dd79c79f9b2e39bf7238d55b966d59a3">
+        <source>%amount% net</source>
+        <target state="final">%amount% netto</target>
+      </trans-unit>
+      <trans-unit id="d08ccf52b4cdd08e41cfb99ec42e0b29">
+        <source>Permissions</source>
+        <target state="final">Uprawnienia</target>
+      </trans-unit>
+      <trans-unit id="3262d48df5d75e3452f0f16b313b7808">
+        <source>off</source>
+        <target state="final">wyłączone</target>
+      </trans-unit>
+      <trans-unit id="d427200bc5f868228c035ae476c211dd">
+        <source>Generate a new key</source>
+        <target state="final">Wygeneruj nowy klucz</target>
+      </trans-unit>
+      <trans-unit id="998d32583563f1db20818cbff6bd0300">
+        <source>Turn the key off</source>
+        <target state="final">Wyłącz klucz</target>
+      </trans-unit>
+      <trans-unit id="18b7bae7381c1a47047b91af44716e08">
+        <source>Turn the key off? The shop connected with it loses access at once.</source>
+        <target state="final">Wyłączyć klucz? Sklep połączony tym kluczem od razu straci dostęp.</target>
+      </trans-unit>
+      <trans-unit id="8e61d99ca246955cc31b67a365b2a216">
+        <source>Turn off</source>
+        <target state="final">Wyłącz</target>
+      </trans-unit>
+      <trans-unit id="bd2a0876a4200b7ed72a81a3a10d4a8b">
+        <source>A new key turns the current one off at once – replace it in your shop.</source>
+        <target state="final">Nowy klucz od razu wyłącza obecny – podmień go w swoim sklepie.</target>
+      </trans-unit>
+      <trans-unit id="8d891e7bf59690a5a4b3e972a6407508">
+        <source>Connect your shop with the wholesaler</source>
+        <target state="final">Połącz swój sklep z hurtownią</target>
+      </trans-unit>
+      <trans-unit id="e2a4ff0c29bfdd64bd066c1685f3f54b">
+        <source>The key lets your shop read our catalogue with your prices and stock and place orders that we ship straight to your customers.</source>
+        <target state="final">Klucz pozwala Twojemu sklepowi pobierać nasz katalog z Twoimi cenami i stanami oraz składać zamówienia, które wysyłamy prosto do Twoich klientów.</target>
+      </trans-unit>
+      <trans-unit id="62dae9950e147162d82ee2680c21f11a">
+        <source>Generate the key</source>
+        <target state="final">Wygeneruj klucz</target>
+      </trans-unit>
+      <trans-unit id="52ff85b4151a531fa2ed38a07db54e21">
+        <source>For the developer</source>
+        <target state="final">Dla programisty</target>
+      </trans-unit>
+      <trans-unit id="13c6aefb053ca8ffa36ec8cb6d5b75c3">
+        <source>API address</source>
+        <target state="final">Adres API</target>
+      </trans-unit>
+      <trans-unit id="875b0e30e76428bc0706b781b36b31aa">
+        <source>Specification</source>
+        <target state="final">Specyfikacja</target>
+      </trans-unit>
+      <trans-unit id="da4a6ed58266b8e7c9bfa946258d0fbe">
+        <source>Example: product catalogue</source>
+        <target state="final">Przykład: katalog produktów</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

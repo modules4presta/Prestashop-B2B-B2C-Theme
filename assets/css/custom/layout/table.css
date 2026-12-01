@@ -1,0 +1,105 @@
+/* Table: small grey header with a line under it, lines only between rows, amounts right-aligned.
+   Works on <table class="m4p-table"> and on the core's ARIA grids (.grid-table, .order-history). */
+table.m4p-table,
+.m4p-table > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-14);
+}
+
+:is(table.m4p-table, .m4p-table > table) th {
+  padding: var(--spacing-2) 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: var(--fw-medium);
+  text-align: left;
+}
+
+:is(table.m4p-table, .m4p-table > table) td {
+  padding: 10px;
+  vertical-align: middle;
+}
+
+:is(table.m4p-table, .m4p-table > table) tbody tr + tr td {
+  border-top: 1px solid var(--border-soft);
+}
+
+.m4p-table-wrap {
+  overflow-x: auto;
+}
+
+:is(.m4p-table, .grid-table) :is(.grid-table__header, .order-history__header) {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: var(--fw-medium);
+}
+
+:is(.m4p-table, .grid-table) :is(.grid-table__row, .order-history__row) {
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--fs-14);
+}
+
+:is(.m4p-table, .grid-table) :is(.grid-table__row, .order-history__row) + :is(.grid-table__row, .order-history__row):not(:has(.grid-table__cell--label-value)) {
+  border-top: 1px solid var(--border-soft);
+}
+
+.m4p-table__num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+:is(table.m4p-table, .m4p-table > table) th.m4p-table__num { text-align: right; }
+
+/* Below 768 px the core grids stack label and value; amounts align right only in the columns. */
+@media (min-width: 768px) {
+  :is(.m4p-table__num, .grid-table__cell--right):is(.grid-table__cell, .order-history__cell) {
+    justify-self: end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .m4p-table__num:is(.grid-table__cell, .order-history__cell) { text-align: left; }
+}
+
+.m4p-table__action {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  transition: background-color var(--duration) ease, color var(--duration) ease;
+}
+
+.m4p-table__action:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.order-history__cell--actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-1);
+}
+
+@media (max-width: 767.98px) {
+  .m4p-table .order-history__inner,
+  .grid-table--collapse .grid-table__inner,
+  .grid-table .grid-table__inner {
+    gap: 0;
+  }
+
+  :is(.m4p-table, .grid-table) :is(.grid-table__row, .order-history__row) {
+    padding-block: var(--spacing-3);
+  }
+
+  .m4p-table .order-history__cell--actions { justify-content: flex-start; }
+}

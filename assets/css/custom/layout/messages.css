@@ -1,0 +1,97 @@
+/* Bootstrap .alert takes the same look, so module and core markup match. */
+.m4p-msg,
+.alert {
+  --msg-bg: var(--accent-wash);
+  --msg-icon: var(--accent);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  margin: 0 0 var(--spacing-4);
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--msg-bg);
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-normal);
+  line-height: var(--lh-relaxed);
+}
+
+:is(.m4p-msg--success, .alert-success) { --msg-bg: var(--success-bg); --msg-icon: var(--success); }
+:is(.m4p-msg--danger, .alert-danger) { --msg-bg: var(--danger-bg); --msg-icon: var(--danger-strong); }
+:is(.m4p-msg--warning, .alert-warning) { --msg-bg: var(--signal-wash); --msg-icon: var(--warn); }
+:is(.m4p-msg--info, .alert-info) { --msg-bg: var(--accent-wash); --msg-icon: var(--accent); }
+
+.m4p-msg[hidden] { display: none; }
+/* Core JS reveals some messages with jQuery .show(), which writes an inline display: block. */
+.m4p-msg[style*="display: block"] { display: flex !important; }
+
+.m4p-msg__icon {
+  flex: none;
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  margin-top: 1px;
+  color: var(--msg-icon);
+}
+
+.m4p-msg__body {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.m4p-msg__body > * { margin: 0; }
+.m4p-msg__body > * + * { margin-top: var(--spacing-1); }
+.m4p-msg__body :is(ul, ol) { padding-left: 1.2em; }
+.m4p-msg__body .list-unstyled { padding-left: 0; }
+
+.m4p-msg__title { font-weight: var(--fw-semibold); color: var(--text); }
+.m4p-msg__title + .m4p-msg__text { color: var(--text-2); }
+
+:is(.m4p-msg__action, .m4p-msg .alert-link, .alert .alert-link) {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(.m4p-msg__close, .alert-dismissible .btn-close) {
+  position: static;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  margin: calc(var(--spacing-2) * -1) calc(var(--spacing-3) * -1) calc(var(--spacing-2) * -1) auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: transparent;
+  color: var(--text-2);
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color var(--duration), color var(--duration);
+}
+
+:is(.m4p-msg__close, .alert-dismissible .btn-close):hover {
+  background-color: rgba(var(--white-rgb), 0.6);
+  color: var(--text);
+}
+
+.alert-dismissible { padding-right: var(--spacing-4); }
+
+/* Field error under a control; the control points to it with aria-describedby. */
+.m4p-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: var(--spacing-1) 0 0;
+  color: var(--danger-strong);
+  font-size: var(--fs-13);
+  line-height: var(--lh-snug);
+}
+
+.m4p-field-error .m4p-icon { flex: none; margin-top: 1px; }
+.m4p-field-error ul { margin: 0; padding: 0; list-style: none; }

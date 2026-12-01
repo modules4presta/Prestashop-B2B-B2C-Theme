@@ -1,0 +1,156 @@
+.m4p-deal__head {
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.m4p-deal__title {
+  color: var(--text);
+  font-size: clamp(var(--fs-24), 2.4vw, var(--fs-32));
+  line-height: var(--lh-xtight);
+}
+
+.m4p-deal__all {
+  min-height: var(--tap);
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+.m4p-deal__card {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: var(--r-md);
+  color: var(--text);
+}
+
+.m4p-deal__kicker {
+  font: var(--fw-semibold) var(--fs-13) / var(--lh-none) var(--font-display);
+}
+
+.m4p-deal__clock span {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+.m4p-deal__clock span:empty { display: none; }
+
+.m4p-deal__media {
+  background: var(--image-bg);
+}
+
+.m4p-deal__reference {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  letter-spacing: var(--ls-wide);
+  font-variant-numeric: tabular-nums;
+}
+
+.m4p-deal__name {
+  font: var(--fw-semibold) var(--fs-22) / var(--lh-tight) var(--font-display);
+
+  & a {
+    color: var(--text);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  & a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+}
+
+.m4p-deal__off {
+  white-space: nowrap;
+}
+
+.m4p-deal__pack {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.m4p-deal__price {
+  & b {
+    color: var(--text);
+    font: var(--fw-semibold) var(--fs-26) / 1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & span {
+    color: var(--text-2);
+    font-size: var(--fs-14);
+  }
+}
+
+.m4p-deal__lowest { margin: var(--spacing-1) 0 0; }
+
+.m4p-deal__lowest .m4p_pricehistory {
+  margin: 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+.m4p-deal__lock {
+  color: var(--text-2);
+
+  & a {
+    color: var(--accent);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.m4p-deal__bar {
+  background: var(--border-soft);
+
+  & i {
+    background: var(--accent);
+  }
+}
+
+.m4p-deal__meter small {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* Outside the ordering window the meter's place says how much and when. */
+.m4p-deal__plan {
+  margin: var(--spacing-3) 0 0;
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+}
+.m4p-deal__plan[hidden] { display: none; }
+
+.m4p-deal__form .quantity-button {
+  flex: none;
+  width: 120px;
+}
+
+/* The theme cards stretch to the row height next to the deal card. */
+.m4p-deal__item > .product-miniature {
+  height: 100%;
+}
+
+@media (max-width: 720px) {
+  .m4p-deal__list {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .m4p-deal__form .quantity-button,
+  .m4p-deal__form .quantity-button__group {
+    width: 100%;
+  }
+}

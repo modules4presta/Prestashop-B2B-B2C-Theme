@@ -1,0 +1,47 @@
+.container { padding-inline: var(--spacing-4); margin-inline: auto; }
+@media (min-width: 768px) { .container { padding-inline: var(--spacing-6); } }
+@media (min-width: 1200px) { .container { padding-inline: var(--spacing-8); max-width: var(--container); } }
+.container-fluid { padding-inline: 0 !important; }
+
+/* Universal layout enforcement for EVERY page's main content wrapper */
+#wrapper > *:not(.container-fluid):not(#breadcrumb):not(.notifications):not(#notifications):not(#main-content):not(#center-column):not(script) {
+    max-width: var(--container) !important;
+    margin-inline: auto !important;
+    padding-inline: var(--spacing-4) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+@media (min-width: 768px) { #wrapper > *:not(.container-fluid):not(#breadcrumb):not(.notifications):not(#notifications):not(#main-content):not(#center-column):not(script) { padding-inline: var(--spacing-6) !important; } }
+@media (min-width: 1200px) { #wrapper > *:not(.container-fluid):not(#breadcrumb):not(.notifications):not(#notifications):not(#main-content):not(#center-column):not(script) { padding-inline: var(--spacing-8) !important; } }
+
+/* Fix tap targets for Lighthouse accessibility */
+button.d-md-none,
+a.m4p-hc-small-box {
+    min-height: var(--spacing-12);
+    min-width: var(--spacing-12);
+    padding: 10px;
+}
+
+/* Fix PrestaShop core JS modal offset issue with Bootstrap 5 */
+.modal.in .modal-dialog,
+.modal.show .modal-dialog {
+  transform: none !important;
+}
+
+@media (max-width: 575.98px) {
+  #product .m4p-warehouses .m4p-wh-delivery {
+    flex-basis: 100%;
+    margin-left: 0;
+    margin-top: var(--spacing-1);
+  }
+
+  :is(#product,#cart,#checkout,#module-ps_onepagecheckout-order,#order) .module-products .products {
+    padding-top: var(--spacing-4);
+  }
+
+  /* Prevent add to cart button from stretching to full width on mobile */
+  .product-miniature__add {
+    width: auto !important;
+  }
+}
+

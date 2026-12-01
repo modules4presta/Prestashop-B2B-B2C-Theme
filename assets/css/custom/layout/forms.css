@@ -1,0 +1,99 @@
+.form-control,
+.form-select {
+  min-height: var(--control-h);
+  padding: 0 var(--spacing-4);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--r-sm);
+  background-color: var(--surface);
+  font-size: var(--fs-16);
+  color: var(--text);
+  transition: border-color var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+textarea.form-control { padding-block: var(--spacing-3); }
+
+.form-control::placeholder { color: var(--text-placeholder); }
+
+.form-control:hover,
+.form-select:hover { border-color: var(--gray); }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.form-label,
+.form-control-label {
+  margin-bottom: 6px;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+/* Checkbox or radio with its label: the box sits in its own column and the first line of the label
+   is centred on it, at any label size. Consent texts (GDPR, privacy, newsletter) use the smaller size;
+   other fields opt in with .form-check--consent. */
+.form-check {
+  --check-size: 18px;
+  --check-gap: var(--spacing-3);
+  --check-font: var(--fs-14);
+  --check-line: 1.5;
+  display: grid;
+  grid-template-columns: var(--check-size) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--check-gap);
+  min-height: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+.form-check:is(.form-check--consent, :has(:is([name^="psgdpr"], [name="customer_privacy"], [name="optin"], [name="newsletter"]))) {
+  --check-font: var(--fs-13);
+}
+
+.form-check > .form-check-input {
+  float: none;
+  flex: none;
+  margin: calc((var(--check-font) * var(--check-line) - var(--check-size)) / 2) 0 0;
+}
+
+.form-check > .form-check-label {
+  color: var(--text-4);
+  font-size: var(--check-font);
+  font-weight: var(--fw-normal);
+  line-height: var(--check-line);
+}
+
+.form-check-input {
+  width: var(--check-size, 18px);
+  height: var(--check-size, 18px);
+  border-color: var(--gray);
+  border-radius: var(--r-xs);
+}
+.form-check-input[type="radio"] { border-radius: 50%; }
+.form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.form-check-input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+
+.help-block,
+.form-text {
+  margin-top: var(--spacing-1);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.form-group.has-error .form-control,
+.form-control.is-invalid,
+:is(.form-control, .form-select)[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(var(--danger-rgb), 0.18);
+}
+.form-group.has-error .form-control-label,
+.has-error .help-block,
+.invalid-feedback { color: var(--danger-strong); }
+
+.progress-container .progress {
+  --bs-progress-height: var(--bar-h);
+  --bs-progress-border-radius: var(--r-xs);
+}

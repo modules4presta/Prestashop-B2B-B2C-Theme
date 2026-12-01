@@ -1,0 +1,36 @@
+/* Order summary card: the checkout right column and the order confirmation (checkout/_partials/order-summary-side.tpl). */
+.m4p-ordsum {
+  display: grid;
+  gap: var(--spacing-3);
+  min-width: 0;
+  padding: var(--spacing-5);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.m4p-ordsum__title { margin: 0; font: var(--fw-semibold) var(--fs-17) / var(--lh-tight) var(--font-display); color: var(--text); }
+.m4p-ordsum__title small { margin-left: 6px; font: var(--fw-normal) var(--fs-14) var(--font-body); color: var(--text-2); }
+.m4p-ordsum__items { display: grid; margin: 0; padding: 0; list-style: none; }
+.m4p-ordsum__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--spacing-3);
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--fs-14);
+}
+.m4p-ordsum__item:last-child { border-bottom: 0; }
+.m4p-ordsum__image { display: block; width: 44px; height: 44px; overflow: hidden; border-radius: var(--r-sm); background: var(--image-bg); }
+.m4p-ordsum__image picture { display: contents; }
+.m4p-ordsum__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m4p-ordsum__name { display: grid; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.m4p-ordsum__name small { font-size: var(--fs-12); color: var(--text-2); }
+.m4p-ordsum__value { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.m4p-ordsum__totals { display: grid; margin: 0; padding-top: var(--spacing-3); border-top: 1px solid var(--border-soft); }
+.m4p-ordsum__row { display: flex; justify-content: space-between; gap: var(--spacing-3); padding: var(--spacing-1) 0; font-size: var(--fs-14); }
+.m4p-ordsum__row dt { font-weight: var(--fw-normal); color: var(--text-2); }
+.m4p-ordsum__row dd { display: grid; justify-items: end; margin: 0; font-variant-numeric: tabular-nums; color: var(--text); }
+.m4p-ordsum__row--total { padding-top: var(--spacing-2); font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+.m4p-ordsum__row--total dt { font-weight: var(--fw-semibold); color: var(--text); }
+.m4p-ordsum__row dd small { font-weight: var(--fw-normal); font-size: var(--fs-12); color: var(--text-2); }

@@ -1,0 +1,124 @@
+/* ── ps_imageslider (home hero, right column) ── */
+.ps-imageslider {
+  position: relative; border-radius: var(--r-card); overflow: hidden;
+  background: transparent;
+  box-shadow: var(--shadow-lg);
+}
+/* Fixed height so every slide is identical — otherwise Bootstrap sizes the
+   carousel to the active slide's content and the box jumps when slides differ
+   in text length. Inner/item/slide all fill this height. */
+#ps_imageslider { --bs-carousel-transition: transform 0.85s ease-in-out; height: 400px; }
+#ps_imageslider .carousel-inner,
+#ps_imageslider .carousel-item { height: 100%; }
+
+/* Restore Bootstrap carousel transition classes that were purged */
+.carousel-item { transition: var(--bs-carousel-transition, transform 0.6s ease-in-out); }
+@media (prefers-reduced-motion: reduce) { .carousel-item { transition: none; } }
+.carousel-item-next, .carousel-item-prev, .carousel-item.active { display: block; }
+.active.carousel-item-start, .carousel-item-prev:not(.carousel-item-end) { transform: translateX(-100%); }
+.active.carousel-item-end, .carousel-item-next:not(.carousel-item-start) { transform: translateX(100%); }
+
+.slider-slide {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+   padding: var(--spacing-11) var(--spacing-12) var(--spacing-17); height: 100%; overflow: hidden;
+}
+/* default PrestaShop slide image as cover background (rendered as <img>, no
+   inline style). Dark/blue overlay keeps the white card text readable. */
+.slider-slide__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.slider-slide::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--white) 2%, rgba(var(--white-rgb), 0.5) 50%, rgba(var(--white-rgb), 0));
+}
+.slider-slide__content { position: relative; z-index: 2; display: flex; flex-direction: column; max-width: 75%; flex: 1; min-height: 0; }
+.slider-label {
+  display: inline-block; width: fit-content;
+  background: var(--accent); color: var(--white);
+  font-size: var(--fs-12); font-weight: var(--fw-semibold);
+  padding: 6px 14px; border-radius: var(--r-xs); margin-bottom: var(--spacing-2);
+}
+.slider-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-50); font-weight: var(--fw-bold); line-height: 1.03; letter-spacing: -0.03em;
+  color: var(--black); margin: 0 0 var(--spacing-6);
+  display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.slider-card__body {
+  font-size: var(--fs-16); line-height: var(--lh-relaxed); color: var(--text-4); margin: 0;
+  max-width: 80%;
+  flex: 1; min-height: 0; overflow: hidden;
+}
+/* CTA — the only hyperlink in the slide (destination = the slide's own
+   BO-configured URL); the image/text around it aren't clickable. */
+.slider-cta,
+.slider-cta:link,
+.slider-cta:visited {
+  /* explicit on :link/:visited — a browser's UA stylesheet gives :visited
+     higher specificity than a single class, so without this a clicked slide
+     link would go purple instead of staying on-brand */
+  background: var(--accent); color: var(--white);
+}
+.slider-cta {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-14); font-weight: var(--fw-semibold);
+  border: 1px solid transparent;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.slider-cta::after { content: '→'; }
+.slider-cta:hover { background: var(--white); color: var(--text); border-color: var(--black); transform: translateX(3px); }
+/* no button_text set — keep the slot's height/spacing reserved (so slide
+   height doesn't jump between slides) but hide it visually and from interaction */
+.slider-cta--empty { visibility: hidden; pointer-events: none; }
+#ps_imageslider .carousel-indicators {
+  position: absolute; bottom: 12px; left: 0; right: 0; margin: 0 auto;
+  padding: 0; gap: 6px; justify-content: center; z-index: 5;
+}
+#ps_imageslider .carousel-indicators [data-bs-target] {
+  width: 26px; height: 3px; border-radius: var(--r-xs);
+  background: rgba(var(--accent-rgb), 0.3); border: none; margin: 0;
+  transition: width 0.3s, background 0.3s;
+}
+#ps_imageslider .carousel-indicators .active { width: var(--spacing-10); background: var(--accent); }
+#ps_imageslider .carousel-control-prev,
+#ps_imageslider .carousel-control-next {
+  display: none !important;
+}
+#ps_imageslider .carousel-control-prev { right: calc(var(--spacing-12) + var(--spacing-9) + var(--spacing-2)); }
+#ps_imageslider .carousel-control-next { right: var(--spacing-12); }
+#ps_imageslider .carousel-control-prev:hover,
+#ps_imageslider .carousel-control-next:hover {
+  background: rgba(var(--white-rgb),0.22); border-color: rgba(var(--white-rgb),0.45);
+}
+#ps_imageslider .carousel-control-prev .m4p-icon,
+#ps_imageslider .carousel-control-next .m4p-icon { color: var(--white); }
+
+@media (max-width: 767px) {
+  .ps-imageslider { border-radius: var(--r-card); }
+  #ps_imageslider { height: 320px; }
+  .slider-slide { padding: var(--spacing-8) var(--spacing-6) var(--spacing-17); }
+  .slider-card__title { font-size: var(--fs-32); }
+  .slider-cta { margin-top: var(--spacing-4); padding: var(--spacing-2) var(--spacing-5); }
+  #ps_imageslider .carousel-indicators { padding-left: var(--spacing-6); }
+  #ps_imageslider .carousel-control-prev { right: calc(var(--spacing-6) + var(--spacing-9) + var(--spacing-2)); }
+  #ps_imageslider .carousel-control-next { right: var(--spacing-6); }
+}
+
+@media (max-width: 575px) {
+  /* everything smaller + tighter on phones */
+  #ps_imageslider { height: 260px; }
+  .slider-slide { padding: var(--spacing-5) var(--spacing-5) var(--spacing-6); }
+  .slider-label { font-size: var(--fs-10); padding: var(--spacing-1) 10px; margin-bottom: 10px; }
+  .slider-card__title { font-size: var(--fs-24); line-height: 1.05; margin-bottom: var(--spacing-2); -webkit-line-clamp: 2; line-clamp: 2; }
+  .slider-card__body { font-size: var(--fs-13); }
+  .slider-cta { margin-top: var(--spacing-3); padding: 6px 14px; font-size: var(--fs-13); }
+  /* longer and smoother gradient for mobile */
+  .slider-slide::after {
+    background: linear-gradient(90deg, rgba(var(--white-rgb),0.9) 40%, rgba(var(--white-rgb),0.8) 60%, rgba(var(--white-rgb),0.2) 80%, rgba(var(--white-rgb),0.1) 90%, rgba(var(--white-rgb),0) 100%);
+  }
+}
+

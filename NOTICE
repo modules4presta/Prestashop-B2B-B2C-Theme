@@ -1,0 +1,22 @@
+M4P B2B & B2C Theme
+Copyright 2026 Nice Code sp. z o.o. (Modules4Presta)
+
+The work added by Nice Code is released under the MIT License (see LICENSE),
+in every version of the theme.
+
+This theme is a derivative work of the PrestaShop "Hummingbird" theme,
+Copyright since 2007 PrestaShop SA and Contributors, distributed under the
+Academic Free License 3.0 (see LICENSE.hummingbird). LICENSE.hummingbird.files
+lists the files that come from it: unchanged files stay under AFL-3.0; in the
+modified ones the Hummingbird code stays under AFL-3.0 and the changes by
+Nice Code are under the MIT License. Files that come from it keep their
+original notices.
+
+Lucide icons (assets and the sprite built from them) are distributed under the
+ISC licence, part of them under MIT from the Feather project; both notices are
+in LICENSE.lucide and stay with the theme.
+
+Fonts: Sora and Onest (the theme's display and body fonts), and Inter and
+Vazirmatn from the Hummingbird build, are distributed under the SIL Open Font
+License 1.1; Material Icons from the Hummingbird build under the Apache License
+2.0. Authors, files and the licence text are in LICENSE.fonts.

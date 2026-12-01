@@ -1,0 +1,298 @@
+.product-rail {
+  --rail-gap: var(--spacing-4);
+  --rail-cards: 5;
+}
+
+.product-rail__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--rail-gap) * (var(--rail-cards) - 1)) / var(--rail-cards));
+  gap: var(--rail-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.product-rail__item {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.rail-controls {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.rail-controls__button {
+  display: grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--duration), color var(--duration);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.product-section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2) var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+}
+
+.product-section__title,
+.home-tabs__title {
+  margin: 0;
+  font-size: clamp(var(--fs-24), 2.4vw, var(--fs-32));
+  line-height: var(--lh-xtight);
+  color: var(--text);
+}
+
+.product-section__title { margin-right: auto; }
+
+.product-section__all,
+.home-tabs__all {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.home-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.home-tabs__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-tabs__tabs {
+  display: flex;
+  gap: var(--spacing-6);
+  min-width: 0;
+}
+
+.home-tabs__tab {
+  display: flex;
+  align-items: center;
+  height: var(--tap);
+  border-bottom: 2px solid transparent;
+  color: var(--text-2);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { color: var(--text); }
+}
+
+.home-tabs__panel { display: contents; }
+
+.home-tabs__all {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+.home-tabs .rail-controls {
+  grid-row: 1;
+  grid-column: 4;
+}
+
+.home-tabs .product-rail {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+/* The checked radio picks the panel; the panel's link and rail join the section grid. */
+.home-tabs:has(#home-tab-best:checked) [for="home-tab-best"],
+.home-tabs:has(#home-tab-specials:checked) [for="home-tab-specials"],
+.home-tabs:has(#home-tab-new:checked) [for="home-tab-new"] { color: var(--text); border-bottom-color: var(--accent); }
+
+/* Tabs of product rails (home page, product page): every panel stays in the same grid cells, so the section keeps
+   the height of the tallest one, and the checked one cross-fades in. Visibility waits for the fade-out, so a hidden
+   panel takes no clicks and no focus. */
+:is(.home-tabs__panel > *, .product-tabs__panel) {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 var(--spacing-1);
+  transition:
+    opacity var(--duration) var(--ease),
+    translate var(--duration) var(--ease),
+    visibility 0s linear var(--duration);
+}
+
+.home-tabs:has(#home-tab-best:checked) [data-home-tab="best"] > *,
+.home-tabs:has(#home-tab-specials:checked) [data-home-tab="specials"] > *,
+.home-tabs:has(#home-tab-new:checked) [data-home-tab="new"] > *,
+.product-tabs:has(#pdp-tab-cross:checked) [data-product-tab="cross"],
+.product-tabs:has(#pdp-tab-category:checked) [data-product-tab="category"],
+.product-tabs:has(#pdp-tab-viewed:checked) [data-product-tab="viewed"] {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition-delay: 0s;
+}
+
+/* Active tab line: until product-rail.js places the sliding indicator (.has-ind), the checked label draws its own
+   line, so the first screen never shows two lines or none. Same motion as the megamenu row indicator. */
+/* !important: the checked-label rules select by id under :has() and outrank a class rule. */
+:is(.home-tabs__tabs, .product-tabs__tabs) { position: relative; }
+.rail-tabs__ind {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--iw, 0);
+  height: var(--rail-tabs-line, 2px);
+  background: var(--accent);
+  transform: translateX(var(--ix, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--duration-reveal) var(--ease-reveal), width var(--duration-reveal) var(--ease-reveal);
+}
+.has-ind > .rail-tabs__ind { opacity: 1; }
+.rail-tabs__ind.is-snap { transition: none; }
+.home-tabs__tabs.has-ind .home-tabs__tab { border-bottom-color: transparent !important; }
+.product-tabs__tabs { --rail-tabs-line: 3px; }
+.product-tabs__tabs.has-ind .product-tabs__tab { box-shadow: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.home-tabs__panel > *, .product-tabs__panel),
+  .rail-tabs__ind { transition: none; }
+}
+
+.home-tabs:has(#home-tab-best:focus-visible) [for="home-tab-best"],
+.home-tabs:has(#home-tab-specials:focus-visible) [for="home-tab-specials"],
+.home-tabs:has(#home-tab-new:focus-visible) [for="home-tab-new"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 999px) {
+  .product-rail { --rail-cards: 3; }
+
+  .rail-controls { display: none; }
+
+  .home-tabs { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--spacing-2); }
+
+  .home-tabs__tabs {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .home-tabs__all { grid-column: 2; }
+
+  .home-tabs .product-rail {
+    grid-row: 3;
+    margin-top: var(--spacing-4);
+  }
+}
+
+@media (max-width: 719px) {
+  .product-rail__track {
+    grid-auto-columns: 62%;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .home-tabs__tabs {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+}
+
+/* #content on the home page already pads the column; a nested .container would pad it twice. */
+.page-content--home > :is(.home-tabs, .product-section) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* Featured with the text tile (modules/ps_featuredproducts): the tile takes the first card slot, the rail the rest. */
+.product-section__body {
+  display: grid;
+  grid-template-columns: calc((100% - 4 * var(--spacing-4)) / 5) minmax(0, 1fr);
+  gap: var(--spacing-4);
+  align-items: stretch;
+}
+
+.product-section--tile .product-rail { --rail-cards: 4; }
+
+.product-tile {
+  display: grid;
+  align-content: space-between;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding: var(--spacing-6);
+  border-radius: var(--r-card);
+  background: var(--accent-wash);
+  overflow-wrap: break-word;
+}
+
+.product-tile__text { display: grid; gap: var(--spacing-3); }
+.product-tile__text p { margin: 0; }
+.product-tile__kicker { color: var(--accent); font: var(--fw-semibold) var(--fs-13) / 1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.product-tile__title { color: var(--accent-dark); font: var(--fw-semibold) var(--fs-22) / 1.15 var(--font-display); }
+.product-tile__desc { color: var(--text); }
+
+.product-tile__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  justify-self: start;
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: 4px;
+}
+
+.product-tile__link:hover { text-decoration: underline; }
+
+@media (max-width: 999px) {
+  .product-section__body { grid-template-columns: calc((100% - 2 * var(--spacing-4)) / 3) minmax(0, 1fr); }
+  .product-section--tile .product-rail { --rail-cards: 2; }
+}
+
+@media (max-width: 599px) {
+  .product-section__body { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+  .product-tile { margin-inline: calc(-1 * var(--gutter)); padding: var(--spacing-6) var(--gutter); border-radius: 0; }
+}
+
+@media (min-width: 600px) and (max-width: 719px) {
+  .product-section--tile .product-rail__track { margin-inline: 0 calc(-1 * var(--gutter)); padding-inline: 0 var(--gutter); scroll-padding-inline: 0; }
+}

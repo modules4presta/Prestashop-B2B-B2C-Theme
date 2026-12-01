@@ -1,0 +1,1437 @@
+:is(#checkout, #module-ps_onepagecheckout-order, #order) {
+  background: var(--surface);
+  --checkout-radius: var(--r-lg);
+}
+
+/* Container adjustments to override theme.css weirdness */
+@media (min-width: 1200px) {
+  :is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .columns-container.container,
+  :is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .fa > .container {
+    width: 100% !important;
+    max-width: var(--container) !important;
+    margin-inline: auto !important;
+    /* padding-inline: 32px !important; */
+  }
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) #main,
+#onepagecheckoutps_container {
+  padding-inline: 0;
+  max-width: none;
+}
+
+@media (max-width: 1199px) {
+  :is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .columns-container.container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+@media (max-width: 991px) {
+  :is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .columns-container.container {
+    padding-inline: var(--spacing-6) !important; /* 24px - as in home.css */
+  }
+}
+
+@media (max-width: 767px) {
+  :is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .columns-container.container {
+    padding-inline: var(--spacing-4) !important; /* 16px - as in home.css */
+  }
+}
+
+/* Page title */
+:is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation) .breadcrumb {
+  display: none !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order, #order-confirmation, #cart) .page-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-30);
+  letter-spacing: -0.025em;
+  margin: 2rem 0 var(--spacing-4);
+}
+
+/* General Layout / Steps */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--checkout-radius);
+  padding: 22px var(--spacing-6);
+  /* margin-bottom: var(--spacing-4); */
+  box-shadow: none;
+}
+
+/* Step Title / Header */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .step-title,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-17);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-4);
+  text-transform: none;
+  border-bottom: none;
+  background: transparent;
+  padding: 0;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-body {
+  padding: 0;
+}
+
+/* Step Title Text for OPC */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-17);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Step Number Badge */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .step-number,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-badge {
+  width: var(--spacing-7);
+  height: var(--spacing-7);
+  border-radius: var(--r-pill);
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-13);
+  flex: none;
+  font-style: normal;
+  letter-spacing: 0;
+  border: none;
+}
+
+/* OPC Customer Bar */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-customer-bar {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  border-radius: var(--checkout-radius);
+  border: none;
+}
+
+/* Form Fields */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .form-control,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .form-control,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-body .form-control,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-select,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-textarea {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 15px;
+  font-size: var(--fs-14);
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .form-control::placeholder,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .form-control::placeholder,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-textarea::placeholder {
+  color: var(--gray);
+}
+
+/* Native selects (country etc.) INSIDE the checkout form: same 50px height /
+   look as the text inputs. Scoped to the form containers so it never touches
+   the footer's language/currency selects. Extra right padding for the arrow. */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .form-select,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .form-select,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-form .form-select {
+  height: 50px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px var(--spacing-9) 13px 15px;
+  font-size: var(--fs-14);
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--surface);
+  box-shadow: none;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .form-control:not(.js-cart-line-product-quantity):focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .form-control:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-body .form-control:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-select:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-textarea:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) input[type="text"]:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) input[type="email"]:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) input[type="password"]:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) input[type="tel"]:focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2) !important;
+}
+
+/* Labels */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .form-control-label,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .form-label,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .form-control-label,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .col-form-label,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-label {
+  font-size: 13.5px !important;
+  font-weight: var(--fw-semibold) !important;
+  color: var(--text-4);
+  margin-bottom: 7px;
+  display: block;
+}
+
+/* Grid Layout for specific form pairs */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-form-group.row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-4);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-form-group.row > * {
+  width: 100% !important;
+  flex: none !important;
+  max-width: 100% !important;
+}
+
+/* Delivery / Payment Options */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .delivery-option,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .payment-option,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 15px var(--spacing-4);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* Checked state for options */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .delivery-option input:checked ~ *,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .payment-option input:checked ~ *,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .delivery-option.selected,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .payment-option.selected,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option.is-selected,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option:has(.opc-option-input:checked) {
+  border-color: var(--accent);
+  background: var(--surface-active);
+  box-shadow: none;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option.is-selected .opc-option-check,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option:has(.opc-option-input:checked) .opc-option-check {
+  border-color: var(--accent) !important;
+  background-color: var(--accent) !important;
+}
+
+/* ps_onepagecheckout styles its icons through `i`; the theme sprite renders an <svg>,
+   so the show/hide, colour and hover motion have to be restated on .m4p-icon. */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option-check .m4p-icon {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.2s ease;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option.is-selected .opc-option-check .m4p-icon,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option:has(.opc-option-input:checked) .opc-option-check .m4p-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-label .m4p-icon,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-address-phone .m4p-icon {
+  color: var(--accent);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta .m4p-icon {
+  transition: transform 0.25s ease;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta:hover:not(.disabled) .m4p-icon {
+  transform: translateX(4px);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta.is-loading .m4p-icon {
+  display: none;
+}
+
+/* The module draws its own spinner here; same ring as .m4p-loader on a solid button. */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta.is-loading::after {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  border: 2px solid rgba(var(--white-rgb), 0.35);
+  border-top-color: var(--white);
+  animation: m4p-loader-spin 0.8s linear infinite;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option-title {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-14);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option-price {
+  color: var(--success);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-14);
+}
+
+/* Cart Summary Right Block */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-grid-right .cart-summary,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-confirm,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-extras {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--checkout-radius);
+  padding: 22px;
+  padding-bottom: 18px;
+  box-shadow: none;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-header {
+  padding: 0 0 var(--spacing-4) !important;
+  border-bottom: none !important;
+  background: transparent;
+  margin-bottom: 0 !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-body {
+  padding: 0;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .card-title,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .cart-summary-line,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-header h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-17);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .cart-summary-line,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .cart-summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  padding: 5px 5px;
+  font-family: var(--font-body);
+  font-weight: var(--fw-normal);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .cart-summary-line.cart-total,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .cart-summary-line.cart-total {
+  align-items: baseline;
+  margin-bottom: 2px;
+  font-size: var(--fs-14);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .cart-summary-line.cart-total .value,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .cart-summary-line.cart-total .value {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-24);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Terms and Conditions */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .conditions-to-approve,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-checkbox-line {
+  font-size: var(--fs-12);
+  color: var(--text-2);
+  line-height: var(--lh-relaxed);
+  margin-bottom: 14px;
+  background: transparent;
+  padding: 0;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-checkbox-line:hover {
+  background: transparent;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-checkbox-line input[type=checkbox] {
+  accent-color: var(--accent);
+}
+
+/* CTA Buttons */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .btn-primary,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .btn-primary,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta {
+  border-radius: var(--r-sm);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-14);
+  padding: 14px 26px;
+  transition: transform 0.2s, box-shadow 0.3s, background 0.2s;
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white) !important;
+  box-shadow: none;
+}
+
+/* Secondary Actions / Avatar / Promo Buttons overridden by m4p_b2b.css */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-customer-avatar,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-body .block-promo .promo-code form .btn,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-body .block-promo .promo-code form .btn-secondary {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white) !important;
+}
+
+/* VIES, GUS, and Import Cart Buttons */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .m4p-vies-btn,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .m4p-gus__button,
+#cart #open_add_products_from_file {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white) !important;
+  font-size: 13.6px !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .m4p-vies-btn:hover:not(:disabled),
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .m4p-gus__button:hover:not(:disabled),
+#cart #open_add_products_from_file:hover:not(:disabled) {
+  background-color: var(--white) !important;
+  color: var(--accent) !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .btn-primary:hover,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary .btn-primary:hover,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-cta:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(var(--accent-rgb), 0.7);
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white) !important;
+}
+
+/* Checkboxes & Consents Overrides (Fixing OPC Red and Font Sizes) */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-module-consents .custom-checkbox input[type=checkbox]:checked,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-shipping-toggle input[type=checkbox]:checked {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-module-consents .custom-checkbox,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-module-consents .custom-checkbox label,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-shipping-toggle .opc-checkbox-line,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-shipping-toggle .opc-checkbox-line label {
+  font-size: 14.5px !important;
+  font-weight: var(--fw-light) !important;
+  color: var(--text-4) !important;
+}
+
+/* Soften required asterisks */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .required::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) label.required::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .form-control-label.required::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-label.required::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-form .col-form-label.required::after {
+  content: "*";
+  color: var(--text-3); /* Muted gray instead of aggressive red */
+  font-weight: var(--fw-normal);
+  font-size: 0.9em;
+  margin-left: 3px;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+/* Cart Summary Product List Enhancements */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary-products > div:first-child {
+  font-weight: var(--fw-semibold) !important;
+  color: var(--text) !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .cart-summary-products > div:first-child a {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-13);
+  color: var(--text-2) !important;
+}
+
+/* Half size image and strict flex layout to prevent text wrap */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .media {
+  position: relative;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  margin-bottom: var(--spacing-4);
+  padding: var(--spacing-2) 5px 0 0 !important; /* safe area for animations */
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .additional-information {
+  margin-bottom: 13px !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .additional-information:not(:has(~ .additional-information)) {
+  margin-bottom: 0 !important;
+  margin-top: 13px !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .media-left {
+  flex: 0 0 65px !important;
+  width: 65px !important;
+  max-width: 65px !important;
+  margin-right: 15px !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .media-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .media-left img {
+  width: 100% !important;
+  height: auto;
+  border-radius: var(--r-md);
+}
+
+/* Quantity Badge positioned exactly on top-right corner of image wrapper */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .product-quantity,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list .product-quantity.text-muted {
+  position: absolute;
+  top: calc(-1 * var(--spacing-2));
+  right: calc(-1 * var(--spacing-2));
+  left: auto;
+  min-width: var(--spacing-5);
+  width: auto;
+  height: var(--spacing-5);
+  padding: 0 var(--spacing-1);
+  background-color: var(--accent) !important;
+  color: var(--white) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-10);
+  font-weight: var(--fw-extrabold) !important;
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--surface); /* nice cutout effect */
+  line-height: var(--lh-none);
+}
+
+/* CART PAGE SPECIFIC OVERRIDES */
+#cart .breadcrumb {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  #cart .columns-container.container,
+  #cart .fa > .container {
+    width: 100% !important;
+    max-width: var(--container) !important;
+    margin-inline: auto !important;
+  }
+}
+
+#cart #main {
+  padding-inline: 0;
+  max-width: none;
+}
+
+@media (max-width: 1199px) {
+  #cart .columns-container.container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+@media (max-width: 991px) {
+  #cart .columns-container.container {
+    padding-inline: var(--spacing-6) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #cart .columns-container.container {
+    padding-inline: var(--spacing-4) !important;
+  }
+}
+
+/* CART PAGE SUMMARY TYPOGRAPHY & BUTTONS */
+#cart .cart-summary {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface, #fff);
+}
+#cart .cart-summary .cart-summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  padding: 5px 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-normal);
+}
+
+#cart .cart-summary .cart-summary-line.cart-total {
+  align-items: baseline;
+  margin-bottom: 2px;
+  font-size: var(--fs-14);
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+#cart .cart-summary .cart-summary-line.cart-total .value {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-24);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Promo Code Button */
+#cart .btn-secondary.h-100 {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--white) !important;
+  border-radius: var(--r-sm) !important;
+  transition: color, background-color, border-color, opacity, transform 0.2s ease-in-out !important;
+}
+
+#cart .btn-secondary.h-100:hover:not(:disabled),
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) :is(.promo-code, .block-promo) .input-group .btn:hover:not(:disabled) {
+  background-color: var(--accent) !important;
+  color: var(--white) !important;
+  opacity: 1 !important;
+}
+
+/* Promo Code Input Border Override (Checkout & Cart) */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .form-control,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .form-control {
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .form-control:focus,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .form-control:focus {
+  border-color: var(--accent) !important;
+}
+
+/* Voucher result is surfaced as a top-right toast (showGlobalToast in custom.js).
+   PrestaShop core shows its own inline .js-error above the input the instant the
+   AJAX completes; custom.js only reads + hides it ~150ms later, so it flashed
+   inline before "jumping" to the toast. Suppress the inline alert entirely — the
+   toast is the single source of truth. custom.js still reads .textContent (works
+   while hidden) to build the toast, so nothing breaks. */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .js-error,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .js-error {
+  display: none !important;
+}
+
+/* Hide <hr> lines in the cart when it is empty */
+#cart:has(.cart-overview .m4p-msg--warning) hr {
+  display: none !important;
+}
+
+/* Cart Product Regular Price (Strikethrough) */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .product-discount .regular-price {
+  text-decoration: line-through !important;
+  color: var(--text-2) !important;
+  font-weight: var(--fw-normal) !important;
+  font-size: var(--fs-12) !important;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .product-discount .discount-percentage,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .product-discount .discount-amount {
+  font-size: var(--fs-12) !important;
+  font-weight: var(--fw-bold) !important;
+  padding: var(--spacing-1) 9px !important;
+  border-radius: var(--r-xs) !important;
+  background: var(--danger) !important;
+  color: var(--white) !important;
+  display: inline-block;
+  line-height: var(--lh-none);
+}
+
+/* Promo Code Input Group Border Override (Checkout & Cart) */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .input-group,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .input-group {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .input-group:focus-within,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .input-group:focus-within {
+  border-color: var(--accent) !important;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .form-control,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .form-control {
+  border: none !important;
+  box-shadow: none !important;
+  height: var(--input-height, 48px) !important;
+  padding: 0 var(--spacing-4) !important;
+  background-color: var(--white) !important;
+}
+
+/* Fix Input Group glued edges (Voucher / Promo code only) */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .input-group .form-control,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .input-group .form-control {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .promo-code .input-group .btn,
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .block-promo .input-group .btn {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  margin-left: 0; 
+  border: none !important; /* Let the input-group handle the border */
+  font-size: var(--fs-13) !important;
+  text-transform: uppercase !important;
+  font-weight: var(--fw-semibold) !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Cart line stepper: the card stepper (product-miniature.css) at the card's width */
+#cart .cart-item .quantity-button { width: 104px; }
+
+/* Reduce spacing in cart product card by 4px */
+#cart .cart-items .cart-item {
+  border-color: var(--border);
+  border-radius: var(--r-card);
+  padding-top: var(--spacing-3) !important;
+  padding-bottom: var(--spacing-3) !important;
+}
+#cart .cart-items .cart-item:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: var(--spacing-3) !important;
+}
+/* Reduce horizontal spacing in cart product grid without breaking grid bounds */
+#cart .product-line-grid {
+  margin-left: calc(-1 * var(--spacing-1)) !important;
+  margin-right: calc(-1 * var(--spacing-1)) !important;
+}
+#cart .product-line-grid > [class*="col-"],
+#cart .product-line-grid > .col {
+  padding-left: var(--spacing-1) !important;
+  padding-right: var(--spacing-1) !important;
+}
+
+/* Add top and bottom spacing for recommended products on order confirmation page */
+#order-confirmation #content-hook-order-confirmation-footer,
+#order-confirmation .featured-products {
+  margin-top: var(--spacing-10) !important;
+  margin-bottom: var(--spacing-10) !important;
+}
+
+/* Add spacing between the title and the carousel */
+#order-confirmation .products-section-title,
+#order-confirmation .section-title {
+  margin-top: var(--spacing-10) !important;
+  margin-bottom: 18px !important;
+}
+
+/* OPC cart-summary product line: net/gross dual price + image wrapper
+   (extracted from inline style= in cart-summary-product-line.tpl) */
+.cart-img-wrapper { position: relative; display: block; }
+.opc-dual-price { display: flex; flex-direction: column; align-items: flex-end; }
+.opc-price-main { font-weight: var(--fw-semibold); color: var(--text); }
+.opc-price-main .opc-price-tag { font-size: var(--fs-11); font-weight: var(--fw-normal); }
+.opc-price-secondary { font-size: var(--fs-12); margin-top: 2px; }
+.opc-price-secondary .opc-price-tag { font-size: var(--fs-10); }
+
+/* Cart Item Layout Fixes below 768px (768–991px keeps the inline desktop layout) */
+@media (max-width: 767px) {
+  #cart .cart-items .cart-item .product-line-grid-body,
+  #cart .cart-items .cart-item .product-line-grid-right {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  #cart .cart-items .cart-item .product-line-grid-right {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, #ebebeb);
+  }
+
+  #cart .cart-items .cart-item .product-line-grid-right > .row {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    row-gap: 1rem;
+  }
+
+  #cart .cart-items .cart-item .unit-price {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #cart .cart-items .cart-item .qty,
+  #cart .cart-items .cart-item .price,
+  #cart .cart-items .cart-item .cart-line-product-actions {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    display: flex;
+    align-items: center;
+  }
+
+  #cart .cart-items .cart-item .price {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 575px) {
+  #cart .cart-items .cart-item .product-line-grid-right > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #cart .cart-items .cart-item .product-line-grid-right > .row > [class*="col"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+#cart .cart-grid-right {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+@media (max-width: 991px) {
+  #cart .cart-grid-right {
+    position: static !important;
+  }
+}
+
+/* Free Shipping Label pushed to the right */
+.cart-summary-line.cart-summary-subtotals .value,
+.cart-summary-line .value {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Fix cart line spacing to fit trash icon */
+:is(#cart, #checkout, #module-ps_onepagecheckout-order, #order) .product-line-grid-right .col-auto {
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}
+
+/* VIES status line: hide when it has no message (empty on server render or after JS clears it) */
+.m4p-vies-status:empty { display: none; }
+
+/* VIES / GUS inline rows: input + button side by side (same spacing & size) */
+.m4p-vies-row,
+.m4p-gus__row { display: flex; gap: var(--spacing-2); align-items: stretch; width: 100%;}
+.m4p-vies-row > .form-control,
+.m4p-gus__row > .form-control { flex: 1 1 auto; min-width: 0; }
+.m4p-vies-row > .btn,
+.m4p-gus__row > .btn { flex: 0 0 auto; white-space: nowrap; margin-top: 0; }
+
+/* "Wyślij na inny adres" checkbox: match the consent checkboxes' text + accent */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout label.opc-checkbox-line[for="opc_use_same_address"],
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout label.opc-checkbox-line[for="opc_use_same_address"] span {
+  font-size: var(--fs-16) !important;
+  font-weight: var(--fw-light);
+  color: var(--text) !important;
+}
+/* Checkout OPC checkboxes: unified .form-check-input look (matches GDPR/auth checkboxes).
+   Targets #opc_use_same_address and conditions-to-approve. */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-checkbox-line input[type="checkbox"],
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #conditions-to-approve input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  width: var(--spacing-4) !important;
+  height: var(--spacing-4) !important;
+  min-width: var(--spacing-4) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-sm) !important;
+  background-color: var(--white) !important;
+  background-image: none !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address:checked,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-checkbox-line input[type="checkbox"]:checked,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #conditions-to-approve input[type="checkbox"]:checked {
+  background-color: var(--accent, #0d6efd) !important;
+  border-color: var(--accent, #0d6efd) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") !important;
+  background-size: 12px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address:focus-visible,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-checkbox-line input[type="checkbox"]:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-checkbox-line input[type="checkbox"]:focus-visible,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #conditions-to-approve input[type="checkbox"]:focus,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #conditions-to-approve input[type="checkbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide OPC module's ::after checkmark (we use background-image SVG instead) */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-checkbox-line input[type="checkbox"]::after,
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #conditions-to-approve input[type="checkbox"]::after {
+  display: none !important;
+}
+
+/* No blue focus ring / outline on checkboxes (Bootstrap's ring persists until blur) */
+.form-check-input:focus,
+.form-check-input:focus-visible,
+.form-check-input:active {
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* blue focus border only on the un-checked box (keep the accent border when checked) */
+.form-check-input:focus:not(:checked),
+.form-check-input:active:not(:checked) { border-color: var(--border) !important; }
+
+/* Last payment/delivery option: no trailing margin */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-option:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Order summary sidebar has its own scroll (height capped in JS). Neutralize the
+   inner sticky (checkout-opc makes .opc-side-sticky sticky) so .opc-side scrolls
+   its content cleanly. */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-side-sticky {
+  position: static !important;
+}
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-side,
+#cart .cart-grid-right { scrollbar-width: thin; }
+
+/* Below 400px: shrink the VIES/GUS button + tighten the gap so the input keeps more room */
+@media (max-width: 400px) {
+  .m4p-vies-row,
+  .m4p-gus__row { gap: 5px; }
+  .m4p-vies-row > .btn,
+  .m4p-gus__row > .btn {
+    padding: var(--spacing-2) 7px !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* use_same_address: checkbox aligned to the top, level with where the text starts */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-shipping-toggle .opc-checkbox-line {
+  align-items: flex-start !important;
+}
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-shipping-toggle input#opc_use_same_address {
+  margin-top: var(--spacing-1) !important;
+}
+
+/* Cart summary product list: top padding as a rule (not inline) */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) #cart-summary-product-list {
+  padding-top: var(--spacing-4);
+}
+
+/* Below 992px the layout is single-column — no sticky, no internal sidebar scroll
+   (undo the JS-set max-height/overflow so there's no second scrollbar) */
+@media (max-width: 991px) {
+  :is(#checkout, #module-ps_onepagecheckout-order, #order) .opc-side {
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+}
+
+/* Trim the gap below the promo "Dodaj" button (was .opc-summary-body's 16px bottom padding) */
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-body {
+  padding-bottom: var(--spacing-1);
+}
+:is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-summary-body .block-promo {
+  margin-bottom: 0;
+}
+
+/* Cart ≤767px: unit price moved under the title (by JS) — give it a little top gap */
+@media (max-width: 767px) {
+  #cart .product-line-grid-body .unit-price {
+    margin-top: var(--spacing-2);
+    text-align: left;
+    padding-left: 0 !important;
+  }
+}
+
+/* Cart ≥1200px only: give the product title/attributes block a left gap */
+@media (min-width: 1200px) {
+  #cart .product-line-info {
+    margin-left: var(--spacing-4);
+  }
+}
+
+/* Cart 828px–920px only: same left gap for this narrower in-between range */
+@media (min-width: 828px) and (max-width: 920px) {
+  #cart .product-line-info {
+    margin-left: var(--spacing-4);
+  }
+}
+
+
+.one-page-checkout .opc-cta-error { margin: var(--spacing-3) 0 0; }
+
+/* Empty cart: the empty state takes the whole width, no 0,00 zł summary next to it. */
+#cart .cart-grid:has(.m4p-empty) .cart-grid-right { display: none; }
+#cart .cart-grid:has(.m4p-empty) .cart-grid-body { flex: 0 0 100%; max-width: 100%; }
+
+/* Checkout frame (design: checkout take 3, section 1): slim header, title, two columns, legal footer */
+.m4p-co-hd { background: var(--surface); border-bottom: 1px solid var(--border-soft); }
+
+.m4p-co-hd__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3) var(--spacing-6);
+  min-height: 64px;
+}
+
+.m4p-co-hd__logo img { display: block; width: auto; height: 38px; }
+.m4p-co-hd__logo .m4p-co-hd__logo-m { display: none; }
+
+.m4p-co-hd__back,
+.m4p-co-hd__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.m4p-co-hd__back:hover,
+.m4p-co-hd__tel:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+.m4p-co-hd__safe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.m4p-co-hd__tel { color: var(--text); font-weight: var(--fw-medium); }
+
+body#checkout #wrapper { padding-top: 0; }
+
+.m4p-co-head { display: grid; gap: var(--spacing-2); padding-block: var(--spacing-6) var(--spacing-5); }
+.m4p-co-head__bc { font-size: var(--fs-13); color: var(--text-2); }
+.m4p-co-head__bc a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+.m4p-co-head__bc a:hover { color: var(--accent); }
+.m4p-co-head .page-title-section { margin: 0; }
+
+body#checkout .one-page-checkout .opc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--spacing-7);
+  align-items: start;
+}
+
+body#checkout .one-page-checkout .opc-side {
+  position: sticky;
+  top: var(--spacing-4);
+  display: grid;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+#footer.m4p-co-ft { margin-top: var(--spacing-12); padding: 0; border: 0; background: var(--surface-dark); color: var(--on-dark-2); }
+
+.m4p-co-ft__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2) var(--spacing-6);
+  padding-block: var(--spacing-5);
+  font-size: var(--fs-13);
+}
+
+.m4p-co-ft__legal { margin: 0; max-width: 90ch; }
+.m4p-co-ft__links { display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-5); }
+.m4p-co-ft__links a { color: var(--on-dark-strong); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--duration) var(--ease); }
+.m4p-co-ft__links a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 1023px) {
+  body#checkout .one-page-checkout .opc-layout { grid-template-columns: minmax(0, 1fr); }
+  body#checkout .one-page-checkout .opc-side { position: static; }
+}
+
+@media (max-width: 719px) {
+  .m4p-co-hd__row { gap: var(--spacing-2) var(--spacing-4); min-height: 56px; }
+  .m4p-co-hd__logo img { height: 30px; }
+  .m4p-co-hd__logo--mark .m4p-co-hd__logo-d { display: none; }
+  .m4p-co-hd__logo.m4p-co-hd__logo--mark .m4p-co-hd__logo-m { display: block; height: 34px; }
+  .m4p-co-hd__back span,
+  .m4p-co-hd__safe span,
+  .m4p-co-hd__tel span { display: none; }
+  .m4p-co-hd__safe { margin-left: auto; }
+  .m4p-co-head { padding-block: var(--spacing-4); }
+}
+
+/* Checkout section 2: all steps in one card, numbered section heads, customer data as a summary */
+body#checkout .one-page-checkout .opc-main {
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+}
+
+body#checkout .one-page-checkout .opc-main > .opc-step {
+  position: relative;
+  padding: var(--spacing-5) var(--spacing-5) var(--spacing-6);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+body#checkout .one-page-checkout .opc-main > .opc-step + .opc-step { border-top: 1px solid var(--border-soft); }
+
+body#checkout .one-page-checkout .opc-step-header {
+  gap: var(--spacing-3);
+  margin: 0 0 var(--spacing-4);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+body#checkout .one-page-checkout .opc-step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  background: var(--accent-wash) !important;
+  color: var(--accent-dark);
+  font-size: var(--fs-13);
+}
+
+body#checkout .one-page-checkout .opc-step-title { font-size: var(--fs-20); font-weight: var(--fw-semibold); }
+body#checkout .one-page-checkout .opc-step-subtitle { display: none; }
+body#checkout .one-page-checkout .opc-step-body { padding: 0; }
+
+/* the account's billing data is shown as a summary; picking another saved address moves to the delivery section */
+body#checkout .one-page-checkout .opc-main > .opc-step:first-child .opc-address-switcher { display: none; }
+
+.opc-billing-summary { display: grid; gap: 2px; font-size: var(--fs-15); line-height: var(--lh-relaxed); color: var(--text-2); }
+.opc-billing-summary p { margin: 0; }
+.opc-billing-summary__name { font-weight: var(--fw-semibold); color: var(--text); }
+
+.opc-billing { margin-top: var(--spacing-2); }
+
+.opc-billing__toggle {
+  position: absolute;
+  top: var(--spacing-5);
+  right: var(--spacing-5);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+  list-style: none;
+  cursor: pointer;
+}
+
+.opc-billing__toggle::-webkit-details-marker { display: none; }
+.opc-billing__toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.opc-billing__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-xs); }
+.opc-billing[open] > .opc-billing__toggle { color: var(--text-2); }
+.opc-billing__fields { padding-top: var(--spacing-4); }
+
+.opc-login-hint { margin: 0 0 var(--spacing-4); font-size: var(--fs-14); color: var(--text-2); }
+.opc-login-hint a { font-weight: var(--fw-semibold); color: var(--accent); text-underline-offset: 3px; }
+
+/* guests: company and tax ID only with "I want a company invoice" */
+body#checkout .one-page-checkout .opc-company-toggle { margin: var(--spacing-2) 0 var(--spacing-3); padding: 0; background: none; }
+.opc-form:has(#opc-company-toggle) .opc-company-field { display: none; }
+.opc-form:has(#opc-company-toggle:checked) .opc-company-field { display: block; }
+
+@media (max-width: 719px) {
+  body#checkout .one-page-checkout .opc-main > .opc-step { padding: var(--spacing-4) var(--spacing-4) var(--spacing-5); }
+  .opc-billing__toggle { top: var(--spacing-4); right: var(--spacing-4); }
+}
+
+/* Checkout data edit (design E1): fields on a 12-column grid in titled groups */
+.opc-g__t { margin: var(--spacing-4) 0 var(--spacing-2); font: var(--fw-semibold) var(--fs-14) / 1.3 var(--font-display); color: var(--text); }
+.opc-billing__fields > .opc-g__t:first-child,
+.opc-billing__fields > .opc-company-field:first-child .opc-g__t { margin-top: 0; }
+
+.opc-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--spacing-3); align-items: end; }
+.opc-g > * { min-width: 0; }
+.opc-g__c--3 { grid-column: span 3; }
+.opc-g__c--4 { grid-column: span 4; }
+.opc-g__c--6 { grid-column: span 6; }
+.opc-g__c--8 { grid-column: span 8; }
+.opc-g__c--12 { grid-column: 1 / -1; }
+.opc-g__c .mb-3 { margin-bottom: var(--spacing-3) !important; }
+/* required fields carry the star, so the "Optional" line only breaks the row alignment */
+.opc-g .form-text { display: none; }
+.opc-g__note { display: block; margin-top: var(--spacing-1); font-size: var(--fs-12); color: var(--text-2); }
+body#checkout .one-page-checkout .opc-g input[readonly] { background: var(--surface-soft); color: var(--text-2); }
+
+.opc-billing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2) var(--spacing-3); margin-top: var(--spacing-2); }
+.opc-billing__actions .btn { min-height: var(--control-h-sm); padding-inline: var(--spacing-4); }
+.opc-billing__note { font-size: var(--fs-13); color: var(--text-2); }
+
+@media (max-width: 719px) {
+  .opc-g { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .opc-g > .opc-g__c { grid-column: 1 / -1; }
+  .opc-g > .opc-g__c.is-half { grid-column: span 3; }
+}
+
+/* NIP with "Get from GUS": m4p_viesintegration adds its note to the field's parent, and m4p_getfromgus later
+   moves the field into its own row, so a second note lands inside the row. One note stays, under the row. */
+body#checkout .opc-g .m4p-gus__row { flex-wrap: wrap; align-items: center; }
+body#checkout .opc-g .m4p-gus__row > .form-control { flex: 1 1 240px; }
+body#checkout .opc-g .m4p-gus__row > .btn { min-height: var(--control-h); align-self: stretch; }
+body#checkout .opc-g .m4p-gus__row .m4p-vies-note { order: 9; flex: 1 1 100%; }
+body#checkout .opc-g .mb-3:has(.m4p-gus__row .m4p-vies-note) > .m4p-vies-note { display: none; }
+/* Phones: the field, the button under it, both full width, with the ghost button of the account and registration
+   (the fill and the 400 px shrink above use !important). */
+@media (max-width: 575px) {
+  body#checkout .opc-g .m4p-gus__row { gap: var(--spacing-2); }
+  body#checkout .opc-g .m4p-gus__row > .form-control { flex: 1 1 100%; }
+  body#checkout .opc-g .m4p-gus__row > .btn.m4p-gus__button {
+    flex: 1 1 100%;
+    padding: 0 var(--spacing-4) !important;
+    font-size: var(--fs-14) !important;
+    letter-spacing: normal !important;
+    background-color: transparent !important;
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+  }
+  body#checkout .opc-g .m4p-gus__row > .btn.m4p-gus__button:hover:not(:disabled) {
+    background-color: var(--accent-wash) !important;
+  }
+}
+body#checkout .opc-g .m4p-vies-note { margin: var(--spacing-1) 0 0; font-size: var(--fs-13); line-height: var(--lh-snug); color: var(--text-2); }
+
+/* VIES live check (m4p_viesintegration): the note under the tax ID tells the state */
+@keyframes m4pViesSpin { to { transform: rotate(360deg); } }
+.m4p-vies-note[data-state="checking"]::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: m4pViesSpin 0.7s linear infinite;
+}
+.m4p-vies-note[data-state="ok"] { color: var(--success) !important; font-weight: var(--fw-medium); }
+.m4p-vies-note[data-state="error"] { color: var(--danger-strong) !important; }
+.m4p-vies-note[data-state="info"] { color: var(--accent-dark) !important; font-weight: var(--fw-medium); }
+@media (prefers-reduced-motion: reduce) { .m4p-vies-note[data-state="checking"]::before { animation: none; } }
+
+/* Delivery address (section 2): a numbered section closing the data form, saved addresses as tiles */
+/* b2b-base.css forces 1rem side padding on every .opc-step; the section reaches the card edges by the same amount */
+body#checkout .one-page-checkout .opc-step--nested {
+  margin: var(--spacing-5) calc(-1 * var(--spacing-4)) 0;
+  padding: var(--spacing-5) var(--spacing-4) 0 !important;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.opc-addr-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3); min-width: 0; }
+.opc-addr-tile {
+  display: flex;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: var(--fs-14);
+  line-height: var(--lh-snug);
+}
+.opc-addr-tile input { flex: none; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--accent); }
+.opc-addr-tile:hover { border-color: var(--text-2); }
+.opc-addr-tile:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface-active); }
+.opc-addr-tile:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opc-addr-tile__body { display: grid; align-content: start; gap: 2px; min-width: 0; }
+.opc-addr-tile__name { font-weight: var(--fw-semibold); color: var(--text); }
+.opc-addr-tile small { color: var(--text-2); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.opc-addr-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: var(--spacing-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+.opc-addr-add:hover { text-decoration: underline; text-underline-offset: 3px; }
+.opc-addr-add[hidden] { display: none; }
+body#checkout .one-page-checkout .opc-delivery-address .opc-shipping-toggle { margin: 0; padding: 0; border: 0; }
+body#checkout .one-page-checkout .opc-delivery-address .opc-shipping-toggle .opc-checkbox-line { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-normal); }
+body#checkout .one-page-checkout .opc-delivery-address .opc-shipping-fields { margin-top: var(--spacing-3); }
+
+@media (max-width: 719px) {
+  .opc-addr-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Delivery and payment (sections 3, 4): options as rows with a radio, lines between rows, the chosen one on a tint */
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option {
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding: var(--spacing-3) 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: none;
+  box-shadow: none;
+}
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option:last-of-type { border-bottom: 0; }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option:hover:not(:has(.opc-option-input:checked)) { background: var(--bg); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option:has(.opc-option-input:checked) { background: var(--surface-active); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option:has(.opc-option-input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-check {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1.5px solid var(--text-2);
+  border-radius: 50%;
+  background: var(--surface);
+}
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option:has(.opc-option-input:checked) .opc-option-check { box-shadow: inset 0 0 0 3px var(--surface); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-check .m4p-icon { display: none; }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-icon { display: inline-flex; flex: none; color: var(--text-2); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-body { gap: 1px; }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-title { font-size: var(--fs-14); font-weight: var(--fw-semibold); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-meta { font-size: var(--fs-13); color: var(--text-2); }
+body#checkout .one-page-checkout :is(.js-delivery-options-list, .js-opc-payment-options) .opc-option-price { font-size: var(--fs-14); font-weight: var(--fw-semibold); color: var(--text); }
+body#checkout .one-page-checkout .js-opc-payment-options .opc-option-extra { margin: var(--spacing-2) 0 var(--spacing-3); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--r-md); background: var(--bg); font-size: var(--fs-13); color: var(--text-2); }
+
+/* Notes (section 5): every field on its own row, half the width on a desktop */
+body#checkout .one-page-checkout .opc-notes__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-3) var(--spacing-4); }
+.opc-notes__po,
+.opc-notes__msg { grid-column: 1; }
+.opc-notes__body > .opc-checkbox-line,
+.opc-notes__body > .opc-textarea { grid-column: 1 / -1; }
+.opc-notes__body .form-label { margin-bottom: 6px; }
+.opc-notes__body textarea.form-control { min-height: 72px; resize: vertical; }
+
+@media (max-width: 719px) {
+  body#checkout .one-page-checkout .opc-notes__body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Summary column (section 7): the order summary card (layout/order-summary.css) with the consents and the button */
+body#checkout .one-page-checkout .opc-ordsum { gap: var(--spacing-4); }
+.opc-ordsum__summary,
+.opc-ordsum__products { display: grid; gap: var(--spacing-2); min-width: 0; }
+.opc-ordsum__summary .m4p-ordsum__items { margin-top: var(--spacing-1); }
+.opc-ordsum__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); }
+.opc-ordsum__link {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+.opc-ordsum__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.opc-ordsum .m4p-ordsum__totals--end { padding-top: 0; border-top: 0; }
+.opc-ordsum .m4p-ordsum__row--total { margin-top: var(--spacing-1); padding-top: var(--spacing-3); border-top: 1px solid var(--border-soft); }
+.opc-ordsum .m4p-ordsum__row--total dd { font-family: var(--font-display); font-size: var(--fs-20); }
+.opc-ordsum .m4p-ordsum__row--discount dd { color: var(--success); }
+.opc-ordsum .m4p-ordsum__row dt small { display: block; font-size: var(--fs-12); color: var(--text-2); }
+.opc-ordsum__consents { display: grid; gap: var(--spacing-2); min-width: 0; font-size: var(--fs-13); }
+.opc-ordsum__consents .form-group,
+.opc-ordsum__consents .mb-3,
+.opc-ordsum__consents #conditions-to-approve,
+.opc-ordsum__consents #conditions-to-approve ul { margin: 0; }
+body#checkout .one-page-checkout .opc-ordsum__consents .opc-checkbox-line { padding: 0; background: none; font-size: var(--fs-13); }
+body#checkout .one-page-checkout .opc-ordsum .opc-cta {
+  gap: var(--spacing-2);
+  min-height: 48px;
+  padding-inline: var(--spacing-4);
+  border-radius: var(--r-md);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.opc-ordsum__note { margin: var(--spacing-2) 0 0; font-size: var(--fs-13); text-align: center; color: var(--text-2); }
+.opc-ordsum__note[hidden] { display: none; }
+body#checkout .one-page-checkout .opc-ordsum .opc-cta:hover:not(.disabled) .m4p-icon { transform: none; }
+/* b2b-base.css paints .cart-summary as a card of its own; inside the summary card it is only a wrapper */
+body#checkout .one-page-checkout .opc-ordsum .cart-summary { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+/* one checkbox look for the form consents and the terms; the module styles its own boxes with !important */
+body#checkout .one-page-checkout .opc-ordsum__consents input[type=checkbox] {
+  flex: none;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 2px 0 0 !important;
+  border-radius: var(--r-xs);
+  appearance: auto;
+  accent-color: var(--accent);
+}
+body#checkout .one-page-checkout .opc-ordsum__consents input[type=checkbox]::after { content: none; }
+body#checkout .one-page-checkout .opc-ordsum__consents :is(.custom-checkbox, .opc-checkbox-line) { display: flex; gap: var(--spacing-2); align-items: flex-start; margin: 0; font-size: var(--fs-13); line-height: var(--lh-snug); color: var(--text-2); }
+body#checkout .one-page-checkout .opc-ordsum__consents .custom-checkbox label { display: block; margin: 0; font-size: var(--fs-13); line-height: var(--lh-snug); color: var(--text-2); }
+
+/* Consents: the required one first (the note under the button says it is required), links visible in the text, no empty newsletter note */
+.opc-ordsum__consents .form-check:has(#field-newsletter) { order: 1; }
+body#checkout .one-page-checkout .opc-ordsum__consents label.required::before,
+body#checkout .one-page-checkout .opc-ordsum__consents label.required::after { content: none; }
+body#checkout .one-page-checkout .opc-ordsum__consents label a { text-decoration: underline; text-underline-offset: 2px; }
+.opc-ordsum__consents label br:has(+ em:empty),
+.opc-ordsum__consents label em:empty { display: none; }
+/* The module makes the block a flex column with a 4px gap, and Bootstrap's layered !important .mb-3 margin cannot
+   be overridden: the field wrappers drop out of the layout, rows sit 28px apart like in the registration form. */
+body#checkout .one-page-checkout .opc-ordsum__consents { display: grid; gap: var(--spacing-2); margin: 0; }
+body#checkout .one-page-checkout .opc-ordsum__consents > div { display: contents; }
+
+/* Errors and states (section 8): message under a field, the list of what is missing under the button */
+.one-page-checkout .opc-field-error { margin: var(--spacing-1) 0 0; font-size: var(--fs-13); line-height: var(--lh-snug); }
+.opc-ordsum__note-line { display: block; }
+.opc-ordsum__note.is-error { color: var(--danger-strong); }
+body#checkout .one-page-checkout .opc-ordsum__consents .has-error input[type=checkbox] { border-color: var(--danger-strong); }
+body#checkout .one-page-checkout .opc-ordsum__consents .has-error label { color: var(--danger-strong); }
+/* the checkout inputs set their border and focus ring with !important */
+body#checkout .one-page-checkout .opc-form :is(.form-control, .form-select)[aria-invalid="true"] { border-color: var(--danger) !important; }
+body#checkout .one-page-checkout .opc-form :is(.form-control, .form-select)[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px rgba(var(--danger-rgb), 0.2) !important; }
+/* a message under one field must not push the fields beside it down */
+.opc-g:has(.js-opc-field-error) { align-items: start; }
+/* one look for the checkboxes of the form (company invoice, different delivery address); the toggle sets its
+   own with !important */
+body#checkout .one-page-checkout #opc-form :is(.opc-checkbox-line, .opc-checkbox-line label) { font-size: var(--fs-14) !important; font-weight: var(--fw-normal) !important; line-height: var(--lh-snug); color: var(--text) !important; }
+/* the button label stays on one line on a 390px phone */
+@media (max-width: 479px) {
+  body#checkout .one-page-checkout .opc-ordsum .opc-cta { font-size: var(--fs-14); }
+}

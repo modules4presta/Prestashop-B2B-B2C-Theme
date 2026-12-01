@@ -1,0 +1,66 @@
+/* On/off setting that applies at once: <label class="m4p-switch"><input type="checkbox" role="switch"><span class="m4p-switch__track" aria-hidden="true"></span>Label</label> */
+.m4p-switch {
+  --switch-w: 40px;
+  --switch-h: 24px;
+  --switch-knob: 18px;
+  --switch-inset: calc((var(--switch-h) - var(--switch-knob)) / 2);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-height: var(--switch-h);
+  color: var(--text);
+  font-size: var(--fs-14);
+  line-height: var(--lh-snug);
+  cursor: pointer;
+}
+
+.m4p-switch input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.m4p-switch__track {
+  position: relative;
+  flex: none;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border-radius: var(--r-sm);
+  background: var(--border);
+}
+
+.m4p-switch__track::after {
+  content: "";
+  position: absolute;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: var(--r-xs);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.m4p-switch input:checked + .m4p-switch__track { background: var(--accent); }
+.m4p-switch input:checked + .m4p-switch__track::after { transform: translateX(calc(var(--switch-w) - var(--switch-knob) - var(--switch-inset) * 2)); }
+.m4p-switch:hover input:not(:disabled):not(:checked) + .m4p-switch__track { background: var(--gray); }
+.m4p-switch:hover input:not(:disabled):checked + .m4p-switch__track { background: var(--accent-dark); }
+
+.m4p-switch input:focus-visible + .m4p-switch__track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.m4p-switch:has(input:disabled) { cursor: not-allowed; }
+.m4p-switch input:disabled + .m4p-switch__track { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-switch__track::after { transition: none; }
+}

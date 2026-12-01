@@ -1,0 +1,108 @@
+/* Company section (m4p_homeabout): heading and lead in the column, the film full width, text blocks folded. */
+.page-content--home > .m4p-about {
+  --m4p-about-inline: max(var(--gutter), calc((100vw - var(--sbw, 0px) - var(--container)) / 2 + var(--gutter)));
+  min-width: 0;
+  margin: 0;
+}
+
+.m4p-about__title {
+  color: var(--text);
+  font-size: clamp(var(--fs-24), 2.4vw, var(--fs-32));
+  line-height: var(--lh-xtight);
+}
+
+.m4p-about__lead {
+  color: var(--text-2);
+  font-size: var(--fs-18);
+  line-height: 1.6;
+}
+
+/* Full width; a short, faint shadow only marks the lower edge of the dark band. */
+.m4p-about__media {
+  width: calc(100vw - var(--sbw, 0px));
+  margin: var(--spacing-6) calc(50% - 50vw + var(--sbw, 0px) / 2) 0;
+  background: var(--surface-dark);
+  box-shadow:
+    0 1px 0 rgb(var(--scrim-rgb) / 0.06),
+    0 8px 12px -8px rgb(var(--scrim-rgb) / 0.22);
+}
+
+/* The film is bright (white workwear), so the shared scrim would read grey here. */
+.m4p-about__over {
+  --scrim-rgb: var(--scrim-deep-rgb);
+  --scrim-a: var(--scrim-deep-a);
+  background: linear-gradient(0deg,
+    rgb(var(--scrim-rgb) / var(--scrim-a)) 0, rgb(var(--scrim-rgb) / var(--scrim-a)) 58%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.738)) 61.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.541)) 65%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.382)) 68.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.278)) 72%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.194)) 75.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.126)) 79%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.075)) 82.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.042)) 86%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.021)) 89.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.008)) 93%,
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.002)) 96.5%, rgb(var(--scrim-rgb) / 0) 100%);
+}
+
+.m4p-about__heading {
+  color: var(--white);
+  font: var(--fw-semibold) clamp(var(--fs-26), 2.8vw, var(--fs-38)) / 1.12 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.m4p-about__numbers strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+}
+
+.m4p-about__numbers span {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.m4p-about__numbers--on strong { color: var(--white); }
+.m4p-about__numbers--on span { color: rgb(var(--white-rgb) / 0.88); }
+
+.m4p-about__toggle {
+  border-radius: var(--r-sm);
+  color: var(--text);
+  transition: background-color 0.15s;
+
+  &:hover { background: var(--white); }
+  &:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+}
+
+.m4p-about__part h3 {
+  color: var(--text);
+  font: var(--fw-semibold) var(--fs-18) / var(--lh-tight) var(--font-display);
+}
+
+.m4p-about__part p { color: var(--text-2); }
+
+/* Eased fade at the fold: a linear one reads as a cut line. */
+.m4p-about__body {
+  --m4p-about-mask: linear-gradient(180deg,
+    #000 calc(100% - var(--m4p-about-fold)), rgb(0 0 0 / 0.979) calc(100% - var(--m4p-about-fold) * 0.75),
+    rgb(0 0 0 / 0.925) calc(100% - var(--m4p-about-fold) * 0.583), rgb(0 0 0 / 0.806) calc(100% - var(--m4p-about-fold) * 0.417),
+    rgb(0 0 0 / 0.618) calc(100% - var(--m4p-about-fold) * 0.25), rgb(0 0 0 / 0.262) calc(100% - var(--m4p-about-fold) * 0.083),
+    transparent);
+  -webkit-mask-image: var(--m4p-about-mask);
+  mask-image: var(--m4p-about-mask);
+}
+
+.m4p-about__more {
+  color: var(--accent);
+
+  &:hover { color: var(--accent-hover); }
+}
+
+@media (max-width: 719px) {
+  .m4p-about__lead { font-size: var(--fs-17); }
+  .m4p-about__heading { font-size: var(--fs-22); }
+
+  .m4p-about__numbers--below {
+    border-block: 1px solid var(--border);
+
+    & li { border-color: var(--border); }
+  }
+}
