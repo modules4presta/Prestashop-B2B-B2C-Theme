@@ -49,6 +49,12 @@ After installation the store runs in B2C mode. Stores that upgrade m4p_core from
 
 Lighthouse 13.5.0 on [demo.modules4presta.io](https://demo.modules4presta.io), theme 1.0.1, 30 November 2026. Median of three runs per page; the phone runs use Lighthouse's default mobile emulation with a throttled network and CPU.
 
+PageSpeed Insights for the home page, 1 December 2026:
+
+| Phone | Desktop |
+|---|---|
+| ![PageSpeed Insights on a phone: Performance 99, Accessibility 100, Best Practices 100, SEO 100, LCP 2.1 s, TBT 20 ms, CLS 0](docs/screenshots/pagespeed-home-mobile.webp) | ![PageSpeed Insights on a desktop: Performance 99, Accessibility 100, Best Practices 100, SEO 100, LCP 0.8 s, TBT 20 ms, CLS 0.018](docs/screenshots/pagespeed-home-desktop.webp) |
+
 **Phone**
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |

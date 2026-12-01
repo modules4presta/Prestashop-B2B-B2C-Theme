@@ -35,6 +35,12 @@ Po instalacji sklep działa w trybie B2C. Sklep, który aktualizuje m4p_core ze 
 
 Lighthouse 13.5.0 na [demo.modules4presta.io](https://demo.modules4presta.io), motyw 1.0.1, 30 listopada 2026. Mediana z trzech pomiarów każdej strony; pomiary na telefon w domyślnej emulacji Lighthouse ze spowolnioną siecią i procesorem.
 
+PageSpeed Insights dla strony głównej, 1 grudnia 2026:
+
+| Telefon | Komputer |
+|---|---|
+| ![PageSpeed Insights na telefonie: wydajność 99, dostępność 100, dobre praktyki 100, SEO 100, LCP 2,1 s, TBT 20 ms, CLS 0](docs/screenshots/pagespeed-home-mobile.webp) | ![PageSpeed Insights na komputerze: wydajność 99, dostępność 100, dobre praktyki 100, SEO 100, LCP 0,8 s, TBT 20 ms, CLS 0,018](docs/screenshots/pagespeed-home-desktop.webp) |
+
 **Telefon**
 
 | Strona | Wydajność | Dostępność | Dobre praktyki | SEO | LCP | CLS | TBT |
