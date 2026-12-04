@@ -6,8 +6,8 @@
   {elseif ($field.name eq "company" or $field.name eq "vat_number") and $type eq "delivery" and isset($use_same_address) and !$use_same_address}
     {* B2B: firma i NIP nie sa potrzebne w osobnym adresie dostawy *}
   {else}
-    {* Adres rozliczeniowy (pierwszy widoczny / wspolny): firma i NIP obowiazkowe *}
-    {if $field.name eq "company" or $field.name eq "vat_number"}
+    {* Billing address: company and tax ID are required in a B2B shop and for a company customer, optional for a consumer. *}
+    {if ($field.name eq "company" or $field.name eq "vat_number") and (!($m4p_shop.b2c|default:false) or !empty($customer.company))}
       {$field['required'] = true}
     {/if}
     {$smarty.block.parent}

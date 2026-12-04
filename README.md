@@ -123,16 +123,16 @@ The theme starts with neutral texts. The newsletter section shows text only unti
 
 A theme with the same name cannot be uploaded again, and the active theme cannot be removed, so an update is done by hand:
 
-1. Copy the files from the new zip to `themes/m4p_theme/`, without the `dependencies/` folder.
-2. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
-3. Update a module by uploading its release zip in **Modules › Module Manager › Upload a module**; PrestaShop runs its upgrade.
+1. Update the modules first, m4p_core before the others: upload the release zip of each module whose version in the table below is newer than yours in **Modules › Module Manager › Upload a module**; PrestaShop runs its upgrade. The theme templates use functions of these versions, so with older modules the product page and the cart stop working.
+2. Copy the files from the new zip to `themes/m4p_theme/`, without the `dependencies/` folder.
+3. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 1.1.0
+### Modules in release 1.1.1
 
 | Module | Version | Module | Version |
 |---|---|---|---|
-| m4p_core | 1.29.0 | m4p_homecategories | 2.0.4 |
+| m4p_core | 1.29.1 | m4p_homecategories | 2.0.4 |
 | m4p_megamenu | 2.3.0 | m4p_dealofday | 1.1.2 |
 | m4p_searchsuggest | 1.0.0 | m4p_homebanner | 2.1.0 |
 | m4p_heroslider | 1.2.2 | m4p_homebrands | 2.0.0 |
@@ -148,7 +148,7 @@ The list for each release is in `.github/dependencies.txt`.
 |---|---|
 | PrestaShop | 9.1.x |
 | PHP | as required by PrestaShop 9.1 |
-| Required module | [m4p_core](https://github.com/modules4presta/m4p_core) 1.29.0 or newer (in the release zip) |
+| Required module | [m4p_core](https://github.com/modules4presta/m4p_core) 1.29.1 or newer (in the release zip) |
 | Node.js | 20 or newer, only to rebuild the JavaScript |
 
 ## Modules

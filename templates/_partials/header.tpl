@@ -106,7 +106,7 @@
           {if $hdLogged}
             {if !$configuration.is_catalog}
               {widget_block name='m4p_addtocartfromfile'}
-                {if $m4p_quick_order}
+                {if !empty($m4p_quick_order)}
                   <a class="hd-tool hd-tool--desk" href="{$m4p_quick_order.url|escape:'html':'UTF-8'}" aria-label="{$m4p_quick_order.label|escape:'html':'UTF-8'}" title="{$m4p_quick_order.label|escape:'html':'UTF-8'}">
                     {include file='_partials/icon.tpl' icon='zap' icon_size=22}
                     <span class="hd-lbl">{$m4p_quick_order.label|escape:'html':'UTF-8'}</span>
@@ -223,7 +223,7 @@
             <ul class="dw-tools">
               {if !$configuration.is_catalog}
                 {widget_block name='m4p_addtocartfromfile'}
-                  {if $m4p_quick_order}
+                  {if !empty($m4p_quick_order)}
                     <li><a href="{$m4p_quick_order.url|escape:'html':'UTF-8'}">{include file='_partials/icon.tpl' icon='zap' icon_size=18}{$m4p_quick_order.label|escape:'html':'UTF-8'}</a></li>
                   {/if}
                 {/widget_block}
