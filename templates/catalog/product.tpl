@@ -152,7 +152,7 @@
       {block name='product_description'}
         {if $product.description}
           {capture name='product_desc'}<div class="product__description rich-text">{$product.description nofilter}</div>{/capture}
-          {include file='catalog/_partials/product-section.tpl' sec_id='description' sec_title={l s='Opis' d='Shop.Theme.Catalog'} sec_open=true sec_body=$smarty.capture.product_desc}
+          {include file='catalog/_partials/product-section.tpl' sec_id='description' sec_title={l s='Description' d='Shop.Theme.Catalog'} sec_open=true sec_body=$smarty.capture.product_desc}
         {/if}
       {/block}
 
@@ -192,13 +192,13 @@
               {/foreach}
             </ul>
           {/capture}
-          {include file='catalog/_partials/product-section.tpl' sec_id='files' sec_title={l s='Pliki do pobrania' d='Shop.Theme.Catalog'} sec_open=false sec_body=$smarty.capture.product_files}
+          {include file='catalog/_partials/product-section.tpl' sec_id='files' sec_title={l s='Downloads' d='Shop.Theme.Catalog'} sec_open=false sec_body=$smarty.capture.product_files}
         {/if}
       {/block}
 
       {capture name='product_reviews'}{block name='product_comments'}{hook h='displayFooterProduct' product=$product category=$category mod='productcomments'}{/block}{/capture}
       {if $smarty.capture.product_reviews|trim}
-        {capture name='product_reviews_title'}{l s='Opinie' d='Shop.Theme.Catalog'}{if !empty($product.productComments.nbComments)} <small class="product-sec__count">({$product.productComments.nbComments})</small>{/if}{/capture}
+        {capture name='product_reviews_title'}{l s='Reviews' d='Shop.Theme.Catalog'}{if !empty($product.productComments.nbComments)} <small class="product-sec__count">({$product.productComments.nbComments})</small>{/if}{/capture}
         {include file='catalog/_partials/product-section.tpl' sec_id='reviews' sec_title=$smarty.capture.product_reviews_title sec_open=false sec_body=$smarty.capture.product_reviews}
       {/if}
     </div>

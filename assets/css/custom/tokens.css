@@ -179,6 +179,7 @@
   --duration: 0.2s;
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-reveal: 0.34s;
+  --pop-shift: var(--spacing-2); /* how far a popover travels while it opens (layout/popover.css) */
   --modal-duration: 280ms; /* windows: m4p_core, Windows section, prints both */
   --modal-from: scale(0.96);
 }

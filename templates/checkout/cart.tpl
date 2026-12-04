@@ -104,7 +104,7 @@
           <div class="m4p-cart-after" data-m4p-cart-lists
                data-action-url="{url entity='module' name='blockwishlist' controller='action'}"
                data-lists-url="{url entity='module' name='blockwishlist' controller='lists'}"
-               data-list-name="{l s='Cart %date%' sprintf=['%date%' => $smarty.now|date_format:'%d.%m.%Y'] d='Shop.Theme.Checkout'}"
+               data-list-name="{l s='Cart %date%' sprintf=['%date%' => $smarty.now|m4p_date] d='Shop.Theme.Checkout'}"
                data-msg-saved="{l s='Saved as the list „%name%”.' d='Shop.Theme.Checkout'}"
                data-msg-open="{l s='See the list' d='Shop.Theme.Checkout'}"
                data-msg-error="{l s='The list could not be saved. Try again.' d='Shop.Theme.Checkout'}">

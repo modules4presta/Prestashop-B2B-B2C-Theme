@@ -86,7 +86,7 @@
           <select id="contact-us-id-order-select" name="id_order" class="form-select">
             <option value="">{l s='No order' d='Shop.Theme.Global'}</option>
             {foreach from=$contact.orders item=order}
-              <option value="{$order.id_order}">{$order.reference}{if !empty($order.date_add)} – {$order.date_add|date_format:'%d.%m.%Y'}{/if}</option>
+              <option value="{$order.id_order}">{$order.reference}{if !empty($order.date_add)} – {$order.date_add|m4p_date}{/if}</option>
             {/foreach}
           </select>
         </div>

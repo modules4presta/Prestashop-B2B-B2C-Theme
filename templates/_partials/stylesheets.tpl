@@ -47,6 +47,8 @@
 {$criticalPages = ['index', 'product', 'category', 'prices-drop', 'new-products', 'best-sales', 'search']}
 {$visitorCriticalPages = ['cart', 'module-m4p_blog-post', 'module-m4p_blog-list', 'module-m4p_blog-category', 'module-m4p_blog-author']}
 {if in_array($page.page_name, $criticalPages) || (in_array($page.page_name, $visitorCriticalPages) && !$customer.is_logged)}
+  {* Has to run before the first paint, so it is inlined like the critical CSS (source: assets/js/css-wait.js). *}
+  <script>{file_get_contents(_PS_THEME_DIR_|cat:'assets/js/css-wait.js') nofilter}</script>
   <noscript id="m4p-deferred-css">
     {foreach $stylesheets.external as $stylesheet}
       <link rel="stylesheet" href="{$stylesheet.uri}" type="text/css" media="{$stylesheet.media}">

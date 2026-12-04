@@ -13,7 +13,7 @@
       <ul class="m4p-od-msg__thread">
         {foreach from=$order.messages item=message}
           <li class="m4p-od-msg__item">
-            <span class="m4p-od-msg__meta">{$message.name} – {$message.message_date|date_format:'%d.%m.%Y, %H:%M'}</span>
+            <span class="m4p-od-msg__meta">{$message.name} – {$message.message_date|m4p_date:'time'}</span>
             <span class="m4p-od-msg__text">{$message.message nofilter}</span>
           </li>
         {/foreach}

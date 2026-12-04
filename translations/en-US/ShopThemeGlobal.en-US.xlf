@@ -458,6 +458,14 @@
         <source>%title% - see the best offer in our online shop. We provide top quality and fast delivery.</source>
         <target state="final">%title% - see the best offer in our online shop. We provide top quality and fast delivery.</target>
       </trans-unit>
+      <trans-unit id="ec701383450fcea4cf7432a619399057">
+        <source>Language: %language%</source>
+        <target state="final">Language: %language%</target>
+      </trans-unit>
+      <trans-unit id="91d656fbb78e3322a596f4d8ed753c05">
+        <source>Change language</source>
+        <target state="final">Change language</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

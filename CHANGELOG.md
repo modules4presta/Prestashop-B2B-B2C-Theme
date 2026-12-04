@@ -3,6 +3,30 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-04
+
+### Added
+
+- Language switch at the end of the strip above the header: globe, code of the current language and a list of the
+  languages with their own names, codes and a check at the current one, each a link to the same page in that
+  language. With one active language there is no switch. On phones a 44 px button at the end of the short strip line.
+- One popover motion (`layout/popover.css`, token `--pop-shift`): fade and an 8 px travel both ways, a sheet from the
+  bottom on phones, a short fade with reduced motion. It carries the account and cart popovers, the language list,
+  the contact widget panel, the search suggestions and the megamenu panel (motion properties of m4p_megamenu 2.3.0).
+- English source texts in every template, with the Polish wording in the pl-PL catalogues, so each language shows
+  its own translation: product page sections, filters, new products and special offers, checkout messages, the "net"
+  and "gross" labels.
+
+### Changed
+
+- Dates (next delivery, cart list name, order messages, contact form orders, API key use) follow the date format of
+  the shop language through the `m4p_date` modifier of M4P Core.
+- A page with critical CSS that does not open at the top (reload, back with a restored scroll, a link with an anchor)
+  keeps the content under the header hidden until the full stylesheets apply, and applies them at once.
+- The critical CSS files cover the first screen of a 2560 × 1440 desktop and the language switch.
+- The release zip bundles m4p_core 1.29.0, m4p_megamenu 2.3.0, m4p_homefeatures 2.1.0, m4p_homebanner 2.1.0,
+  m4p_blog 1.4.0, m4p_dealofday 1.1.2 and m4p_contactwidget 3.5.1. The theme needs m4p_core 1.29.0 or newer.
+
 ## [1.0.1] - 2026-11-30
 
 ### Changed

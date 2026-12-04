@@ -35,8 +35,10 @@
               <span>{l s='Sales department' d='Shop.Theme.Global'}</span> {$hd.phone|escape:'html':'UTF-8'}
             </a>
           {/if}
+          {widget name='ps_languageselector'}
         </div>
         <div class="hd-cut-m">
+          <div class="hd-cut-row">
           <button type="button" class="hd-cut-t" aria-expanded="false" aria-controls="m4p-cut-p">
             {if $hdLogged}
               {include file='_partials/icon.tpl' icon='clock' icon_size=18}
@@ -51,6 +53,8 @@
             {/if}
             {include file='_partials/icon.tpl' icon='chevron-down' icon_size=18 icon_class='hd-cut-c'}
           </button>
+          {widget name='ps_languageselector'}
+          </div>
           <div class="hd-cut-p" id="m4p-cut-p" hidden>
             <p>
               {if $hdLogged}

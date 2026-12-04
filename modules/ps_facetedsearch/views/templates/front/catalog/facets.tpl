@@ -22,7 +22,7 @@
   <div id="search-filters" class="{$componentName}" role="region" aria-label="{l s='Product filters' d='Shop.Theme.Global'}">
     {block name='facets_title'}
       <div class="{$componentName}__header d-none d-md-flex">
-        <p class="left-block__title">{l s='Filtry' d='Shop.Theme.Actions'}</p>
+        <p class="left-block__title">{l s='Filters' d='Shop.Theme.Actions'}</p>
         {block name='facets_clearall_button'}
           {if $activeFilters|count}
             <button

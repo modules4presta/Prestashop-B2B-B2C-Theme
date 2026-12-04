@@ -462,6 +462,14 @@
         <source>%title% - see the best offer in our online shop. We provide top quality and fast delivery.</source>
         <target state="final">%title% - sprawdź najlepszą ofertę w naszym sklepie internetowym. Zapewniamy najwyższą jakość i szybką dostawę.</target>
       </trans-unit>
+      <trans-unit id="ec701383450fcea4cf7432a619399057">
+        <source>Language: %language%</source>
+        <target state="final">Język: %language%</target>
+      </trans-unit>
+      <trans-unit id="91d656fbb78e3322a596f4d8ed753c05">
+        <source>Change language</source>
+        <target state="final">Zmień język</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
