@@ -1,0 +1,79 @@
+/* One motion for every popover of the shop: it fades in while it travels --pop-shift from --pop-from, and fades
+   out the same way. Popovers shown by dropping [hidden] animate both ways without a script: display waits for
+   the transition (allow-discrete) and @starting-style gives the opening frame. A transition outranks even an
+   !important display: none, so it also carries the popovers of modules that hide with one.
+   Module stylesheets load after the theme, so the module overrides below win by specificity, never by order. */
+
+:is(
+  .hd-pp,
+  .hd-lgd,
+  .m4p-contact-widget .m4p-contact-widget__panel,
+  .m4p-ss .m4p-ss__list
+) {
+  --pop-from: translateY(calc(var(--pop-shift) * -1));
+  transition:
+    opacity var(--duration-reveal) var(--ease-reveal),
+    transform var(--duration-reveal) var(--ease-reveal),
+    display var(--duration-reveal) allow-discrete;
+}
+
+:is(
+  .hd-pp,
+  .hd-lgd,
+  .m4p-contact-widget .m4p-contact-widget__panel,
+  .m4p-ss .m4p-ss__list
+)[hidden] {
+  opacity: 0;
+  transform: var(--pop-from);
+}
+
+@starting-style {
+  :is(
+    .hd-pp,
+    .hd-lgd,
+    .m4p-contact-widget .m4p-contact-widget__panel,
+    .m4p-ss .m4p-ss__list
+  ):not([hidden]) {
+    opacity: 0;
+    transform: var(--pop-from);
+  }
+}
+
+/* The contact widget opens upwards from its launcher; the modules' own opening keyframes give way to the shared motion. */
+.m4p-contact-widget .m4p-contact-widget__panel { --pop-from: translateY(var(--pop-shift)); }
+.m4p-contact-widget .m4p-contact-widget__panel,
+.m4p-ss .m4p-ss__list { animation: none; }
+
+/* The megamenu panel animates in its script, which reads these properties from the row (m4p_megamenu row.js). */
+html .m4p-cats {
+  --m4p-mm-duration: var(--duration-reveal);
+  --m4p-mm-duration-out: var(--duration-reveal);
+  --m4p-mm-ease: var(--ease-reveal);
+  --m4p-mm-ease-out: var(--ease-reveal);
+  --m4p-mm-shift: var(--pop-shift);
+}
+
+/* Phones: the account and cart popovers and the contact panel are sheets that rise from the bottom edge. The base
+   rule above takes the specificity of its strongest selector (:is), so these match it. */
+@media (max-width: 719px) {
+  .hd .hd-pp { --pop-from: translateY(100%); }
+}
+@media (max-width: 575px) {
+  .m4p-contact-widget .m4p-contact-widget__panel { --pop-from: translateY(100%); }
+}
+
+/* Reduced motion: no travel, a short fade. The global reduce rule (globals.css) and the header's
+   (header.css) cut every transition with !important, so this one needs it too. */
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .hd-pp,
+    .hd-lgd,
+    .m4p-contact-widget .m4p-contact-widget__panel,
+    .m4p-ss .m4p-ss__list
+  ) {
+    --pop-from: none;
+    transition:
+      opacity var(--duration) linear,
+      display var(--duration) allow-discrete !important;
+  }
+}

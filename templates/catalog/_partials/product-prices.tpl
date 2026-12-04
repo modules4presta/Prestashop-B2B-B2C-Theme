@@ -14,7 +14,7 @@
       <p class="product__price-main">
         {capture name='custom_price'}{hook h='displayProductPriceBlock' product=$product type='custom_price' hook_origin='product_sheet'}{/capture}
         <b class="product__price">{if !empty($smarty.capture.custom_price)}{$smarty.capture.custom_price nofilter}{else}{$product.price}{/if}</b>
-        <small class="product__price-unit">{if !empty($pdp.unit)}/ {$pdp.unit} {/if}{if isset($priceDisplay) && $priceDisplay == 1}{l s='netto' d='Shop.Theme.Catalog'}{else}{l s='brutto' d='Shop.Theme.Catalog'}{/if}</small>
+        <small class="product__price-unit">{if !empty($pdp.unit)}/ {$pdp.unit} {/if}{if isset($priceDisplay) && $priceDisplay == 1}{l s='net' d='Shop.Theme.Catalog'}{else}{l s='gross' d='Shop.Theme.Catalog'}{/if}</small>
         {if $product.has_discount}
           <span class="product__price-off">{if $product.discount_type === 'percentage'}−{$product.discount_percentage_absolute}{else}−{$product.discount_to_display}{/if}</span>
         {/if}

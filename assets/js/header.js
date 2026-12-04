@@ -158,7 +158,7 @@
   });
 
   document.addEventListener('click', function (event) {
-    var toggle = event.target.closest('.hd-pop > .hd-tool[aria-controls]');
+    var toggle = event.target.closest('.hd-pop > .hd-tool[aria-controls], .hd-pop > .hd-lang-b[aria-controls]');
     if (toggle && hd.contains(toggle)) {
       var id = toggle.getAttribute('aria-controls');
       if (openId === id) {

@@ -55,6 +55,7 @@ markupie budowanym przez JS – tam `window.m4pIcon('<slug>', <px>)` z `assets/j
 | `zap` | szybko, energia, elektryka |
 | `shirt` | odzież |
 | `glasses` | okulary, akcesoria |
+| `globe` | język sklepu (przełącznik języka w pasku nad nagłówkiem) |
 | `package` | paczka, opakowanie, wysyłka |
 | `boxes` | zamówienie hurtowe, szybkie zamówienie, magazyn |
 | `truck` | dostawa, transport |

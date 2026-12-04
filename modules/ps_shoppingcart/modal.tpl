@@ -47,7 +47,7 @@
           </div>
           <p class="blockcart-modal__total">
             <b>{$bcLine.total|default:$product.total}</b>
-            <small>{if $bcGross}{l s='brutto' d='Shop.Theme.Catalog'}{else}{l s='netto' d='Shop.Theme.Catalog'}{/if}</small>
+            <small>{if $bcGross}{l s='gross' d='Shop.Theme.Catalog'}{else}{l s='net' d='Shop.Theme.Catalog'}{/if}</small>
           </p>
         </div>
 

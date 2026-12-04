@@ -9,7 +9,7 @@
     <p class="product__oos">
       <span class="m4p-label m4p-label--warning">{l s='Not in stock' d='Shop.Theme.Catalog'}</span>
       {if $product.availability_date}
-        <span class="product__oos-date">{l s='Next delivery from the producer: %date%' sprintf=['%date%' => $product.availability_date|date_format:'%d.%m.%Y'] d='Shop.Theme.Catalog'}</span>
+        <span class="product__oos-date">{l s='Next delivery from the producer: %date%' sprintf=['%date%' => $product.availability_date|m4p_date] d='Shop.Theme.Catalog'}</span>
       {/if}
     </p>
   {/if}

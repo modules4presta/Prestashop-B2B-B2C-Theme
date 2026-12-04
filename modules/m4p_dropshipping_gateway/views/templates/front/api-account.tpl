@@ -57,7 +57,7 @@
           <h2 class="m4p-dash__title" id="m4p-api-key-title">{l s='Your key' d='Shop.Theme.Customeraccount'}</h2>
           <dl class="m4p-kv">
             <div><dt>{l s='Key' d='Shop.Theme.Customeraccount'}</dt><dd><code class="m4p-api__prefix">{$apiKey.key_prefix|escape:'html':'UTF-8'}…</code> <span class="m4p-label m4p-label--success">{l s='Active' d='Shop.Theme.Customeraccount'}</span></dd></div>
-            <div><dt>{l s='Last used' d='Shop.Theme.Customeraccount'}</dt><dd>{if $apiKey.last_used_at > '1000'}{$apiKey.last_used_at|date_format:'%d.%m.%Y, %H:%M'}{else}{l s='Not used yet' d='Shop.Theme.Customeraccount'}{/if}</dd></div>
+            <div><dt>{l s='Last used' d='Shop.Theme.Customeraccount'}</dt><dd>{if $apiKey.last_used_at > '1000'}{$apiKey.last_used_at|m4p_date:'time'}{else}{l s='Not used yet' d='Shop.Theme.Customeraccount'}{/if}</dd></div>
             <div><dt>{l s='Limit' d='Shop.Theme.Customeraccount'}</dt><dd>{$apiKey.rate_limit_rpm|intval|m4p_units:{l s='request' d='Shop.Theme.Customeraccount'}} {l s='per minute' d='Shop.Theme.Customeraccount'}</dd></div>
             <div><dt>{l s='Prices' d='Shop.Theme.Customeraccount'}</dt><dd>{if $apiKey.pricing_mode == 'third_party'}{l s='for an external recipient' d='Shop.Theme.Customeraccount'}{else}{l s='from your price list, net' d='Shop.Theme.Customeraccount'}{/if}</dd></div>
             {if $apiKey.minimum_logistics_amount > 0}

@@ -56,6 +56,34 @@
 .hd .hd-tel { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: var(--hd-strip-text); text-decoration: none; white-space: nowrap; }
 .hd .hd-tel:hover { color: var(--white); }
 
+/* language switch at the end of the strip; the strip stays above the header row and the megamenu under the list */
+.hd-cut { position: relative; z-index: 6; }
+.hd-lang { flex: none; display: inline-flex; margin-left: var(--spacing-4); padding-left: var(--spacing-3); border-left: 1px solid rgba(255, 255, 255, .22); }
+.hd .hd-lang-b { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-block: -4px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--white); font: var(--fw-semibold) 13.5px var(--font-body); cursor: pointer; }
+.hd .hd-lang-b:hover, .hd .hd-lang-b[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
+.hd .hd-lang-b:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.hd-cut .hd-lang-b .m4p-icon { color: var(--hd-strip-text); }
+.hd-lang-v { transition: transform var(--duration) var(--ease); }
+.hd-lang-b[aria-expanded="true"] .hd-lang-v { transform: rotate(180deg); }
+.hd-lgd {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 9;
+  width: 232px; padding: 6px;
+  background: var(--white); color: var(--text); border: 1px solid var(--border-soft); border-radius: var(--r-lg);
+  box-shadow: var(--hd-pop-shadow); font-size: 14.5px; line-height: var(--lh-snug); white-space: normal;
+}
+.hd-lgd[hidden] { display: none; }
+.hd-lgd-l { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.hd .hd-lgd-l a {
+  display: grid; grid-template-columns: minmax(0, 1fr) 28px 16px; align-items: center; gap: var(--spacing-2);
+  min-height: var(--tap); padding: 0 10px 0 var(--spacing-3); border-radius: var(--r-md);
+  color: var(--text); font-weight: var(--fw-medium); text-decoration: none;
+}
+.hd .hd-lgd-l a:hover { background: var(--surface-soft); }
+.hd .hd-lgd-l a[aria-current] { color: var(--accent-dark); font-weight: var(--fw-semibold); }
+.hd-lgd-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-lgd-c { color: var(--text-2); font-size: 12.5px; font-weight: var(--fw-medium); }
+.hd-cut .hd-lgd-ok { grid-column: 3; color: var(--accent); }
+
 /* main row */
 .hd-main { background: var(--white); border-bottom: 1px solid var(--border-soft); transition: box-shadow .2s; }
 .hd-row { display: flex; align-items: center; gap: var(--spacing-5); min-height: var(--spacing-19); transition: min-height .2s var(--hd-ease); }
@@ -108,21 +136,6 @@
 }
 .hd-pp[hidden] { display: none; }
 
-/* Same curve and duration as the megamenu panel; display animates so the popover also fades out. */
-.hd-pp {
-  --hd-pp-from: translateY(calc(var(--spacing-2) * -1));
-  transition:
-    opacity var(--duration-reveal) var(--ease-reveal),
-    transform var(--duration-reveal) var(--ease-reveal),
-    display var(--duration-reveal) allow-discrete;
-}
-.hd-pp[hidden] { opacity: 0; transform: var(--hd-pp-from); }
-@starting-style {
-  .hd-pp:not([hidden]) { opacity: 0; transform: var(--hd-pp-from); }
-}
-@media (max-width: 719px) {
-  .hd-pp { --hd-pp-from: translateY(100%); }
-}
 .hd-pp-t { font: var(--fw-semibold) var(--fs-16) var(--font-display); }
 .hd-pp-x { display: none; }
 
@@ -234,6 +247,12 @@
   /* One line on phones; the full sentence and the phone open under it. */
   .hd-cut > .hd-wrap { display: none; }
   .hd-cut-m { display: block; }
+  .hd-cut-row { display: flex; align-items: center; }
+  .hd-cut-row .hd-cut-t { flex: 1; min-width: 0; }
+  /* 44 px target at the end of the 36 px line; the negative margins keep the line from growing. */
+  .hd-cut-row .hd-lang { margin: 0 var(--spacing-1) 0 0; padding-left: var(--spacing-1); }
+  .hd .hd-cut-row .hd-lang-b { min-width: var(--tap); min-height: var(--tap); margin-block: -4px; padding: 0 var(--spacing-2); justify-content: center; font-size: var(--fs-14); }
+  .hd-cut-row .hd-lgd { top: calc(100% - 4px); right: var(--spacing-1); }
   .hd-cut-t { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; padding: var(--spacing-2) var(--spacing-3); border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; white-space: nowrap; cursor: pointer; }
   .hd-cut-t .m4p-icon { flex: none; }
   .hd-cut .hd-cut-s { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

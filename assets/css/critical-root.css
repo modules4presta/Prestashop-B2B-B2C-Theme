@@ -21,3 +21,6 @@ a.m4p-hc-small-box {
 
 html:not(.m4p-css-ready) *, html:not(.m4p-css-ready) *::before, html:not(.m4p-css-ready) *::after { transition: none !important; }
 html:not(.m4p-css-ready) ::details-content { transition: none !important; }
+/* A page that does not open at the top (assets/js/css-wait.js) hides what is under the header until the full
+   stylesheets apply. !important: panels that show by visibility: visible (rail tabs) would stay on screen. */
+html.m4p-css-wait:not(.m4p-css-ready) :is(#wrapper, #footer, #wrapper *, #footer *) { visibility: hidden !important; }

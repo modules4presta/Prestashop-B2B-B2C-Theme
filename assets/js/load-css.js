@@ -48,6 +48,12 @@
     window.setTimeout(apply, 0);
   }
 
+  // A page that does not open at the top waits hidden under the header (css-wait.js): no reason to wait for its LCP.
+  if (document.documentElement.classList.contains('m4p-css-wait')) {
+    applyOnce();
+    return;
+  }
+
   // The first Largest Contentful Paint candidate marks the first frame with content: a frame painted earlier may
   // hold no text or image yet, and stylesheets requested before it would count towards the LCP of the page.
   var types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;

@@ -23,7 +23,7 @@
     "storybook:build": "storybook build"
   },
   "author": "Modules4Presta",
-  "license": "MIT",
+  "license": "AFL-3.0",
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^8.0.0",
     "@storybook/addon-a11y": "8.6.14",

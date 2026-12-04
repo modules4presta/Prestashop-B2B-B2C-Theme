@@ -634,6 +634,30 @@
         <source>Check the format of this field</source>
         <target>Sprawdź format tego pola</target>
       </trans-unit>
+      <trans-unit id="6310f29293c902c64db619c29179d99a">
+        <source>Delivery method</source>
+        <target>Metoda dostawy</target>
+      </trans-unit>
+      <trans-unit id="82c2179b51148fe89d234437ab210580">
+        <source>Domestic delivery</source>
+        <target>Dostawa do kraju</target>
+      </trans-unit>
+      <trans-unit id="c57e952de879836d47da0a171e9f6324">
+        <source>Choose an InPost parcel locker.</source>
+        <target>Wybierz paczkomat InPost.</target>
+      </trans-unit>
+      <trans-unit id="3db83259a6dd4d5c6d7e56110e8c62a5">
+        <source>Tick the terms and conditions of the shop.</source>
+        <target>Zaznacz regulamin sklepu.</target>
+      </trans-unit>
+      <trans-unit id="bae5d7ffe2fdd9ab9cdc0ac413dfac71">
+        <source>Tick all required consents and terms.</source>
+        <target>Zaznacz wszystkie wymagane zgody i regulaminy.</target>
+      </trans-unit>
+      <trans-unit id="4d13290363761efd729d2a9bb0f25b11">
+        <source>Tick all required consents.</source>
+        <target>Zaznacz wszystkie wymagane zgody.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

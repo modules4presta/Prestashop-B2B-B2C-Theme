@@ -106,7 +106,7 @@
 
                             {* LEFT: regular carriers *}
                             <div class="m4pcc-global-col">
-                                {* <div class="m4pcc-col-heading">{l s='Metoda dostawy' d='Shop.Theme.Checkout'}</div> *}
+                                {* <div class="m4pcc-col-heading">{l s='Delivery method' d='Shop.Theme.Checkout'}</div> *}
                                 {foreach from=$delivery_options item=carrier key=carrier_id}
                                     {if !isset($m4pcc_country_carrier_map) || !isset($m4pcc_country_carrier_map[$carrier.id])}
                                         <label class="opc-option js-delivery-option" for="delivery_option_{$carrier.id}">
@@ -144,7 +144,7 @@
 
                             {if $_has_country_carriers}
                                 <div class="m4pcc-country-col">
-                                    <div class="m4pcc-col-heading">{l s='Dostawa do kraju' d='Shop.Theme.Checkout'}</div>
+                                    <div class="m4pcc-col-heading">{l s='Domestic delivery' d='Shop.Theme.Checkout'}</div>
                                     {foreach from=$delivery_options item=carrier key=carrier_id}
                                         {if isset($m4pcc_country_carrier_map[$carrier.id])}
                                             <label class="opc-option js-delivery-option" for="delivery_option_{$carrier.id}">
@@ -284,7 +284,7 @@
                         <button type="button" id="js-opc-place-order" class="opc-cta"
                             data-msg-delivery="{l s='Choose a delivery method.' d='Shop.Theme.Checkout'}"
                             data-msg-payment="{l s='Choose a payment method.' d='Shop.Theme.Checkout'}"
-                            data-msg-conditions="{l s='Zaznacz wszystkie wymagane zgody i regulaminy.' d='Shop.Theme.Checkout'}"
+                            data-msg-conditions="{l s='Tick all required consents and terms.' d='Shop.Theme.Checkout'}"
                             data-msg-payform="{l s='The payment form was not found.' d='Shop.Theme.Checkout'}"
                             data-msg-error="{l s='Saving the data failed. Try again.' d='Shop.Theme.Checkout'}"
                             data-msg-sending="{l s='Sending the order…' d='Shop.Theme.Checkout'}">
@@ -341,7 +341,7 @@
 
 {* OPC JS Translations & Script *}
 <div id="opc-translations" style="display:none;" 
-    data-msglockbanner="{l s='Choose a delivery method first to see the available payment methods.' d='Shop.Theme.Checkout'}" data-msgrequiredfield="{l s='Fill in the required field: ' d='Shop.Theme.Checkout'}" data-msgdelivery="{l s='Choose a delivery method.' d='Shop.Theme.Checkout'}" data-msginpostlocker="{l s='Wybierz paczkomat InPost.' d='Shop.Theme.Checkout'}" data-msgpayment="{l s='Choose a payment method.' d='Shop.Theme.Checkout'}" data-msgp24="{l s='Accept the Przelewy24 terms in the chosen payment method.' d='Shop.Theme.Checkout'}" data-msggdpr="{l s='Accept the GDPR consent.' d='Shop.Theme.Checkout'}" data-msgprivacy="{l s='Accept the privacy policy.' d='Shop.Theme.Checkout'}" data-msgterms="{l s='Zaznacz regulamin sklepu.' d='Shop.Theme.Checkout'}" data-msgconsents="{l s='Zaznacz wszystkie wymagane zgody.' d='Shop.Theme.Checkout'}" data-msgfillall="{l s='Fill in every required field.' d='Shop.Theme.Checkout'}" data-msgservererror="{l s='Server error' d='Shop.Theme.Checkout'}" data-msgconsoleerror="{l s='no content. Open the browser console (F12) for the full error.' d='Shop.Theme.Checkout'}" data-msgpayform="{l s='The payment form was not found.' d='Shop.Theme.Checkout'}" data-msgsaveerror="{l s='The order could not be saved. Check the form fields or try again.' d='Shop.Theme.Checkout'}" data-msgerror="{l s='Something went wrong. Try again.' d='Shop.Theme.Checkout'}">
+    data-msglockbanner="{l s='Choose a delivery method first to see the available payment methods.' d='Shop.Theme.Checkout'}" data-msgrequiredfield="{l s='Fill in the required field: ' d='Shop.Theme.Checkout'}" data-msgdelivery="{l s='Choose a delivery method.' d='Shop.Theme.Checkout'}" data-msginpostlocker="{l s='Choose an InPost parcel locker.' d='Shop.Theme.Checkout'}" data-msgpayment="{l s='Choose a payment method.' d='Shop.Theme.Checkout'}" data-msgp24="{l s='Accept the Przelewy24 terms in the chosen payment method.' d='Shop.Theme.Checkout'}" data-msggdpr="{l s='Accept the GDPR consent.' d='Shop.Theme.Checkout'}" data-msgprivacy="{l s='Accept the privacy policy.' d='Shop.Theme.Checkout'}" data-msgterms="{l s='Tick the terms and conditions of the shop.' d='Shop.Theme.Checkout'}" data-msgconsents="{l s='Tick all required consents.' d='Shop.Theme.Checkout'}" data-msgfillall="{l s='Fill in every required field.' d='Shop.Theme.Checkout'}" data-msgservererror="{l s='Server error' d='Shop.Theme.Checkout'}" data-msgconsoleerror="{l s='no content. Open the browser console (F12) for the full error.' d='Shop.Theme.Checkout'}" data-msgpayform="{l s='The payment form was not found.' d='Shop.Theme.Checkout'}" data-msgsaveerror="{l s='The order could not be saved. Check the form fields or try again.' d='Shop.Theme.Checkout'}" data-msgerror="{l s='Something went wrong. Try again.' d='Shop.Theme.Checkout'}">
 </div>
 <script>
   window.opcTranslations = document.getElementById('opc-translations').dataset;

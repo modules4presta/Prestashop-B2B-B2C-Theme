@@ -94,6 +94,10 @@
         <source>Back to login</source>
         <target state="final">Wróć do logowania</target>
       </trans-unit>
+      <trans-unit id="f3f43e30c8c7d78c6ac0173515e57a00">
+        <source>Filters</source>
+        <target>Filtry</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
