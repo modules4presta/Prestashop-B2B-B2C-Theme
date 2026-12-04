@@ -107,14 +107,14 @@ Motyw startuje z neutralnymi tekstami. Zdjęcie, tytuł i tekst sekcji newslette
 
 Motywu o tej samej nazwie nie da się wgrać drugi raz, a aktywnego nie da się usunąć, więc aktualizacja jest ręczna:
 
-1. Skopiuj pliki z nowej paczki do `themes/m4p_theme/`, bez katalogu `dependencies/`.
-2. Usuń `config/themes/m4p_theme/shop<id>.json`, potem kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**. Przycisk czyści też `themes/m4p_theme/assets/cache/` i zmienia nazwy paczek CSS i JS, więc przeglądarki i CDN pobiorą nowe; `bin/console cache:clear` tego nie robi.
-3. Moduł zaktualizujesz, wgrywając paczkę z jego wydania w **Moduły › Menedżer modułów › Załaduj moduł**; PrestaShop sam uruchomi aktualizację.
+1. Najpierw zaktualizuj moduły, m4p_core przed pozostałymi: wgraj paczkę z wydania każdego modułu, którego wersja w tabeli w README.md jest nowsza niż Twoja, w **Moduły › Menedżer modułów › Załaduj moduł**; PrestaShop sam uruchomi aktualizację. Szablony motywu korzystają z funkcji tych wersji, więc ze starszymi modułami karta produktu i koszyk przestaną działać.
+2. Skopiuj pliki z nowej paczki do `themes/m4p_theme/`, bez katalogu `dependencies/`.
+3. Usuń `config/themes/m4p_theme/shop<id>.json`, potem kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**. Przycisk czyści też `themes/m4p_theme/assets/cache/` i zmienia nazwy paczek CSS i JS, więc przeglądarki i CDN pobiorą nowe; `bin/console cache:clear` tego nie robi.
 4. Własne zmiany trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
 
-Wersje modułów w paczce: [README.md](README.md#modules-in-release-100).
+Wersje modułów w paczce: [README.md](README.md#modules-in-release-111).
 
-Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.29.0 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
+Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.29.1 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
 
 ## Licencja
 

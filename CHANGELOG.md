@@ -3,6 +3,19 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-04
+
+### Fixed
+
+- In a consumer shop (B2C) the checkout asks for the company and tax ID only for a company customer; a private
+  customer places the order without them. A B2B shop and company customers keep both fields required.
+- The header reads the quick order link only when its module provides it.
+- Short dates follow a language date format with the year first (m4p_core 1.29.1, in the release zip).
+
+### Changed
+
+- "Updating" in the README: the modules are updated before the theme files are copied.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added
