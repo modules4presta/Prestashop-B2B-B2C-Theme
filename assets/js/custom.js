@@ -1253,6 +1253,63 @@ $(document).ajaxComplete(function(event, xhr, settings) {
 })();
 
 
+/* Panels that scroll inside ([data-scroll-panel], e.g. the mini cart list): the edge with more content behind
+   it fades. The mini cart comes back from the server after every cart update, so new panels are picked up. */
+(function () {
+  var watched = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var resize = 'ResizeObserver' in window ? new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { fade(entry.target); });
+  }) : null;
+
+  function fade(panel) {
+    var max = panel.scrollHeight - panel.clientHeight;
+    // A column-reverse panel (it opens at its end) counts scrollTop from 0 at the bottom down to -max at the top.
+    var top = getComputedStyle(panel).flexDirection === 'column-reverse' ? max + panel.scrollTop : panel.scrollTop;
+    panel.classList.toggle('is-faded-top', top > 1);
+    panel.classList.toggle('is-faded-bottom', max > 1 && top < max - 1);
+  }
+
+  function pickUp() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-scroll-panel]'), function (panel) {
+      if (watched && watched.has(panel)) {
+        return;
+      }
+      if (watched) {
+        watched.add(panel);
+      }
+      if (resize) {
+        resize.observe(panel);
+      }
+      fade(panel);
+    });
+  }
+
+  var frame = 0;
+  document.addEventListener('scroll', function (event) {
+    var panel = event.target;
+    if (!panel.matches || !panel.matches('[data-scroll-panel]')) {
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(function () { fade(panel); });
+  }, { capture: true, passive: true });
+
+  if ('MutationObserver' in window) {
+    var queued = 0;
+    new MutationObserver(function () {
+      if (!queued) {
+        queued = requestAnimationFrame(function () { queued = 0; pickUp(); });
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pickUp);
+  } else {
+    pickUp();
+  }
+})();
+
 /* Cart toolbar: "Add a product" suggests from m4p_searchsuggest and adds one pack through the cart
    controller; a reference or EAN without a suggestion, and the "Paste a list" rows, go through the
    m4p_addtocartfromfile import endpoint. */
@@ -2152,3 +2209,97 @@ $(document).ajaxComplete(function(event, xhr, settings) {
     }, function () { /* the code stays visible to copy by hand */ });
   });
 })();
+
+/* blockwishlist opens its windows (sign in, add to a list, new list…) by toggling .show from Vue only. While one is
+   open the page under it stays put, the focus moves into the window and Tab stays there, Esc closes it and the
+   focus goes back to the control that opened it. */
+(function () {
+  var open = null;
+  var opener = null;
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  function focusables(modal) {
+    return Array.prototype.filter.call(modal.querySelectorAll(FOCUSABLE), function (el) { return el.offsetParent !== null; });
+  }
+
+  function opened(modal) {
+    open = modal;
+    opener = document.activeElement;
+    document.documentElement.classList.add('m4p-scroll-lock');
+    var first = focusables(modal)[0];
+    if (first) {
+      first.focus({ preventScroll: true });
+    }
+  }
+
+  function closed() {
+    open = null;
+    document.documentElement.classList.remove('m4p-scroll-lock');
+    if (opener && document.contains(opener)) {
+      opener.focus({ preventScroll: true });
+    }
+    opener = null;
+  }
+
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      var modal = record.target;
+      if (!modal.classList || !modal.classList.contains('wishlist-modal')) {
+        return;
+      }
+      var shown = modal.classList.contains('show');
+      if (shown && open !== modal) {
+        opened(modal);
+      } else if (!shown && open === modal) {
+        closed();
+      }
+    });
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  document.addEventListener('keydown', function (event) {
+    if (!open) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      var close = open.querySelector('.btn-close, .modal-cancel');
+      if (close) {
+        event.preventDefault();
+        close.click();
+      }
+      return;
+    }
+    if (event.key !== 'Tab') {
+      return;
+    }
+    var items = focusables(open);
+    if (!items.length) {
+      return;
+    }
+    var index = items.indexOf(document.activeElement);
+    var next = index === -1 ? 0 : (index + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+    event.preventDefault();
+    items[next].focus();
+  });
+})();
+
+/* "Show less" folds an unfolded filter group back to its first options ("show all" is listing-extras.ts). */
+document.addEventListener('click', function (event) {
+  var less = event.target.closest && event.target.closest('[data-facet-less]');
+  if (!less) {
+    return;
+  }
+  var body = less.closest('[data-facet-limit]');
+  if (!body) {
+    return;
+  }
+  body.classList.remove('is-all');
+  var more = body.querySelector('[data-facet-more]');
+  if (more) {
+    more.hidden = false;
+  }
+  var items = body.querySelector('.search-filters__items');
+  if (items) {
+    items.scrollTop = 0;
+  }
+  (body.closest('details') || body).scrollIntoView({ block: 'nearest' });
+});

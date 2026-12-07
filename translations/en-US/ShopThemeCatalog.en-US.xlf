@@ -92,7 +92,7 @@
       </trans-unit>
       <trans-unit id="a42afe455bacbd6f1605a687a419d1ab">
         <source>per pack approx. %amount% %currency%, settled after weighing</source>
-        <target>per pack approx. %amount% %currency%, settled after weighing</target>
+        <target>per pack approx. %amount% %currency%, settled after weighing</target>
       </trans-unit>
       <trans-unit id="702085cd8b96c1e778c9e59ffba0394d">
         <source>1 product</source>
@@ -125,6 +125,10 @@
       <trans-unit id="51b8d6971e654d4c1605bc89fc9564c0">
         <source>Search: %facet%</source>
         <target state="final">Search: %facet%</target>
+      </trans-unit>
+      <trans-unit id="c74ea6dbff701bfa23819583c52ebd97">
+        <source>Show less</source>
+        <target state="final">Show less</target>
       </trans-unit>
       <trans-unit id="1fee6fdc76789732c4fd2bc39b4e0e8f">
         <source>Show all (%count%)</source>

@@ -130,3 +130,15 @@ body:has(.m4p-contact-widget) .fa-legal { padding-bottom: calc(var(--spacing-7) 
   .fa-legal__part { display: block; }
   .fa-legal__sep { display: none; }
 }
+
+/* Phones: every footer link is a full tap target; the rows need no gap of their own. */
+@media (max-width: 767px) {
+  .fa-top ul { gap: 0; }
+  .fa-top ul a,
+  .fa-mail { min-height: var(--tap); }
+  .fa .fa-tel,
+  .fa-logo,
+  .fa-who a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .fa-who a { padding-block: 0; }
+}
+

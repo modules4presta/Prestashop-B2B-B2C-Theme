@@ -33,7 +33,7 @@
           <div class="m4p-cart-table__cols" aria-hidden="true">
             <span>{l s='Product' d='Shop.Theme.Catalog'}</span>
             <span>{l s='Price and quantity' d='Shop.Theme.Checkout'}</span>
-            <span>{l s='Net value' d='Shop.Theme.Checkout'}</span>
+            <span>{if isset($priceDisplay) && $priceDisplay == 1}{l s='Net value' d='Shop.Theme.Checkout'}{else}{l s='Gross value' d='Shop.Theme.Checkout'}{/if}</span>
           </div>
           <div class="m4p-cart-table__sel" data-m4p-cart-sel hidden>
             <span data-m4p-sel-count data-label="{l s='Selected: %count%' d='Shop.Theme.Checkout'}"></span>

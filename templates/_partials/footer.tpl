@@ -27,7 +27,8 @@
           {/if}
         </a>
         <p class="fa-h" id="fa-contact-title">{l s='Sales department' d='Shop.Theme.Global'}</p>
-        {if !empty($m4pFooter.phone)}
+        {$faContact = empty($m4p_sales_contact_shown)}
+        {if $faContact && !empty($m4pFooter.phone)}
           <a class="fa-tel" data-cta-placement="footer" data-cta-kind="link" data-cta-trigger="static" data-cta-channel="phone" href="tel:{$m4pFooter.phone_href|escape:'html':'UTF-8'}">{$m4pFooter.phone|escape:'html':'UTF-8'}</a>
         {/if}
         {if !empty($m4pFooter.hours)}
@@ -35,7 +36,7 @@
             {foreach $m4pFooter.hours as $line}{if !$line@first}<br>{/if}{$line|escape:'html':'UTF-8'}{/foreach}
           </p>
         {/if}
-        {if !empty($m4pFooter.email)}
+        {if $faContact && !empty($m4pFooter.email)}
           <a class="fa-mail" data-cta-placement="footer" data-cta-kind="link" data-cta-trigger="static" data-cta-channel="email" href="mailto:{$m4pFooter.email|escape:'html':'UTF-8'}">
             {include file='_partials/icon.tpl' icon='mail' icon_size=16}{$m4pFooter.email|escape:'html':'UTF-8'}
           </a>

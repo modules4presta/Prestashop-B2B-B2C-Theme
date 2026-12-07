@@ -7,10 +7,10 @@
   max-width: var(--container);
   margin: 0 auto;
   
-  padding: 18px var(--spacing-8) 0;
+  padding: 18px var(--spacing-8) var(--page-end);
   display: grid;
   grid-template-columns: 1.7fr 1fr;
-  row-gap: 2.5rem;
+  row-gap: var(--section-gap);
   column-gap: var(--spacing-4) !important;
   align-items: center;
 }
@@ -148,8 +148,8 @@ body:not(#index) .ps-featuredproducts .module-products.container {
   .page-content--home {
     grid-template-columns: 1fr;
     padding-top: var(--spacing-12);
-    padding-bottom: var(--spacing-14);
-    gap: var(--spacing-14);
+    padding-bottom: var(--page-end);
+    row-gap: var(--section-gap);
   }
   /* full-width column now has room to lay the 2 tiles side by side —
      the shared-gradient slice flips from top/bottom to left/right */
@@ -162,8 +162,8 @@ body:not(#index) .ps-featuredproducts .module-products.container {
 @media (max-width: 767px) {
   /* mobile: matches header's 16px */
   .page-content--home {
-    padding: var(--spacing-9) var(--spacing-4) var(--spacing-10);
-    gap: var(--spacing-10);
+    padding: var(--spacing-9) var(--spacing-4) var(--page-end);
+    row-gap: var(--section-gap);
   }
   .ps-customtext h2 { font-size: var(--fs-28); }
   /* back to stacked — 2 tiles side by side don't fit phone width;

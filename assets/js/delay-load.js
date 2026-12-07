@@ -63,17 +63,32 @@
     var done = false;
     var bound = false;
     var replay = null;
+    var submitted = null;
 
     // The tap that loads the bundle reaches a control before its handler is
-    // bound, so a Bootstrap toggle or a control marked data-delay-replay is
-    // clicked again afterwards. A submit button or a link waits for that replay
-    // instead of acting natively (e.g. "Add to cart" posting the form).
+    // bound. Until the bundle runs, a click on a control (a button, a checkbox
+    // or radio, a Bootstrap toggle, anything marked data-delay-replay) is held
+    // whole – no native action, no handler – and clicked again once: a script
+    // bound early (the header) and one in the bundle then each act once, a
+    // submit button sends its form through the field checks, a checkbox
+    // changes once.
     document.addEventListener('click', function (event) {
-      if (!bound && event.target.closest) {
-        replay = event.target.closest('[data-delay-replay], [data-bs-toggle]');
-        if (replay && (replay.type === 'submit' || replay.tagName === 'A')) {
-          event.preventDefault();
-        }
+      if (bound || !event.target.closest) {
+        return;
+      }
+      var control = event.target.closest('[data-delay-replay], [data-bs-toggle], button:not([disabled]), [role="button"], input[type="checkbox"], input[type="radio"], input[type="submit"]');
+      if (control) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        replay = control;
+      }
+    }, true);
+
+    // A form sent with Enter before the bundle runs is held the same way.
+    document.addEventListener('submit', function (event) {
+      if (!bound) {
+        event.preventDefault();
+        submitted = { form: event.target, submitter: event.submitter || null };
       }
     }, true);
 
@@ -92,7 +107,14 @@
         if (replay) {
           replay.click();
           replay = null;
+        } else if (submitted) {
+          if (submitted.form.requestSubmit) {
+            submitted.form.requestSubmit(submitted.submitter);
+          } else {
+            submitted.form.submit();
+          }
         }
+        submitted = null;
       }, 0);
     }
 

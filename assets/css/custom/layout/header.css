@@ -48,6 +48,9 @@
 .hd-cut .hd-wrap { display: flex; align-items: center; gap: var(--spacing-1) var(--spacing-4); min-height: 38px; padding-block: 6px; }
 .hd-cut .m4p-icon { color: var(--signal); }
 .hd-cut span { display: inline-flex; align-items: center; gap: var(--spacing-2); }
+/* The message is running text: it wraps as lines, the icon sits in the first one. */
+.hd-cut .hd-msg { display: block; min-width: 0; }
+.hd-cut .hd-msg > .m4p-icon { display: inline-block; margin-right: var(--spacing-2); vertical-align: -4px; }
 .hd-cut strong { color: var(--white); font-weight: var(--fw-semibold); }
 .hd-cut .hd-timer { display: inline; white-space: nowrap; }
 .hd-cut-m { display: none; }
@@ -55,6 +58,8 @@
 .hd-timer[hidden] { display: none; }
 .hd .hd-tel { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: var(--hd-strip-text); text-decoration: none; white-space: nowrap; }
 .hd .hd-tel:hover { color: var(--white); }
+/* An account page whose manager card already gives this number (customer/page.tpl) */
+body:has([data-m4p-sales-contact]) .hd .hd-tel { display: none; }
 
 /* language switch at the end of the strip; the strip stays above the header row and the megamenu under the list */
 .hd-cut { position: relative; z-index: 6; }
@@ -90,7 +95,7 @@
 .hd-logo { flex: none; display: block; line-height: 0; }
 .hd-logo img { height: 38px; width: auto; }
 .hd-logo .hd-logo-m { display: none; }
-.hd-burger, .hd-catbtn { display: none; }
+.hd-burger, .hd-catbtn, .hd .hd-srch-t { display: none; }
 .hd-srch { position: relative; flex: 1; min-width: 300px; max-width: 720px; }
 
 .hd-tools { display: flex; align-items: center; gap: 0; margin-left: auto; }
@@ -174,6 +179,34 @@
   .hd-cnt.is-bumped { animation: none; }
 }
 .hd-mc-l { display: grid; }
+/* Many lines: the list scrolls inside the popover, the heading, the summary and the buttons stay in view. */
+.hd-mc:not([hidden]):has(.hd-mc-l) { display: flex; flex-direction: column; max-height: calc(100dvh - var(--header-h, 140px) - var(--spacing-6)); }
+.hd-mc:has(.hd-mc-l) > * { flex: none; }
+.hd-mc .hd-mc-l {
+  flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  margin-inline: calc(var(--spacing-2) * -1); padding-inline: var(--spacing-2);
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+.hd-mc .hd-mc-l.is-faded-top { --fade-top: var(--spacing-8); }
+.hd-mc .hd-mc-l.is-faded-bottom { --fade-bottom: var(--spacing-8); }
+.hd-mc .hd-mc-l::-webkit-scrollbar { width: 6px; }
+.hd-mc .hd-mc-l::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-sm); }
+.hd-mc .hd-mc-l::-webkit-scrollbar-track { background: transparent; }
+/* A low window: the account menu ends above the window bottom, its links and the manager scroll inside, the
+   heading and "Sign out" stay in view. Phones keep the bottom sheet. */
+.hd-acc-b { display: grid; gap: 14px; }
+@media (min-width: 720px) {
+  .hd-acc:not([hidden]) { display: flex; flex-direction: column; max-height: calc(100dvh - var(--header-h, 140px) - var(--spacing-6)); }
+  .hd-acc > * { flex: none; }
+  .hd-acc .hd-acc-b {
+    flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+  }
+  .hd-acc .hd-acc-b.is-faded-top { --fade-top: var(--spacing-8); }
+  .hd-acc .hd-acc-b.is-faded-bottom { --fade-bottom: var(--spacing-8); }
+}
 .hd-mc-r { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "i n x" "i q p"; gap: var(--spacing-1) var(--spacing-3); align-items: center; padding: var(--spacing-3) 0; border-bottom: 1px solid var(--border-soft); }
 .hd-mc-r:first-child { padding-top: 0; }
 .hd-mc-r:last-child { border-bottom: 0; }
@@ -218,7 +251,7 @@
 .dw-tools .m4p-icon { color: var(--accent); }
 .dw-ct { display: grid; gap: 2px; padding: 14px; border-radius: var(--r-md); background: var(--surface-dark); color: var(--hd-strip-text); font-size: var(--fs-14); }
 .dw-ct b { color: var(--white); font-weight: var(--fw-semibold); }
-.hd .dw-ct a { display: inline-flex; gap: var(--spacing-2); align-items: center; font: var(--fw-semibold) var(--fs-17) var(--font-display); color: var(--white); text-decoration: none; }
+.hd .dw-ct a { display: inline-flex; gap: var(--spacing-2); align-items: center; min-height: var(--tap); font: var(--fw-semibold) var(--fs-17) var(--font-display); color: var(--white); text-decoration: none; }
 .dw-ct small { color: var(--hd-drawer-muted); }
 .hd-dwscrim { position: absolute; left: 0; right: 0; top: 100%; height: 200vh; background: rgba(var(--surface-dark-rgb), .32); z-index: 7; animation: hd-fade .2s; }
 @keyframes hd-slide { from { transform: translateX(-24px); opacity: 0; } }
@@ -272,6 +305,7 @@
   .hd-burger[aria-expanded="true"] { background: var(--hd-bone); }
   .hd-logo--mark .hd-logo-d { display: none; }
   .hd-logo--mark .hd-logo-m { display: block; height: 34px; }
+  .hd-logo { margin-inline-start: var(--spacing-3); }
   .hd-logo img { height: 34px; }
   .hd-tool--desk, .hd-catbtn, .hd.compact .hd-catbtn { display: none; }
   .hd-tools { gap: 2px; }
@@ -286,7 +320,18 @@
   .hd.compact .hd-logo--mark .hd-logo-m { height: 30px; }
   .hd.compact .hd-row { min-height: 0; padding-block: 6px var(--spacing-4); }
 
+  /* Scrolled down, the search field leaves the row and hangs under it, so folding it moves only that layer
+     (transform, no page layout); the row keeps its minimal height and the magnifier grows in after the fold. */
+  .hd--fold.compact .hd-row { position: relative; padding-bottom: 6px; }
+  .hd--fold.compact .hd-srch { position: absolute; top: 100%; left: 0; right: 0; z-index: -1; padding: var(--spacing-2) var(--gutter) var(--spacing-4); background: var(--white); box-shadow: 0 8px 24px -16px rgba(var(--surface-dark-rgb), .35); transition: transform .3s var(--ease-out), visibility 0s; }
+  .hd--fold.compact:not(.srch-off) .hd-main { box-shadow: none; }
+  .hd.srch-unfolding .m4p-ss__list { visibility: hidden; }
+  .hd--fold.compact.srch-off .hd-srch { transform: translateY(-100%); visibility: hidden; transition: transform .3s var(--ease-out), visibility 0s .3s; }
+  .hd .hd-srch-t { display: inline-flex; width: 0; min-width: 0; margin-inline-end: -2px; padding: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .2s var(--ease), opacity .15s var(--ease), visibility 0s .2s; }
+  .hd.srch-off .hd-srch-t { width: var(--tap); margin-inline-end: 0; opacity: 1; visibility: visible; transition: width .2s var(--ease) .3s, margin .2s var(--ease) .3s, opacity .2s var(--ease) .35s, visibility 0s .3s; }
+
   .hd-pp, .hd-mc { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 80vh; overflow: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 70; }
+  .hd-mc:not([hidden]):has(.hd-mc-l) { max-height: 80dvh; overflow: hidden; }
   .hd-pp-x { display: inline-grid; place-items: center; position: absolute; top: var(--spacing-2); right: var(--spacing-2); width: var(--control-h-sm); height: var(--control-h-sm); padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); cursor: pointer; }
 }
 @media (min-width: 720px) {

@@ -201,9 +201,9 @@
 @media (max-width: 999px) {
   .product-rail { --rail-cards: 3; }
 
-  .rail-controls { display: none; }
-
-  .home-tabs { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--spacing-2); }
+  /* The arrows stay next to "All": a mouse has no other way to the cards past the third. */
+  .home-tabs { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: var(--spacing-2); }
+  .home-tabs .rail-controls { grid-column: 3; }
 
   .home-tabs__tabs {
     grid-row: 2;
@@ -224,6 +224,8 @@
 }
 
 @media (max-width: 719px) {
+  .rail-controls { display: none; }
+
   .product-rail__track {
     grid-auto-columns: 62%;
     margin-inline: calc(-1 * var(--gutter));

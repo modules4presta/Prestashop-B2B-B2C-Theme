@@ -32,11 +32,13 @@
         <div class="m4p-msg m4p-msg--warning" role="status">
           {include file='_partials/message-icon.tpl' type='warning'}
           <div class="m4p-msg__body">
+            {* Net prices elsewhere on the page: the amount to transfer says it is gross. *}
+            {capture assign='dashDue'}{$dash.awaiting.total|m4p_nbsp}{if isset($priceDisplay) && $priceDisplay == 1}&nbsp;{l s='gross' d='Shop.Theme.Catalog'}{/if}{/capture}
             <p class="m4p-msg__title">
               {if $dash.awaiting.is_last}
-                {l s='Your last order is waiting for a transfer of %amount%' sprintf=['%amount%' => $dash.awaiting.total|m4p_nbsp] d='Shop.Theme.Customeraccount'}
+                {l s='Your last order is waiting for a transfer of %amount%' sprintf=['%amount%' => $dashDue] d='Shop.Theme.Customeraccount'}
               {else}
-                {l s='Order %reference% is waiting for a transfer of %amount%' sprintf=['%reference%' => $dash.awaiting.reference, '%amount%' => $dash.awaiting.total|m4p_nbsp] d='Shop.Theme.Customeraccount'}
+                {l s='Order %reference% is waiting for a transfer of %amount%' sprintf=['%reference%' => $dash.awaiting.reference, '%amount%' => $dashDue] d='Shop.Theme.Customeraccount'}
               {/if}
             </p>
             <p class="m4p-msg__text">{l s='We will send it once the transfer is booked.' d='Shop.Theme.Customeraccount'}</p>

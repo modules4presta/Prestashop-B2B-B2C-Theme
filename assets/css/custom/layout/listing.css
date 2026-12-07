@@ -256,8 +256,7 @@ body#search .category-head-band {
 .search-filters__clear-all:hover { color: var(--accent-dark); }
 
 /* Sorting and per page: label, a white trigger and a list */
-.products__sort-label,
-.pagination__per-page-label {
+.products__sort-label {
   margin: 0;
   font-size: var(--fs-13);
   color: var(--text-2);
@@ -368,6 +367,49 @@ body#search .category-head-band {
 .products__sort-check { visibility: hidden; }
 .products__sort-dropdown .dropdown-item.current .products__sort-check { visibility: visible; }
 
+.listing-toolbar__per-page {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+/* Phones: the number per page closes the sort menu instead of a third button in the toolbar */
+.products__per-page-menu { display: none; }
+
+.products__per-page-menu-title {
+  margin: 0;
+  padding: var(--spacing-1) 10px;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.products__per-page-menu-options {
+  display: flex;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) 10px var(--spacing-1);
+}
+
+.products__sort-dropdown .products__per-page-chip {
+  flex: 1;
+  justify-content: center;
+  min-height: var(--control-h-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.products__sort-dropdown .products__per-page-chip:hover { border-color: var(--gray); }
+
+.products__sort-dropdown .products__per-page-chip.current {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .products__sort-dropdown .dropdown-menu {
     translate: none;
@@ -457,22 +499,31 @@ body#search .category-head-band {
 }
 
 .listing-guest__x:hover { background: rgba(var(--white-rgb), 0.6); }
+@media (max-width: 719.98px) { .listing-guest__x { width: var(--control-h-sm); height: var(--control-h-sm); top: var(--spacing-1); right: var(--spacing-1); } }
 
 /* Product grid of the listing pages: four columns next to the filters */
 body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 1fr;
+  grid-auto-flow: dense;
   gap: 14px;
 }
 
-/* Banner between the products (m4p_listingbanner): two columns, photo over a dark green block */
+/* Banner between the products (m4p_listingbanner): two columns, photo over a dark green block; the products after it
+   fill the cells it leaves (dense flow). After the last product it takes the whole row, the photo beside the text. */
 .products .m4p-lb {
   grid-column: span 2;
   grid-template-rows: minmax(0, 200px) auto;
   border-radius: var(--r-sm);
   background: var(--accent);
   color: var(--white);
+}
+
+.products:not(.products--list) .m4p-lb:last-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: none;
 }
 
 .products .m4p-lb__body { gap: var(--spacing-2); padding: var(--spacing-6); }
@@ -515,7 +566,7 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products__pag
   padding-block: var(--spacing-5) var(--spacing-10);
 }
 
-/* Range on the left, pages in the middle, number per page on the right */
+/* Range on the left, pages in the middle */
 body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__container {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -529,13 +580,6 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__n
   color: var(--text-2);
 }
 
-.pagination__per-page {
-  grid-column: 3;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--spacing-2);
-}
 
 :is(body:is(#category,#search,#prices-drop,#best-sales,#new-products), #product-comments-list-pagination, .m4p-blog-pagination, .m4p-orders-pagination) .pagination {
   display: flex;
@@ -708,8 +752,7 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__n
   .listing-toolbar__right { flex: 1 1 100%; margin-left: 0; }
   .listing-toolbar__filter-btn { display: inline-flex; margin-left: auto; }
 
-  .products__sort-label,
-  .pagination__per-page-label {
+  .products__sort-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -720,14 +763,31 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__n
 
   .products__sort-dropdown-button { max-width: 160px; }
   /* The sort button sits at the left edge here. */
-  .products__sort-dropdown .dropdown-menu { right: auto; left: 0; }
+  .products__sort-dropdown .dropdown-menu { right: auto; left: 0; max-height: min(560px, 70dvh); }
 
-  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__container {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .listing-toolbar__per-page { display: none; }
+
+  .products__per-page-menu {
+    display: block;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-soft);
   }
 
-  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__number { grid-column: 1 / -1; text-align: center; }
-  .pagination__per-page { grid-column: 2; }
+  /* Range and pages each in a row of their own */
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__container {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination__number { grid-column: 1; text-align: center; }
+}
+
+/* Narrow phones: the pages next to the current one give way, the first, the current and the last stay */
+@media (max-width: 459px) {
+  body:is(#category,#search,#prices-drop,#best-sales,#new-products) .pagination > .page-item:not(.active):not(.disabled):not(:first-child):not(:last-child):not(:nth-child(2)):not(:nth-last-child(2)) {
+    display: none;
+  }
 }
 
 /* Category text and questions: a white band under the list, first page without filters only */
