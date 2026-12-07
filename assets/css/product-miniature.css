@@ -471,6 +471,12 @@
 
 :is(.product-miniature__form, .m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .form-control:focus { outline: none; box-shadow: none; }
 
+/* Touch screens: the - and + buttons are as wide as the stepper is tall (the card sets its own width). */
+@media not (pointer: fine) {
+  :is(.m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group { grid-template-columns: var(--control-h-sm) minmax(0, 1fr) var(--control-h-sm); }
+  :is(.m4p-deal__form, .cart-item, .m4p-paste__grid, .m4p-wl__qty) .quantity-button__group .btn { width: var(--control-h-sm); }
+}
+
 .product-miniature .product-miniature__add,
 .m4p-deal__form .m4p-deal__add {
   display: inline-flex;
@@ -699,6 +705,7 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .products.prod
     font-size: var(--fs-14) !important;
     line-height: var(--lh-snug) !important;
     height: auto !important;
+    min-height: 0;
   }
   
   .products--list .product-miniature__infos {

@@ -45,6 +45,13 @@
 .m4p-ss .m4p-ss__list { animation: none; }
 
 /* The megamenu panel animates in its script, which reads these properties from the row (m4p_megamenu row.js). */
+/* A category panel taller than the window scrolls inside (m4p_megamenu); its edges with more links behind them fade. */
+html .m4p-cats .m4p-mega {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+html .m4p-cats .m4p-mega.is-faded-top { --fade-top: var(--spacing-8); }
+html .m4p-cats .m4p-mega.is-faded-bottom { --fade-bottom: var(--spacing-8); }
+
 html .m4p-cats {
   --m4p-mm-duration: var(--duration-reveal);
   --m4p-mm-duration-out: var(--duration-reveal);

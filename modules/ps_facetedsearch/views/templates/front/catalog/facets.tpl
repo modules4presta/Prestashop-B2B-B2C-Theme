@@ -91,7 +91,7 @@
             {/if}
             {if in_array($facet.widgetType, ['radio', 'checkbox'])}
               {block name='facet_item_other'}
-                <ul class="{$componentName}__items">
+                <ul class="{$componentName}__items" data-scroll-panel>
                   {foreach from=$facet.filters key=filter_key item="filter"}
                     {assign var="isColorOrTexture" value=(isset($filter.properties.color) || isset($filter.properties.texture))}
 
@@ -130,7 +130,7 @@
                                   {$filter.label}
                                   {if $filter.magnitude and $show_quantities}
                                     <span class="{$componentName}__magnitude">
-                                      {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                      <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                                     </span>
                                   {/if}
                                 </span>
@@ -148,7 +148,7 @@
                                   {$filter.label}
                                   {if $filter.magnitude and $show_quantities}
                                     <span class="{$componentName}__magnitude">
-                                      {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                      <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                                     </span>
                                   {/if}
                                 </span>
@@ -162,7 +162,7 @@
                                   {$filter.label}
                                   {if $filter.magnitude and $show_quantities}
                                     <span class="{$componentName}__magnitude">
-                                      {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                      <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                                     </span>
                                   {/if}
                                 </a>
@@ -190,7 +190,7 @@
                                 {$filter.label}
                                 {if $filter.magnitude and $show_quantities}
                                   <span class="{$componentName}__magnitude">
-                                    {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                    <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                                   </span>
                                 {/if}
                               </a>
@@ -215,7 +215,7 @@
                             {$filter.label}
                             {if $filter.magnitude and $show_quantities}
                               <span class="{$componentName}__magnitude">
-                                {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                               </span>
                             {/if}
                             {$active_found = true}
@@ -238,7 +238,7 @@
                               {$filter.label}
                               {if $filter.magnitude and $show_quantities}
                                 <span class="{$componentName}__magnitude">
-                                  {$filter.magnitude}<span class="visually-hidden">{if $filter.magnitude == 1}{l s='result' d='Shop.Theme.Global'}{else}{l s='results' d='Shop.Theme.Global'}{/if}</span>
+                                  <span aria-hidden="true">{$filter.magnitude}</span><span class="visually-hidden">{include file='_partials/product-count.tpl' count=$filter.magnitude}</span>
                                 </span>
                               {/if}
                             </a>
@@ -310,6 +310,7 @@
             {/if}
             {if $facetShown > $facetLimit && in_array($facet.widgetType, ['radio', 'checkbox'])}
               <button type="button" class="{$componentName}__more" data-facet-more>{l s='Show all (%count%)' sprintf=['%count%' => $facetShown] d='Shop.Theme.Catalog'}</button>
+              <button type="button" class="{$componentName}__more {$componentName}__less" data-facet-less>{l s='Show less' d='Shop.Theme.Catalog'}</button>
             {/if}
           </div>
         </details>

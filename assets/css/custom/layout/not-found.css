@@ -74,6 +74,13 @@
 
 .not-found__search .btn { min-height: var(--control-h-sm); }
 
+/* Narrow phones: the field takes the whole row, so the hint in it is readable; the button goes under it. */
+@media (max-width: 479px) {
+  .not-found__search { flex-wrap: wrap; }
+  .not-found__field { flex: 1 1 100%; }
+  .not-found__search .btn { flex: 1 1 100%; justify-content: center; }
+}
+
 .not-found__home {
   display: inline-flex;
   align-items: center;

@@ -205,6 +205,10 @@
   text-decoration: none;
 }
 
+@media (max-width: 767px) {
+  #authentication .page-content .m4p-login__forgot { min-height: var(--control-h-sm); margin-top: calc(var(--spacing-1) - var(--spacing-4)); }
+}
+
 #authentication .page-content .m4p-login__forgot:hover {
   color: var(--accent-hover);
   text-decoration: underline;

@@ -455,7 +455,8 @@
 .m4p-cart-sum .cart-detailed-actions { padding: 0; }
 .m4p-cart-sum .cart-detailed-actions .btn { width: 100%; }
 
-@media (max-width: 1023px) {
+/* Below 1280 px the summary goes under the lines: beside them the product name would get under 200 px. */
+@media (max-width: 1279px) {
   .m4p-cart__grid { grid-template-columns: minmax(0, 1fr); }
   .m4p-cart__side { position: static; }
 }

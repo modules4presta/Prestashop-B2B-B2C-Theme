@@ -32,7 +32,7 @@
     {if !$mcLogged || $cart.products_count <= 0}
       {include file='checkout/_partials/cart-empty-state.tpl' empty_tag='p' empty_class='m4p-empty--compact'}
     {else}
-      <ul class="hd-mc-l">
+      <ul class="hd-mc-l" data-scroll-panel>
         {foreach from=$cart.products item=product}
           {$key = ($product.id_product|intval)|cat:'-'|cat:($product.id_product_attribute|intval)|cat:'-'|cat:($product.id_customization|intval)}
           {$line = $mc.lines[$key]|default:[]}

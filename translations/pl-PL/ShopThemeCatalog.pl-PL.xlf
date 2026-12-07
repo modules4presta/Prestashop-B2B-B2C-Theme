@@ -92,7 +92,7 @@
       </trans-unit>
       <trans-unit id="a42afe455bacbd6f1605a687a419d1ab">
         <source>per pack approx. %amount% %currency%, settled after weighing</source>
-        <target>za opakowanie ok. %amount% %currency%, rozliczenie po zważeniu</target>
+        <target>za opakowanie ok. %amount% %currency%, rozliczenie po zważeniu</target>
       </trans-unit>
       <trans-unit id="89738fc42cc75be2173c5afc49e7f7b8">
         <source>Carrier: %carrier_name%</source>
@@ -137,6 +137,10 @@
       <trans-unit id="51b8d6971e654d4c1605bc89fc9564c0">
         <source>Search: %facet%</source>
         <target state="final">Szukaj: %facet%</target>
+      </trans-unit>
+      <trans-unit id="c74ea6dbff701bfa23819583c52ebd97">
+        <source>Show less</source>
+        <target state="final">Pokaż mniej</target>
       </trans-unit>
       <trans-unit id="1fee6fdc76789732c4fd2bc39b4e0e8f">
         <source>Show all (%count%)</source>

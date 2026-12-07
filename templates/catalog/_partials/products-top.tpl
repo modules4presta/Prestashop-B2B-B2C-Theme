@@ -2,16 +2,15 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  *
- * Listing toolbar: count (category and search pages show it next to the title instead), active filters,
- * sorting, view switch and (phones) the filter button;
+ * Listing toolbar: count (category and search pages show it next to the title and keep it hidden here), active filters,
+ * sorting, products per page, view switch and (phones) the filter button;
  * under it the guest line about net prices. The faceted search re-renders the whole #js-product-list-top.
  *}
 <div id="js-product-list-top">
   <div class="listing-toolbar">
     <div class="listing-toolbar__left">
-      {if $page.page_name != 'category' && $page.page_name != 'search'}
-        <span class="listing-toolbar__count">{include file='_partials/product-count.tpl' count=$listing.pagination.total_items}</span>
-      {/if}
+      {* Hidden next to a title with the count: the filter drawer button still reads it after each filter. *}
+      <span class="listing-toolbar__count"{if $page.page_name == 'category' || $page.page_name == 'search'} hidden{/if}>{include file='_partials/product-count.tpl' count=$listing.pagination.total_items}</span>
       {if !empty($listing.rendered_active_filters)}
         {$listing.rendered_active_filters nofilter}
       {/if}
@@ -21,6 +20,8 @@
       {block name='sort_by'}
         {include file='catalog/_partials/sort-orders.tpl' sort_orders=$listing.sort_orders}
       {/block}
+
+      {include file='catalog/_partials/per-page.tpl' per_page_mode='dropdown'}
 
       <div class="listing-toolbar__view" role="group" aria-label="{l s='View mode' d='Shop.Theme.Global'}">
         <button type="button" class="listing-toolbar__view-btn js-view-btn is-active" data-view="grid" aria-pressed="true" aria-label="{l s='Grid view' d='Shop.Theme.Global'}" title="{l s='Grid view' d='Shop.Theme.Global'}">

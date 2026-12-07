@@ -30,7 +30,10 @@
     {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-cart.css') nofilter}
   {elseif $page.page_name == 'product'}
     {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-product.css') nofilter}
-  {elseif $page.page_name == 'category' || $page.page_name == 'prices-drop' || $page.page_name == 'new-products' || $page.page_name == 'best-sales' || $page.page_name == 'search'}
+  {elseif $page.page_name == 'search'}
+    {* Search results load a stylesheet bundle of their own. *}
+    {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-search.css') nofilter}
+  {elseif $page.page_name == 'category' || $page.page_name == 'prices-drop' || $page.page_name == 'new-products' || $page.page_name == 'best-sales'}
     {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-category.css') nofilter}
   {else}
     {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-home.css') nofilter}

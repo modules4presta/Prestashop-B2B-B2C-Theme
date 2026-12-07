@@ -5,9 +5,16 @@
   right: var(--spacing-4);
   z-index: 9999;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: var(--spacing-2);
   width: 320px;
   max-width: calc(100vw - var(--spacing-8));
+  /* More toasts than the window holds (a phone held sideways) scroll inside the stack. */
+  max-height: calc(100dvh - var(--spacing-8));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   pointer-events: none;
 }
 

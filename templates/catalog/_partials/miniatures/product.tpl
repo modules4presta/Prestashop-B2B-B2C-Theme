@@ -46,7 +46,8 @@
                   {/if}
                 </p>
               {/if}
-              <a class="{$componentName}__title" href="{$product.url}">{$product.name}</a>
+              {* a number keeps its unit on the same line ("125&nbsp;g", "24&nbsp;mies.") *}
+              <a class="{$componentName}__title" href="{$product.url}">{$product.name|escape:'html':'UTF-8'|regex_replace:'/(\d) (?=\p{L}{1,4}\b)/u':'$1&nbsp;' nofilter}</a>
               {if $cardPack}
                 <p class="{$componentName}__pack">{$cardPack}</p>
               {/if}

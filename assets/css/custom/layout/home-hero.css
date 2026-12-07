@@ -2,9 +2,10 @@
 .page-content--home > .m4p-hero {
   --hero-inline: max(var(--gutter), calc((100vw - var(--sbw, 0px) - var(--container)) / 2 + var(--gutter)));
   width: calc(100vw - var(--sbw, 0px));
-  margin: -18px calc(50% - 50vw + var(--sbw, 0px) / 2) 0;
+  margin: 0 calc(50% - 50vw + var(--sbw, 0px) / 2);
   background: var(--surface-dark);
 }
+.page-content--home:has(> .m4p-hero:first-child) { padding-top: 0; }
 
 /* Bottom fade under the controls and a left scrim under the text: eased curves, text on the solid part. */
 .m4p-hero__media::after {

@@ -14,6 +14,14 @@
   {$accPage = $page.page_name}
   {$accNip = $m4p_header.account.nip|default:$customer.siret|default:''|trim}
   {$accCompany = $accMenu && (($customer.company|default:''|trim) != '' || $accNip != '')}
+  {* The manager card (the messages head on their page) gives the same phone and e-mail as the sales department:
+     the strip and the footer leave them out on these pages. *}
+  {$accMgr = $m4p_header.account.manager|default:null}
+  {$accSales = $m4p_footer|default:[]}
+  {$accMgrShown = $accMgr && ($accCompany || $accPage == 'module-m4p_customermanager-message')}
+  {$accSamePhone = empty($accSales.phone_href) || ($accMgr.phone_href|default:'') == $accSales.phone_href}
+  {$accSameEmail = empty($accSales.email) || ($accMgr.email|default:'') == $accSales.email}
+  {if $accMgrShown && $accSamePhone && $accSameEmail}{assign var='m4p_sales_contact_shown' value=true scope='global'}{/if}
   {if $accPage == 'my-account'}{capture name='accTitle'}{l s='Dashboard' d='Shop.Theme.Customeraccount'}{/capture}
   {elseif in_array($accPage, ['history', 'order-detail'])}{capture name='accTitle'}{l s='Orders' d='Shop.Theme.Customeraccount'}{/capture}
   {elseif $accPage == 'module-blockwishlist-lists'}{capture name='accTitle'}{l s='Shopping lists' d='Shop.Theme.Customeraccount'}{/capture}
@@ -49,7 +57,7 @@
     </nav>
   {/if}
 
-  <div class="m4p-acc{if !$accMenu} m4p-acc--plain{/if}">
+  <div class="m4p-acc{if !$accMenu} m4p-acc--plain{/if}"{if !empty($m4p_sales_contact_shown)} data-m4p-sales-contact{/if}>
     {if $accMenu}
       {include file='components/account-menu.tpl' acc_title=$accTitle acc_page=$accPage acc_company=$accCompany acc_nip=$accNip}
     {/if}

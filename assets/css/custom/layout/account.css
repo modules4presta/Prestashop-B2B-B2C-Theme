@@ -223,6 +223,14 @@ body:is(#my-account, #identity, #address, #addresses, #history, #order-detail, #
 .m4p-mgr__face.m4p-chat__face { width: 44px; height: 44px; font-size: var(--fs-15); }
 .m4p-chat__contact { display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-5); margin: 0; font-size: var(--fs-14); }
 .m4p-chat__panel { gap: var(--spacing-4); }
+/* A long thread scrolls inside and opens on the newest message: a column-reverse box starts scrolled to its end. */
+.m4p-chat__scroll {
+  display: flex; flex-direction: column-reverse; max-height: min(60dvh, 35rem); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+.m4p-chat__scroll.is-faded-top { --fade-top: var(--spacing-8); }
+.m4p-chat__scroll.is-faded-bottom { --fade-bottom: var(--spacing-8); }
 .m4p-chat__thread { display: grid; gap: var(--spacing-3); margin: 0; padding: 0; list-style: none; }
 .m4p-chat__msg { display: grid; gap: var(--spacing-1); justify-self: start; max-width: 78%; padding: var(--spacing-3) 14px; border-radius: var(--r-card); background: var(--carousel-bg); }
 .m4p-chat__msg.is-mine { justify-self: end; background: var(--accent-wash); }
@@ -565,3 +573,19 @@ body:is(#my-account, #identity, #address, #addresses, #history, #order-detail, #
 @media (max-width: 575.98px) {
   .m4p-api__scopes--two { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Phones: text links that act (order number, details, transfer data, manager contact, cancel) are tap targets;
+   the negative margin keeps the rows where they were. */
+@media (max-width: 767px) {
+  .m4p-dash__ref,
+  .m4p-dash__link,
+  .m4p-mgr__line,
+  .m4p-acc .m4p-msg__action,
+  .m4p-acc .btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-h-sm);
+    margin-block: calc((var(--control-h-sm) - 1lh) / -2);
+  }
+}
+

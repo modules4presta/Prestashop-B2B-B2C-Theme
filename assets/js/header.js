@@ -44,6 +44,7 @@
     }
     if (id === 'm4p-dw' && drawerScrim) {
       drawerScrim.hidden = true;
+      document.documentElement.classList.remove('m4p-scroll-lock');
     }
     if (returnFocus && control) {
       control.focus();
@@ -442,24 +443,66 @@
     var cut = hd.querySelector('.hd-cut');
     var cats = hd.querySelector('.hd-cats');
     var catsToggle = hd.querySelector('[data-m4p-cats-toggle]');
+    var search = hd.querySelector('.hd-srch');
+    var searchToggle = hd.querySelector('.hd-srch-t');
+    var lastY = window.scrollY;
 
     function collapsedHeight() {
       var catsHeight = cats && cats.offsetParent !== null ? cats.offsetHeight : 0;
-      return (cut ? cut.offsetHeight : 0) + catsHeight + (phone.matches ? 4 : 16);
+      var searchHeight = search && searchToggle ? search.offsetHeight + 16 : 0;
+      return (cut ? cut.offsetHeight : 0) + catsHeight + searchHeight + (phone.matches ? 4 : 16);
+    }
+
+    function foldSearch(fold) {
+      if (searchToggle) {
+        hd.classList.toggle('srch-off', fold);
+        if (fold) {
+          hd.classList.remove('srch-unfolding');
+        }
+      }
+    }
+
+    if (searchToggle) {
+      searchToggle.addEventListener('click', function () {
+        // The suggestion list is placed from the field's position, which is final once the 300 ms unfold ends;
+        // a timer rather than transitionend, which never comes with reduced motion.
+        hd.classList.add('srch-unfolding');
+        window.setTimeout(function () {
+          hd.classList.remove('srch-unfolding');
+          emit('m4p:header-mode', { compact: compact });
+        }, 320);
+        foldSearch(false);
+        var input = search.querySelector('input[type="search"], input[name="s"], input:not([type="hidden"])');
+        if (input) {
+          input.focus({ preventScroll: true });
+        }
+      });
     }
 
     function update() {
       // Collapsing shortens the header, and scroll anchoring moves scrollY by the same amount.
       var y = window.scrollY + (compact ? shrink : 0);
       var next = phone.matches && (compact ? y > 140 && window.scrollY > 0 : y > 240);
+      var down = window.scrollY > lastY;
+      lastY = window.scrollY;
       if (next === compact) {
+        // An unfolded field folds up again on the next scroll down, unless it is in use.
+        if (searchToggle && compact && down && !hd.classList.contains('srch-off') && !search.contains(document.activeElement)) {
+          foldSearch(true);
+        }
         return;
       }
       if (next) {
         shrink = collapsedHeight();
       }
       compact = next;
+      if (!compact) {
+        // Near the top the header grows back over the page instead of scroll anchoring holding the page in place.
+        document.documentElement.style.overflowAnchor = 'none';
+        window.setTimeout(function () { document.documentElement.style.overflowAnchor = ''; }, 400);
+      }
       hd.classList.toggle('compact', compact);
+      foldSearch(compact);
       if (!compact) {
         hd.classList.remove('cats-open');
         if (catsToggle) {
@@ -539,6 +582,7 @@
     sizeDrawer();
     drawer.hidden = false;
     drawerScrim.hidden = false;
+    document.documentElement.classList.add('m4p-scroll-lock');
     burger.setAttribute('aria-expanded', 'true');
     openId = 'm4p-dw';
     showLevel('root');

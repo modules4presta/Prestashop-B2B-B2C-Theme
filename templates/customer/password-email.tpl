@@ -24,7 +24,8 @@
 {/block}
 
 {block name='page_content'}
-  <form action="{$urls.pages.password}" class="forgotten-password m4p-pw" method="post" novalidate>
+  <form action="{$urls.pages.password}" class="forgotten-password m4p-pw" method="post" novalidate
+    data-ps-action="required-fields" data-required-email="{l s='Enter your e-mail' d='Shop.Theme.Customeraccount'}">
     {include file='customer/_partials/password-steps.tpl' current=$pwStep}
 
     {if $pwExpired}

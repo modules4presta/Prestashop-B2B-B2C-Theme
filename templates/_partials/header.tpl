@@ -5,13 +5,14 @@
 {$hd = $m4p_header|default:[]}
 {$hdLogged = $customer.is_logged}
 {$hdMark = (isset($m4p_logo_mark) && $m4p_logo_mark) ? $m4p_logo_mark : ''}
+{$hdFold = $hd.compact && ($hd.search_fold|default:true)}
 
 {block name='header_banner'}
   {hook h='displayBanner'}
 {/block}
 
 {block name='header_nav'}
-  <div class="hd" id="m4p-hd" data-m4p-header{if $hd.compact} data-compact{/if} data-after-add="{$hd.after_add|default:'minicart'}" data-added-label="{l s='Added to the cart' d='Shop.Theme.Checkout'}">
+  <div class="hd{if $hdFold} hd--fold{/if}" id="m4p-hd" data-m4p-header{if $hd.compact} data-compact{/if} data-after-add="{$hd.after_add|default:'minicart'}" data-added-label="{l s='Added to the cart' d='Shop.Theme.Checkout'}">
     {if $hd.strip}
       <div class="hd-cut">
         <div class="hd-wrap">
@@ -94,7 +95,7 @@
           </button>
         {/if}
 
-        <div class="hd-srch">
+        <div class="hd-srch" id="m4p-srch">
           {if Module::isEnabled('m4p_searchsuggest')}
             {widget name='m4p_searchsuggest'}
           {else}
@@ -103,6 +104,11 @@
         </div>
 
         <div class="hd-tools{if $hdLogged} hd-tools--user{/if}">
+          {if $hdFold}
+            <button class="hd-tool hd-srch-t" type="button" aria-controls="m4p-srch" aria-label="{l s='Search' d='Shop.Theme.Actions'}" title="{l s='Search' d='Shop.Theme.Actions'}">
+              {include file='_partials/icon.tpl' icon='search' icon_size=22}
+            </button>
+          {/if}
           {if $hdLogged}
             {if !$configuration.is_catalog}
               {widget_block name='m4p_addtocartfromfile'}
@@ -144,6 +150,7 @@
                     </small>
                   {/if}
                 </div>
+                <div class="hd-acc-b" data-scroll-panel>
                 <ul class="hd-acc-l">
                   <li><a href="{$urls.pages.my_account}">{include file='_partials/icon.tpl' icon='layout-grid' icon_size=18}{l s='Customer panel' d='Shop.Theme.Global'}</a></li>
                   {* Orders and shopping lists have their own icons in the desktop header; the menu keeps them on phones *}
@@ -185,6 +192,7 @@
                     </div>
                   </div>
                 {/if}
+                </div>
                 <a class="hd-acc-o" href="{$urls.actions.logout}" rel="nofollow">{include file='_partials/icon.tpl' icon='log-out' icon_size=18}{l s='Sign out' d='Shop.Theme.Actions'}</a>
               </div>
             </div>

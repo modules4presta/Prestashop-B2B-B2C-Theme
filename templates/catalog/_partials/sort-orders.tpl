@@ -32,5 +32,6 @@
         {include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='products__sort-check'}
       </a>
     {/foreach}
+    {include file='catalog/_partials/per-page.tpl' per_page_mode='menu'}
   </div>
 </div>

@@ -3,6 +3,52 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-07
+
+### Changed
+
+- Listing: the number of products per page sits next to sorting at the top of the list (on phones at the end of the
+  sort menu) and shows only when the list is longer than the smallest choice; the bottom keeps the range and the pages.
+- Phones: in the compact header after scrolling down the search field folds up and a magnifier shows before the
+  account icon; the magnifier unfolds the field with the cursor in it, and the next scroll down folds it again.
+  The field slides under the icon row, so the page does not move while it folds. Switch in m4p_core ("Header").
+- Header mini cart: the list of lines scrolls inside, up to the height of the window, and keeps the heading, total
+  and buttons in view; the same in the bottom sheet on phones. Panels marked `data-scroll-panel` get fading edges
+  from `custom.js`; the category menu panels use them with `m4p_megamenu` 2.4.0.
+- Product page: the matching products sit as far from the product as the home page sections from each other, with
+  the same space above the footer line (tokens `--section-gap` and `--page-end`).
+- Modules in the release zip: m4p_core 1.30.0, m4p_megamenu 2.4.0, m4p_searchsuggest 1.0.1, m4p_dealofday 1.1.3,
+  m4p_contactwidget 3.5.2.
+
+### Fixed
+
+- Search results: their own critical stylesheet, so the results heading stays in place while the page loads.
+- Account: a long thread with the account manager scrolls inside and opens on the newest message; the account menu
+  in the header ends above the bottom of a low window; the amount to transfer says "gross" next to net prices; the
+  sales phone and e-mail are left out of the strip and the footer where the manager card gives the same ones.
+- Phone menu drawer and the wishlist windows hold the page under them; the wishlist windows keep the keyboard focus
+  inside, close with Esc and give the focus back.
+- Blog author page: the author card heads the page, the name is the title.
+- Home page: the hero slider starts right under the header at every width, without a strip of page background.
+- Filters: the drawer button shows the count after filtering, a checked option stays in view in a folded group, an
+  unfolded group scrolls inside and folds back with "Show less"; screen readers hear the count of each filter
+  option as products in the shop language.
+- Listing: pagination in one row on phones, the banner leaves no empty cells, a list view title is as tall as its
+  lines, amounts and units keep to one line on the product card.
+- Product rails show their arrows from 720 px; the cart value column says net or gross like the cart prices.
+- Toasts stay within the window; the delivery strip wraps as text; the 404 search field takes the whole row on
+  narrow phones.
+- Phones: the logo stands further from the menu button (18 px).
+- Phones: footer links, account and login text links, breadcrumbs, filter rows, the guest note close, the cart
+  steppers and the drawer phone link are full tap targets.
+- Cart: below 1280 px the summary sits under the product lines, so the name, price and quantity of a line keep
+  their own space.
+- Product page on phones: the tabs (also "Recently viewed") stay within the screen width.
+- The first tap or click on a page is not lost while the page scripts load: a button, checkbox or form
+  submission waits for them and then runs once. The password reminder form checks its field before sending.
+- Category menu: the panel edges with more links behind them fade (panels taller than the window scroll inside
+  with `m4p_megamenu` 2.4.0).
+
 ## [1.1.1] - 2026-12-04
 
 ### Fixed

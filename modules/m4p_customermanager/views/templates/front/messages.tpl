@@ -36,6 +36,7 @@
 
     <section class="m4p-dash__panel m4p-chat__panel" aria-label="{l s='Conversation' d='Shop.Theme.Customeraccount'}">
       {if $m4p_messages}
+        <div class="m4p-chat__scroll" data-scroll-panel>
         <ol class="m4p-chat__thread">
           {foreach from=$m4p_messages item=m}
             <li class="m4p-chat__msg{if $m.from_customer} is-mine{/if}">
@@ -44,6 +45,7 @@
             </li>
           {/foreach}
         </ol>
+        </div>
       {else}
         <p class="m4p-chat__empty">{l s='Write your first message – your account manager replies here.' d='Shop.Theme.Customeraccount'}</p>
       {/if}

@@ -98,6 +98,10 @@
         <source>Price and quantity</source>
         <target>Cena i ilość</target>
       </trans-unit>
+      <trans-unit id="dc4fdcd5b42f2ccfd2f6f5ec8bbabc38">
+        <source>Gross value</source>
+        <target state="final">Wartość brutto</target>
+      </trans-unit>
       <trans-unit id="0fe7480b6fcfefde837118f9986043b9">
         <source>Net value</source>
         <target>Wartość netto</target>

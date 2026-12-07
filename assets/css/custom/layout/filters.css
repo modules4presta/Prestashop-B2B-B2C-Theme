@@ -156,10 +156,29 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) #left-column #
   list-style: none;
 }
 
+/* Height of an option row: a full tap target on phones */
+.ps-facetedsearch { --facet-row: var(--spacing-8); }
+@media (max-width: 719.98px) { .ps-facetedsearch { --facet-row: var(--tap); } }
+
 /* Long groups: the first five options, a search field and "show all" */
-.ps-facetedsearch [data-facet-limit]:not(.is-all):not(.is-searching) .search-filters__items > li:nth-child(n + 6) { display: none; }
+/* A checked option stays in view in a folded group */
+.ps-facetedsearch [data-facet-limit]:not(.is-all):not(.is-searching) .search-filters__items > li:nth-child(n + 6):not(:has(input:checked)) { display: none; }
 .ps-facetedsearch [data-facet-limit] .search-filters__items > li[hidden] { display: none; }
 .ps-facetedsearch [data-facet-limit].is-searching .search-filters__more { display: none; }
+
+/* An unfolded group shows about ten options and scrolls inside; "Show less" folds it back */
+.ps-facetedsearch [data-facet-limit].is-all .search-filters__items {
+  max-height: calc(var(--facet-row) * 10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+.ps-facetedsearch [data-facet-limit].is-all .search-filters__items.is-faded-top { --fade-top: var(--spacing-6); }
+.ps-facetedsearch [data-facet-limit].is-all .search-filters__items.is-faded-bottom { --fade-bottom: var(--spacing-6); }
+.ps-facetedsearch [data-facet-limit]:not(.is-all) .search-filters__less,
+.ps-facetedsearch [data-facet-limit].is-searching .search-filters__less { display: none; }
 
 .ps-facetedsearch .search-filters__search {
   display: flex;
@@ -202,7 +221,7 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) #left-column #
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 32px;
+  min-height: var(--facet-row);
   margin: 0;
   padding: 0;
 }

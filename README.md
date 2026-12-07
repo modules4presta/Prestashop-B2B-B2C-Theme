@@ -128,17 +128,17 @@ A theme with the same name cannot be uploaded again, and the active theme cannot
 3. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 1.1.1
+### Modules in release 1.2.0
 
 | Module | Version | Module | Version |
 |---|---|---|---|
-| m4p_core | 1.29.1 | m4p_homecategories | 2.0.4 |
-| m4p_megamenu | 2.3.0 | m4p_dealofday | 1.1.2 |
-| m4p_searchsuggest | 1.0.0 | m4p_homebanner | 2.1.0 |
+| m4p_core | 1.30.0 | m4p_homecategories | 2.0.4 |
+| m4p_megamenu | 2.4.0 | m4p_dealofday | 1.1.3 |
+| m4p_searchsuggest | 1.0.1 | m4p_homebanner | 2.1.0 |
 | m4p_heroslider | 1.2.2 | m4p_homebrands | 2.0.0 |
 | m4p_homeintro | 1.2.0 | m4p_homeabout | 1.2.0 |
 | m4p_homefeatures | 2.1.0 | m4p_blog | 1.4.0 |
-| m4p_contactwidget | 3.5.1 | m4p_cookies | 1.2.0 |
+| m4p_contactwidget | 3.5.2 | m4p_cookies | 1.2.0 |
 
 The list for each release is in `.github/dependencies.txt`.
 
@@ -148,7 +148,7 @@ The list for each release is in `.github/dependencies.txt`.
 |---|---|
 | PrestaShop | 9.1.x |
 | PHP | as required by PrestaShop 9.1 |
-| Required module | [m4p_core](https://github.com/modules4presta/m4p_core) 1.29.1 or newer (in the release zip) |
+| Required module | [m4p_core](https://github.com/modules4presta/m4p_core) 1.30.0 or newer (in the release zip) |
 | Node.js | 20 or newer, only to rebuild the JavaScript |
 
 ## Modules
