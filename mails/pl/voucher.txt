@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Utworzono kod rabatowy
+
+Dotyczy zamówienia {order_name}.
+
+Kod rabatowy
+
+{voucher_num}
+
+Wartość: {voucher_amount}. Kod wpisuje się w koszyku.
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

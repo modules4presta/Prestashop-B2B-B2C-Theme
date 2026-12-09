@@ -1,0 +1,26 @@
+[{shop_name}]({shop_url})
+
+New Order
+
+Order {order_name} was placed on {date}.
+
+{m4p_rows_txt}
+
+Reference	Product	Unit price	Quantity	Total price {items}
+
+Products	{total_products}
+{m4p_total_optional_txt}
+Discounts	{total_discounts}
+Shipping	{total_shipping}
+Total (tax incl.)	{total_paid}
+incl. VAT | {total_tax_paid}
+
+Delivery address
+
+{delivery_block_txt}
+
+Billing address
+
+{invoice_block_txt}
+
+{m4p_panel_txt}

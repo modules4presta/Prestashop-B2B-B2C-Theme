@@ -1,0 +1,23 @@
+Zamówienie {order_name} | {total_paid}
+
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Oczekiwanie na płatność czekiem
+
+Zamówienie zostało przyjęte
+
+Zamówienie zostanie wysłane po otrzymaniu czeku.
+
+[Szczegóły zamówienia]({history_url})
+
+[Śledzenie zamówień gości]({guest_tracking_url})
+
+Dane do czeku
+Odbiorca czeku	{check_name}
+Adres do wysyłki czeku	{check_address_html}
+Numer zamówienia	{order_name}
+Kwota	{total_paid}
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

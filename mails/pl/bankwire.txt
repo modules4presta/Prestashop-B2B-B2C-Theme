@@ -1,0 +1,24 @@
+Zamówienie {order_name} | {total_paid}
+
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Czeka na przelew
+
+Zamówienie zostało przyjęte
+
+Zamówienie zostanie wysłane po zaksięgowaniu przelewu.
+
+[Szczegóły zamówienia]({history_url})
+
+[Śledzenie zamówień gości]({guest_tracking_url})
+
+Dane do przelewu
+Odbiorca	{bankwire_owner}
+Numer konta	{bankwire_details}
+Tytuł przelewu	{order_name}
+Kwota	{total_paid}
+{bankwire_address}
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

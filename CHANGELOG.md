@@ -3,6 +3,17 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-09
+
+### Added
+
+- E-mails in the look of the theme: the mail theme `m4p` (sources in `mails/_theme/m4p/`) and the generated core and
+  module e-mails in Polish and English – order confirmation and order status mails, payment, account, password,
+  contact, newsletter, mails to the shop and the mails of the m4p modules, `ps_emailalerts` and
+  `ps_emailsubscription`. Shop data, tracking, the tax row and the footer sentence with the recipient address come
+  from m4p_core 1.31.1; details in `docs/mail-theme.md`.
+- Modules in the release zip: m4p_core 1.31.1.
+
 ## [1.2.1] - 2026-12-09
 
 ### Changed

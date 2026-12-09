@@ -1,0 +1,10 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set footer_group = 'newsletter' %}
+
+{% block title %}{{ 'Newsletter'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.raw('{message}') }}
+{% endblock %}

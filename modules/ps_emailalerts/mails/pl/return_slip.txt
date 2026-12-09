@@ -1,0 +1,22 @@
+[{shop_name}]({shop_url})
+
+Nowe zgłoszenie zwrotu
+
+Zamówienie	{order_name}
+Data zamówienia	{date}
+Klient	{firstname} {lastname}
+E-mail	{email}
+
+Indeks	Produkt	Ilość {items}
+
+Adres dostawy
+
+{delivery_block_txt}
+
+Adres do faktury
+
+{invoice_block_txt}
+
+Wiadomość klienta
+
+{message}

@@ -1,0 +1,9 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Reply from customer service
+
+{reply}
+
+[Reply]({link})
+
+{m4p_footer_contact_txt}

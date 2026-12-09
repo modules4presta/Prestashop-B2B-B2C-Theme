@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Message sent
+
+The shop has received the message.
+
+{m4p_rows_txt}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because a message was sent from the contact form with this e-mail address.

@@ -1,0 +1,18 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Files to download'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Files to download'|trans({}, 'Emails.Body', locale),
+  'Order {order_name} includes products to download.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.raw(templateType == 'html' ? '{virtualProducts}' : '{virtualProductsTxt}') }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+{% endblock %}

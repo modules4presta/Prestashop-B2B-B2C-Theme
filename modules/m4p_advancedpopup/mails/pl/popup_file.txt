@@ -1,0 +1,9 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+{file_title}
+
+Plik jest w załączniku tej wiadomości.
+
+{mail_body_txt}
+
+{m4p_footer_contact_txt}

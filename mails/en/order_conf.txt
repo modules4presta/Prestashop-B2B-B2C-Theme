@@ -1,0 +1,38 @@
+Order {order_name} | {total_paid} | {payment}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Order confirmed
+
+Thank you for the order.
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+Order reference	{order_name}
+Order date	{date}
+Payment	{payment}
+Delivery	{carrier}
+
+Products
+
+{products_txt} {discounts_txt}
+
+Subtotal	{total_products}
+Shipping	{total_shipping}
+{m4p_tax_added_txt}
+Total (tax incl.)	{total_paid}
+{m4p_tax_included_txt}
+
+Delivery address
+
+{delivery_block_txt}
+
+Billing address
+
+{invoice_block_txt}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

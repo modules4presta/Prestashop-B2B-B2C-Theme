@@ -1,0 +1,19 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'New request from the contact widget'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'New request from the contact widget'|trans({}, 'Emails.Body', locale),
+  ''
+) }}
+
+{{ ui.key_values([
+  ['Channel'|trans({}, 'Emails.Body', locale), '{channel}'],
+  ['Contact'|trans({}, 'Emails.Body', locale), '{contact_value}'],
+  ['Page'|trans({}, 'Emails.Body', locale), '{page_url}'],
+  ['Date'|trans({}, 'Shop.Theme.Global', locale), '{date_add}'],
+  ['IP address'|trans({}, 'Emails.Body', locale), '{ip_address}'],
+]) }}
+{% endblock %}

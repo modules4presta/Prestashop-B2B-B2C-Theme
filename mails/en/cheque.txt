@@ -1,0 +1,23 @@
+Order {order_name} | {total_paid}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Awaiting check payment
+
+The order has been received
+
+The order ships once the check is received.
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+Check details
+Payable to	{check_name}
+Send the check to	{check_address_html}
+Order reference	{order_name}
+Amount	{total_paid}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

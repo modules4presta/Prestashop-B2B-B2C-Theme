@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Pliki do pobrania
+
+Zamówienie {order_name} zawiera produkty do pobrania.
+
+{virtualProductsTxt}
+
+[Szczegóły zamówienia]({history_url})
+
+[Śledzenie zamówień gości]({guest_tracking_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

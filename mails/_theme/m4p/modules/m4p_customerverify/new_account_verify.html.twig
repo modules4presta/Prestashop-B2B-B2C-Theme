@@ -1,0 +1,23 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'A new company account is waiting for approval'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'A new company account is waiting for approval'|trans({}, 'Emails.Body', locale),
+  '',
+  'Awaiting approval'|trans({}, 'Emails.Body', locale),
+  'warn'
+) }}
+
+{{ ui.key_values([
+  ['Name'|trans({}, 'Emails.Body', locale), '{firstname} {lastname}'],
+  ['Email'|trans({}, 'Shop.Forms.Labels', locale), '{email}'],
+  ['Company'|trans({}, 'Shop.Forms.Labels', locale), '{company}'],
+  ['Tax number'|trans({}, 'Emails.Body', locale), '{tax_number}'],
+  ['Customer ID'|trans({}, 'Emails.Body', locale), '{id_customer}'],
+]) }}
+
+{{ ui.message('info', 'Approve or reject the account in the back office: Customers > Accounts to approve.'|trans({}, 'Emails.Body', locale), 'The customer then receives an e-mail.'|trans({}, 'Emails.Body', locale)) }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'New log alert'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'New log alert'|trans({}, 'Emails.Body', locale),
+  'The alert is in the back office: Advanced Parameters > Logs.'|trans({}, 'Emails.Body', locale)
+) }}
+{% endblock %}

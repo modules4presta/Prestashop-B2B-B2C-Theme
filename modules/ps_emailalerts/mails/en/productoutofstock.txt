@@ -1,0 +1,8 @@
+[{shop_name}]({shop_url})
+
+{product} – stock running low
+
+Remaining stock	{qty}
+Alert threshold	{last_qty}
+
+Stock is managed in the back office: Catalog > Stock.

@@ -1,0 +1,16 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Credit slip created'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Credit slip created'|trans({}, 'Emails.Body', locale),
+  'It concerns order {order_name}.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{order_slip_url}', label: 'View credit slips'|trans({}, 'Emails.Body', locale)}]) }}
+
+{% endblock %}

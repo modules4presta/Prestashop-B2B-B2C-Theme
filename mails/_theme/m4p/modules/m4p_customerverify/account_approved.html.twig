@@ -1,0 +1,16 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set header_link = false %}
+{% set footer_group = 'account' %}
+
+{% block title %}{{ 'Company account approved'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Company account approved'|trans({}, 'Emails.Body', locale),
+  'Company prices are visible after signing in.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{login_url}', label: 'Sign in'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

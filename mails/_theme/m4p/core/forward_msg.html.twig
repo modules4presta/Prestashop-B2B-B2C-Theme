@@ -1,0 +1,15 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Discussion forwarded'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Discussion forwarded'|trans({}, 'Emails.Body', locale),
+  '{employee} forwarded a customer service discussion.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.quote('Comment'|trans({}, 'Emails.Body', locale), '{comment}') }}
+
+{{ ui.quote('Discussion history'|trans({}, 'Emails.Body', locale), '{messages}') }}
+{% endblock %}

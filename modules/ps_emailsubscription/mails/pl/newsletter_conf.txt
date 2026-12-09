@@ -1,0 +1,9 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Zapis do newslettera potwierdzony
+
+Na ten adres e-mail wysyłany jest newsletter.
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail zapisano do newslettera.

@@ -1,0 +1,257 @@
+{# Shared blocks of the m4p mail theme. Every argument is already translated; values may hold {placeholders} and HTML. #}
+
+{% macro title_block(h1, lead = '', status = '', tone = 'neutral') %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  {% if status %}
+  <tr><td class="blk"><span class="bd bd-{{ tone }}">{{ status|raw }}</span></td></tr>
+  {% endif %}
+  <tr><td style="padding-top:{{ status ? 12 : 24 }}px;"><h1 class="h1">{{ h1|raw }}</h1></td></tr>
+  {% if lead %}
+  <tr><td style="padding-top:12px;"><p class="lead">{{ lead|raw }}</p></td></tr>
+  {% endif %}
+</table>
+{% endmacro %}
+
+{% macro button(href, label, secondary = false) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td class="{{ secondary ? 'btn-td-2' : 'btn-td' }}" align="center">
+      <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td style="padding:14px 24px;{{ secondary ? 'border:1px solid #0f5257;' : 'background-color:#0f5257;' }}"><![endif]-->
+      <a class="btn{{ secondary ? ' btn-2' : '' }}" href="{{ href }}" target="_blank">{{ label|raw }}</a>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# buttons: list of {href, label}; the first is primary, the next ones secondary. #}
+{% macro buttons(buttons, link = null) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="btns" role="presentation" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          {% for b in buttons %}
+          {% if not loop.first %}<td class="btn-gap" width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td>{% endif %}
+          <td>{{ _self.button(b.href, b.label, not loop.first) }}</td>
+          {% endfor %}
+        </tr>
+      </table>
+      {% if link %}
+      <p style="padding-top:4px;"><a class="lk lk-pad" href="{{ link.href }}" target="_blank">{{ link.label|raw }}</a></p>
+      {% endif %}
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# tone: ok | info | warn | err; the icon is the m4p_core slot of the tone. #}
+{% macro message(tone, title, text = '') %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="ma ma-{{ tone }}" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td class="ma-i"><!--{m4p_icon_{{ tone }}}--></td>
+          <td class="ma-t">
+            <p style="font-weight:600;">{{ title|raw }}</p>
+            {% if text %}<p>{{ text|raw }}</p>{% endif %}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# The order process: placed, paid, shipped, delivered; reached is the last step the order has reached. #}
+{% macro order_timeline(reached, locale, highlight = true) %}
+{{ _self.timeline([
+  'Placed'|trans({}, 'Emails.Body', locale),
+  'Paid'|trans({}, 'Emails.Body', locale),
+  'Dispatched'|trans({}, 'Emails.Body', locale),
+  'Delivered'|trans({}, 'Emails.Body', locale),
+], reached, highlight) }}
+{% endmacro %}
+
+{# steps: labels; reached: index of the last reached step, shown as current (highlight) or done; earlier steps done, later ones grey. #}
+{% macro timeline(steps, reached, highlight = true) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="tl" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          {% for label in steps %}
+          {% set i = loop.index0 %}
+          {% set state = i < reached ? 'done' : (i == reached ? (highlight ? 'cur' : 'done') : 'next') %}
+          <td class="tl-c" width="25%" align="center">
+            <table class="tl-r" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+              <tr>
+                <td class="tl-l{{ loop.first ? '' : (i <= reached ? ' tl-on' : ' tl-off') }}"><div class="tl-ln">&nbsp;</div></td>
+                <td class="tl-t tl-{{ state }}" width="26" height="26" align="center">{% if state == 'done' %}<!--{m4p_icon_check}-->{% else %}{{ i + 1 }}{% endif %}</td>
+                <td class="tl-l{{ loop.last ? '' : (i < reached ? ' tl-on' : ' tl-off') }}"><div class="tl-ln">&nbsp;</div></td>
+              </tr>
+            </table>
+            <p class="tll{{ state == 'cur' ? ' tll-cur' : '' }}">{{ label|raw }}</p>
+          </td>
+          {% endfor %}
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# rows: list of [label, value]; no line under the last row. #}
+{% macro key_values(rows) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="kv" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        {% for row in rows %}
+        {% set last = loop.last ? ' kv-last' : '' %}
+        <tr>
+          <td class="kv-k stk{{ last }}">{{ row[0]|raw }}</td>
+          <td class="kv-v stk{{ last }}">{{ row[1]|raw }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# rows_html: <tr> rows from the order_conf_product_list partial (theme mails/<iso>/). #}
+{% macro order_lines(head_product, head_total, rows_html) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="ol" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <th class="ol-th" align="left">{{ head_product|raw }}</th>
+          <th class="ol-th ol-th-r ol-th-tot" align="right" width="112">{{ head_total|raw }}</th>
+        </tr>
+        {{ rows_html|raw }}
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# rows: list of [label, value]; extra_rows_html: <tr> rows after the first row (discounts); before_grand_html and after_grand_html: <tr> rows around the total. #}
+{% macro totals(rows, grand, extra_rows_html = '', before_grand_html = '', after_grand_html = '') %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk" align="right">
+      <table class="tt" role="presentation" border="0" cellpadding="0" cellspacing="0" width="280" align="right" style="width:280px;">
+        {% for row in rows %}
+        <tr><td class="tt-k">{{ row[0]|raw }}</td><td class="tt-n">{{ row[1]|raw }}</td></tr>
+        {% if loop.first %}{{ extra_rows_html|raw }}{% endif %}
+        {% endfor %}
+        {{ before_grand_html|raw }}
+        <tr><td class="tt-k tt-g">{{ grand[0]|raw }}</td><td class="tt-n tt-g">{{ grand[1]|raw }}</td></tr>
+        {{ after_grand_html|raw }}
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{% macro address_pair(label_1, body_1, label_2, body_2) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td class="ap-c ap-1 stk">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" height="100%"><tr><td class="apn"><p class="al">{{ label_1|raw }}</p><p class="ad">{{ body_1|raw }}</p></td></tr></table>
+          </td>
+          <td class="ap-c ap-2 stk">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" height="100%"><tr><td class="apn"><p class="al">{{ label_2|raw }}</p><p class="ad">{{ body_2|raw }}</p></td></tr></table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# rows: list of [label, value] (recipient, account number, transfer title, amount). #}
+{# note_html: <tr> row under the card (slot), or empty. #}
+{% macro bank_card(heading, rows, note_html = '') %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="bk" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr><td class="bk-h" colspan="2">{{ heading|raw }}</td></tr>
+        {% for row in rows %}
+        {% set last = loop.last ? ' kv-last' : '' %}
+        <tr>
+          <td class="kv-k stk{{ last }}">{{ row[0]|raw }}</td>
+          <td class="kv-v stk{{ last }}">{{ row[1]|raw }}</td>
+        </tr>
+        {% endfor %}
+        {{ note_html|raw }}
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{% macro code_block(label, code, hint = '') %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td class="cd">
+            <p class="al">{{ label|raw }}</p>
+            <p class="cd-c">{{ code|raw }}</p>
+            {% if hint %}<p class="tx2" style="font-size:13px;">{{ hint|raw }}</p>{% endif %}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{% macro divider() %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr><td style="padding-top:24px;"><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td class="dv" height="1">&nbsp;</td></tr></table></td></tr>
+</table>
+{% endmacro %}
+
+{# A labelled text panel: a customer message, a comment, a history. html may hold markup. #}
+{% macro quote(label, html) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td class="apn">{% if label %}<p class="al">{{ label|raw }}</p>{% endif %}<div class="ad">{{ html|raw }}</div></td></tr></table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{# Body text the mail gets as HTML (newsletter, module messages). #}
+{% macro raw(html) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr><td class="blk raw">{{ html|raw }}</td></tr>
+</table>
+{% endmacro %}
+
+{# heads: [label, align] per column; rows_html: <tr> rows a module builds; its own row colours are reset in styles. #}
+{% macro items_table(heads, rows_html) %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="blk">
+      <table class="ol-items ol-items-{{ heads|length }}" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          {% for head in heads %}<th class="ol-th" align="{{ head[1] }}" style="text-align:{{ head[1] }};">{{ head[0]|raw }}</th>{% endfor %}
+        </tr>
+        {{ rows_html|raw }}
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}

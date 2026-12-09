@@ -1,0 +1,13 @@
+W sklepie przygotowano koszyk dla tego adresu e-mail.
+
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Dokończ zamówienie
+
+W sklepie przygotowano koszyk dla tego adresu e-mail.
+
+[Przejdź do kasy]({order_link})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

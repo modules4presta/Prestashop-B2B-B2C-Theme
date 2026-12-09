@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+A voucher has been created
+
+It concerns order {order_name}.
+
+Voucher code
+
+{voucher_num}
+
+Value: {voucher_amount}. Enter the code in the cart.
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

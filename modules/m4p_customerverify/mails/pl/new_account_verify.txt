@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})
+
+Czeka na akceptację
+
+Nowe konto firmowe czeka na akceptację
+
+Imię i nazwisko	{firstname} {lastname}
+E-mail	{email}
+Firma	{company}
+NIP / VAT UE	{tax_number}
+ID klienta	{id_customer}
+
+Konto można zatwierdzić albo odrzucić w panelu: Klienci > Konta do akceptacji.
+
+Klient otrzyma wtedy wiadomość e-mail.

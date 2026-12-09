@@ -1,0 +1,22 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'The order has been received'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'The order has been received'|trans({}, 'Emails.Body', locale),
+  'Order {order_name} is payable on delivery.'|trans({}, 'Emails.Body', locale),
+  'Cash on delivery'|trans({}, 'Emails.Body', locale),
+  'info'
+) }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+
+{{ ui.key_values([['Amount to pay on delivery'|trans({}, 'Emails.Body', locale), '{total_paid}']]) }}
+{% endblock %}

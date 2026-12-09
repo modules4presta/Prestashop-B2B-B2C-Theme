@@ -1,0 +1,5 @@
+[{shop_name}]({shop_url})
+
+Wiadomość testowa
+
+Sklep wysłał tę wiadomość, aby sprawdzić ustawienia poczty.

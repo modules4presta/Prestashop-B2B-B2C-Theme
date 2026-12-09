@@ -1,0 +1,9 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Odpowiedź obsługi sklepu
+
+{reply}
+
+[Odpowiedz]({link})
+
+{m4p_footer_contact_txt}

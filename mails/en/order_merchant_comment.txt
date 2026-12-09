@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Message about the order
+
+Order {order_name}
+
+{message}
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

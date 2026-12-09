@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Produkt jest znowu dostępny
+
+{product}
+
+[Zobacz produkt]({product_link})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail zapisano na powiadomienie o dostępności produktu.

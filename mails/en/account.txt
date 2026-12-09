@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+The account has been created
+
+The account signs in with this e-mail address.
+
+Email	{email}
+
+[Go to the account]({my_account_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

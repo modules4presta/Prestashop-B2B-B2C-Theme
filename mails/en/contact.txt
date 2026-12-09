@@ -1,0 +1,7 @@
+[{shop_name}]({shop_url})
+
+Message from a customer
+
+{m4p_rows_txt}
+
+{m4p_panel_txt}

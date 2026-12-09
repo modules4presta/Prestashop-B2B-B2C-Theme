@@ -1,0 +1,8 @@
+[{shop_name}]({shop_url})
+
+{product} – kończy się zapas
+
+Pozostało w magazynie	{qty}
+Próg powiadomienia	{last_qty}
+
+Stanami zarządza się w panelu: Katalog > Magazyn.

@@ -1,0 +1,5 @@
+[{shop_name}]({shop_url})
+
+Import zakończony
+
+Plik {filename} został zaimportowany do sklepu.

@@ -1,0 +1,15 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set footer_group = 'newsletter' %}
+
+{% block title %}{{ 'Confirm the newsletter subscription'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Confirm the newsletter subscription'|trans({}, 'Emails.Body', locale),
+  'The subscription starts after confirmation.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{verif_url}', label: 'Confirm the subscription'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Kod rabatowy za zapis do newslettera
+
+Na ten adres e-mail wysyłany jest newsletter.
+
+Kod rabatowy
+
+{discount}
+
+Kod wpisuje się w koszyku.
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail zapisano do newslettera.

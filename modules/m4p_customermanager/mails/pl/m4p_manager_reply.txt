@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Odpowiedź opiekuna
+
+{manager_name} odpowiada na wiadomość.
+
+{message}
+
+[Otwórz rozmowę]({chat_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

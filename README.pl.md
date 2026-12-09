@@ -24,6 +24,10 @@
 
 Po instalacji sklep działa w trybie B2C. Sklep, który aktualizuje m4p_core ze starszej wersji, zostaje przy swoim trybie (B2B, jeśli żadnego nie miał). Tryb ustawia się w **M4P › Ustawienia wspólne › Model sprzedaży** ([m4p_core](https://github.com/modules4presta/m4p_core)).
 
+## Maile w wyglądzie motywu
+
+Potwierdzenie i statusy zamówienia, płatność, konto, hasło, kontakt i newsletter, maile do sklepu oraz maile modułów m4p, `ps_emailalerts` i `ps_emailsubscription` – po polsku i angielsku, z układem na telefon i trybem ciemnym. Dane sklepu, numer przesyłki, wiersz VAT i zdanie w stopce z adresem odbiorcy dostarcza m4p_core.
+
 ## Szybkość i dostępność
 
 - Obraz LCP ładowany z wyprzedzeniem, krytyczny CSS w nagłówku strony.
@@ -112,9 +116,9 @@ Motywu o tej samej nazwie nie da się wgrać drugi raz, a aktywnego nie da się 
 3. Usuń `config/themes/m4p_theme/shop<id>.json`, potem kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**. Przycisk czyści też `themes/m4p_theme/assets/cache/` i zmienia nazwy paczek CSS i JS, więc przeglądarki i CDN pobiorą nowe; `bin/console cache:clear` tego nie robi.
 4. Własne zmiany trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
 
-Wersje modułów w paczce: [README.md](README.md#modules-in-release-111).
+Wersje modułów w paczce: [README.md](README.md#modules-in-release-130).
 
-Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.30.0 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
+Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.31.1 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
 
 ## Licencja
 

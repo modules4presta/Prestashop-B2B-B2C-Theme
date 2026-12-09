@@ -1,0 +1,13 @@
+Order {order_name}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Credit slip created
+
+It concerns order {order_name}.
+
+[View credit slips]({order_slip_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

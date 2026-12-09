@@ -1,0 +1,60 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Order confirmation'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }} | {total_paid} | {payment}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Order confirmed'|trans({}, 'Emails.Body', locale),
+  'Thank you for the order.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+
+{{ ui.key_values([
+  ['Order reference'|trans({}, 'Shop.Theme.Checkout', locale), '{order_name}'],
+  ['Order date'|trans({}, 'Shop.Pdf', locale), '{date}'],
+  ['Payment'|trans({}, 'Emails.Body', locale), '{payment}'],
+  ['Delivery'|trans({}, 'Shop.Pdf', locale), '{carrier}'],
+]) }}
+
+{% if templateType == 'html' %}
+{{ ui.order_lines('Product'|trans({}, 'Emails.Body', locale), 'Total'|trans({}, 'Shop.Theme.Checkout', locale), '{products}') }}
+{% else %}
+<p>{{ 'Products'|trans({}, 'Emails.Body', locale) }}</p>
+{products_txt}
+{discounts_txt}
+{% endif %}
+
+{% set total_rows = [['Subtotal'|trans({}, 'Shop.Theme.Checkout', locale), '{total_products}']] %}
+{% if giftWrapping %}
+  {% set total_rows = total_rows|merge([['Gift wrapping'|trans({}, 'Shop.Theme.Checkout', locale), '{total_wrapping}']]) %}
+{% endif %}
+{% set total_rows = total_rows|merge([
+  ['Shipping'|trans({}, 'Emails.Body', locale), '{total_shipping}'],
+]) %}
+{{ ui.totals(
+  total_rows,
+  ['Total (tax incl.)'|trans({}, 'Shop.Theme.Checkout', locale), '{total_paid}'],
+  templateType == 'html' ? '{discounts}' : '',
+  templateType == 'html' ? '<!--{m4p_tax_added}-->' : '<tr><td colspan="2">{m4p_tax_added_txt}</td></tr>',
+  templateType == 'html' ? '<!--{m4p_tax_included}-->' : '<tr><td colspan="2">{m4p_tax_included_txt}</td></tr>'
+) }}
+
+{% if templateType == 'html' %}
+{{ ui.address_pair(
+  'Delivery address'|trans({}, 'Emails.Body', locale), '{delivery_block_html}',
+  'Billing address'|trans({}, 'Emails.Body', locale), '{invoice_block_html}'
+) }}
+{% else %}
+<p>{{ 'Delivery address'|trans({}, 'Emails.Body', locale) }}</p>
+{delivery_block_txt}
+<p>{{ 'Billing address'|trans({}, 'Emails.Body', locale) }}</p>
+{invoice_block_txt}
+{% endif %}
+{% endblock %}

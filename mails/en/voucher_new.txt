@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+A new voucher code
+
+Voucher code
+
+{voucher_num}
+
+Enter the code in the cart.
+
+{m4p_footer_contact_txt}

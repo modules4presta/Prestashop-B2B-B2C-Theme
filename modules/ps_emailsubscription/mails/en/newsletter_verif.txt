@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Confirm the newsletter subscription
+
+The subscription starts after confirmation.
+
+[Confirm the subscription]({verif_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because this e-mail address was signed up for the newsletter.

@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Konto gościa zamienione w konto klienta
+
+Po ustawieniu hasła do logowania na konto służy ten adres e-mail.
+
+E-mail	{email}
+
+[Ustaw hasło]({url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

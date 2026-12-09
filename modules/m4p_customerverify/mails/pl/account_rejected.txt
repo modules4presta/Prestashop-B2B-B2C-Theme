@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+Wniosek o konto firmowe nie został zaakceptowany
+
+Konto pozostaje aktywne jako konto klienta z cenami standardowymi.
+
+[Zaloguj się]({login_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

@@ -1,0 +1,16 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set header_link = false %}
+{% set footer_group = 'account' %}
+
+{% block title %}{{ 'Price list updated'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Price list updated'|trans({}, 'Emails.Body', locale),
+  'The company account has been approved and its price list updated. The new prices are visible after signing in.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{login_url}', label: 'Sign in'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

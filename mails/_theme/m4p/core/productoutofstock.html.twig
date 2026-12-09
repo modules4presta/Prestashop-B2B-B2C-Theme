@@ -1,0 +1,18 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ '{product} – stock running low'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  '{product} – stock running low'|trans({}, 'Emails.Body', locale),
+  ''
+) }}
+
+{{ ui.key_values([
+  ['Remaining stock'|trans({}, 'Emails.Body', locale), '{qty}'],
+  ['Alert threshold'|trans({}, 'Emails.Body', locale), '{last_qty}'],
+]) }}
+
+{{ ui.message('info', 'Stock is managed in the back office: Catalog > Stock.'|trans({}, 'Emails.Body', locale)) }}
+{% endblock %}
