@@ -128,12 +128,12 @@ A theme with the same name cannot be uploaded again, and the active theme cannot
 3. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 1.2.0
+### Modules in release 1.2.1
 
 | Module | Version | Module | Version |
 |---|---|---|---|
 | m4p_core | 1.30.0 | m4p_homecategories | 2.0.4 |
-| m4p_megamenu | 2.4.0 | m4p_dealofday | 1.1.3 |
+| m4p_megamenu | 2.4.1 | m4p_dealofday | 1.1.3 |
 | m4p_searchsuggest | 1.0.1 | m4p_homebanner | 2.1.0 |
 | m4p_heroslider | 1.2.2 | m4p_homebrands | 2.0.0 |
 | m4p_homeintro | 1.2.0 | m4p_homeabout | 1.2.0 |

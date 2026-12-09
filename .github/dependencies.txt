@@ -2,7 +2,7 @@
 # tag of its release per line. The workflow takes the zip of exactly that release, so a theme tag always builds the
 # same package; raising a version here is a change of the theme, noted in CHANGELOG.md.
 m4p_core v1.30.0
-m4p_megamenu v2.4.0
+m4p_megamenu v2.4.1
 m4p_searchsuggest v1.0.1
 m4p_heroslider v1.2.2
 m4p_homeintro v1.2.0

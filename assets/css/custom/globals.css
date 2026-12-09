@@ -247,6 +247,9 @@ body .m4p-atcff__overlay[hidden] .m4p-atcff__dialog { transform: var(--modal-fro
 /* An open drawer or window holds the page under it (header.js, wishlist windows in custom.js). */
 html.m4p-scroll-lock { overflow: hidden; scrollbar-gutter: stable; }
 
+/* The root gutter already keeps the scrollbar's room; Bootstrap modals and offcanvas would add it again as padding. */
+body { padding-right: 0 !important; }
+
 /* Phones: a breadcrumb link reaches a tap target's height; inline padding leaves the line where it is. */
 @media (max-width: 767px) {
   .breadcrumb .breadcrumb-link { padding-block: var(--spacing-3); }
