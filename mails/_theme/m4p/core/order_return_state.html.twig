@@ -1,0 +1,13 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Return status changed'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Return status changed'|trans({}, 'Emails.Body', locale),
+  'Return {id_order_return} has a new status: {state_order_return}.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+Konto zostało aktywowane
+
+Konto zostało zweryfikowane i można się na nie zalogować.
+
+[Zaloguj się]({login_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

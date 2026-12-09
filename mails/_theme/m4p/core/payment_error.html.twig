@@ -1,0 +1,20 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'The payment did not go through'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'The payment did not go through'|trans({}, 'Emails.Body', locale),
+  'Order {order_name} has not been paid.'|trans({}, 'Emails.Body', locale),
+  'Payment error'|trans({}, 'Emails.Body', locale),
+  'err'
+) }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+{% endblock %}

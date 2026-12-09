@@ -1,0 +1,20 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set header_link = false %}
+{% set footer_group = 'account' %}
+
+{% block title %}{{ 'Guest account turned into a customer account'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Guest account turned into a customer account'|trans({}, 'Emails.Body', locale),
+  'The account signs in with this e-mail address after a password is set.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.key_values([
+  ['Email'|trans({}, 'Shop.Forms.Labels', locale), '{email}'],
+]) }}
+
+{{ ui.buttons([{href: '{url}', label: 'Set a password'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

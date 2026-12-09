@@ -1,0 +1,7 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Products in the cart
+
+{html}
+
+{m4p_footer_contact_txt}

@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Wiadomość została wysłana
+
+Sklep otrzymał wiadomość.
+
+{m4p_rows_txt}
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ z tym adresem e-mail wysłano wiadomość przez formularz kontaktowy.

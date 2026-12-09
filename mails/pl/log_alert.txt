@@ -1,0 +1,5 @@
+[{shop_name}]({shop_url})
+
+Nowy alert w logach
+
+Alert jest w panelu: Zaawansowane > Logi.

@@ -1,0 +1,13 @@
+A cart has been prepared in the shop for this e-mail address.
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Complete the order
+
+A cart has been prepared in the shop for this e-mail address.
+
+[Go to checkout]({order_link})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

@@ -1,0 +1,19 @@
+Zamówienie {order_name}
+
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Anulowane
+
+Zamówienie anulowane
+
+Zamówienie {order_name} zostało anulowane.
+
+[Szczegóły zamówienia]({history_url})
+
+[Śledzenie zamówień gości]({guest_tracking_url})
+
+Zamówienie nie zostanie wysłane.
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

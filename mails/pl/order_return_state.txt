@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Zmiana statusu zwrotu
+
+Zwrot nr {id_order_return} ma nowy status: {state_order_return}.
+
+[Szczegóły zamówienia]({history_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

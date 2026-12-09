@@ -1,0 +1,19 @@
+Order {order_name}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Cash on delivery
+
+The order has been received
+
+Order {order_name} is payable on delivery.
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+Amount to pay on delivery	{total_paid}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

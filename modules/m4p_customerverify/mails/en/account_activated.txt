@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+The account has been activated
+
+The account has been verified and can be used to sign in.
+
+[Sign in]({login_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

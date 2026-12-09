@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Konto zostało utworzone
+
+Do logowania na konto służy ten adres e-mail.
+
+E-mail	{email}
+
+[Przejdź do konta]({my_account_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail jest przypisany do konta w sklepie.

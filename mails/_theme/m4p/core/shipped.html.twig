@@ -1,0 +1,24 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Order shipped'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Order shipped'|trans({}, 'Emails.Body', locale),
+  'Order {order_name} has been shipped.'|trans({}, 'Emails.Body', locale),
+  'Shipped'|trans({}, 'Emails.Body', locale),
+  'info'
+) }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+
+{% if templateType == 'html' %}{{ ui.order_timeline(2, locale) }}{% endif %}
+
+{% if templateType == 'html' %}<!--{m4p_tracking}-->{% else %}<p>{m4p_tracking_txt}</p>{% endif %}
+{% endblock %}

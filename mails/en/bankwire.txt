@@ -1,0 +1,24 @@
+Order {order_name} | {total_paid}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+Awaiting bank transfer
+
+The order has been received
+
+The order ships once the transfer is received.
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+Transfer details
+Recipient	{bankwire_owner}
+Account number	{bankwire_details}
+Transfer title	{order_name}
+Amount	{total_paid}
+{bankwire_address}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

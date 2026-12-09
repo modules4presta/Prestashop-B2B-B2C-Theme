@@ -1,0 +1,5 @@
+[{shop_name}]({shop_url})
+
+Import finished
+
+The file {filename} has been imported to the shop.

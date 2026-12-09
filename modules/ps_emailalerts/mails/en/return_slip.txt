@@ -1,0 +1,22 @@
+[{shop_name}]({shop_url})
+
+New return request
+
+Order	{order_name}
+Order date	{date}
+Customer	{firstname} {lastname}
+Email	{email}
+
+Reference	Product	Quantity {items}
+
+Delivery address
+
+{delivery_block_txt}
+
+Billing address
+
+{invoice_block_txt}
+
+Customer message
+
+{message}

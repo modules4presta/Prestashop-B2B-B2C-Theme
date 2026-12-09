@@ -1,0 +1,31 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'The order has been received'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'Order {order_name}'|trans({}, 'Emails.Body', locale)|raw }} | {total_paid}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'The order has been received'|trans({}, 'Emails.Body', locale),
+  'The order ships once the transfer is received.'|trans({}, 'Emails.Body', locale),
+  'Awaiting bank transfer'|trans({}, 'Emails.Body', locale),
+  'warn'
+) }}
+
+{{ ui.buttons(
+  [{href: '{history_url}', label: 'Order details'|trans({}, 'Emails.Body', locale)}],
+  {href: '{guest_tracking_url}', label: 'Guest tracking'|trans({}, 'Shop.Navigation', locale)}
+) }}
+
+{{ ui.bank_card(
+  'Transfer details'|trans({}, 'Emails.Body', locale),
+  [
+    ['Recipient'|trans({}, 'Emails.Body', locale), '{bankwire_owner}'],
+    ['Account number'|trans({}, 'Emails.Body', locale), '{bankwire_details}'],
+    ['Transfer title'|trans({}, 'Emails.Body', locale), '{order_name}'],
+    ['Amount'|trans({}, 'Emails.Body', locale), '{total_paid}'],
+  ],
+  templateType == 'html' ? '<!--{m4p_bankwire_note}-->' : '<tr><td colspan="2">{bankwire_address}</td></tr>'
+) }}
+{% endblock %}

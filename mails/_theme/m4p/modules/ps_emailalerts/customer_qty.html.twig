@@ -1,0 +1,15 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set footer_group = 'alert' %}
+
+{% block title %}{{ 'The product is available again'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'The product is available again'|trans({}, 'Emails.Body', locale),
+  '{product}'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{product_link}', label: 'View the product'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

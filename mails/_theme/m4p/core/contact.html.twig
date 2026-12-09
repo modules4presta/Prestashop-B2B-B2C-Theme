@@ -1,0 +1,15 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Message from a customer'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Message from a customer'|trans({}, 'Emails.Body', locale),
+  ''
+) }}
+
+{% if templateType == 'html' %}<!--{m4p_rows}-->{% else %}<p>{m4p_rows_txt}</p>{% endif %}
+
+{% if templateType == 'html' %}<!--{m4p_panel}-->{% else %}<p>{m4p_panel_txt}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Potwierdź zapis do newslettera
+
+Zapis zacznie działać po potwierdzeniu.
+
+[Potwierdź zapis]({verif_url})
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ ten adres e-mail zapisano do newslettera.

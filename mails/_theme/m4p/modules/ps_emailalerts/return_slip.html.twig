@@ -1,0 +1,24 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'New return request'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'New return request'|trans({}, 'Emails.Body', locale),
+  ''
+) }}
+
+{{ ui.key_values([
+  ['Order'|trans({}, 'Emails.Body', locale), '{order_name}'],
+  ['Order date'|trans({}, 'Shop.Pdf', locale), '{date}'],
+  ['Customer'|trans({}, 'Emails.Body', locale), '{firstname} {lastname}'],
+  ['Email'|trans({}, 'Shop.Forms.Labels', locale), '{email}'],
+]) }}
+
+{{ ui.items_table([['Reference'|trans({}, 'Emails.Body', locale), 'left'], ['Product'|trans({}, 'Emails.Body', locale), 'left'], ['Quantity'|trans({}, 'Emails.Body', locale), 'center']], '{items}') }}
+
+{% if templateType == 'html' %}{{ ui.address_pair('Delivery address'|trans({}, 'Emails.Body', locale), '{delivery_block_html}', 'Billing address'|trans({}, 'Emails.Body', locale), '{invoice_block_html}') }}{% else %}<p>{{ 'Delivery address'|trans({}, 'Emails.Body', locale) }}</p>{delivery_block_txt}<p>{{ 'Billing address'|trans({}, 'Emails.Body', locale) }}</p>{invoice_block_txt}{% endif %}
+
+{{ ui.quote('Customer message'|trans({}, 'Emails.Body', locale), '{message}') }}
+{% endblock %}

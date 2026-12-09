@@ -1,0 +1,9 @@
+[{shop_name}]({shop_url})
+
+Nowe zgłoszenie z widżetu kontaktowego
+
+Kanał	{channel}
+Kontakt	{contact_value}
+Strona	{page_url}
+Data	{date_add}
+Adres IP	{ip_address}

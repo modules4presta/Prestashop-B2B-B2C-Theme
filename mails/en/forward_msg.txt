@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Discussion forwarded
+
+{employee} forwarded a customer service discussion.
+
+Comment
+
+{comment}
+
+Discussion history
+
+{messages}

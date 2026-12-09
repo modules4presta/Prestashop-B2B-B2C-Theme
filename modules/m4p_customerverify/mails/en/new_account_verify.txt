@@ -1,0 +1,15 @@
+[{shop_name}]({shop_url})
+
+Awaiting approval
+
+A new company account is waiting for approval
+
+Name	{firstname} {lastname}
+Email	{email}
+Company	{company}
+Tax number	{tax_number}
+Customer ID	{id_customer}
+
+Approve or reject the account in the back office: Customers > Accounts to approve.
+
+The customer then receives an e-mail.

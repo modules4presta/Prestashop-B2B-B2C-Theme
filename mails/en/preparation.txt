@@ -1,0 +1,17 @@
+Order {order_name}
+
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+In preparation
+
+Order in preparation
+
+Order {order_name} is in preparation.
+
+[Order details]({history_url})
+
+[Guest tracking]({guest_tracking_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an order was placed with this e-mail address.

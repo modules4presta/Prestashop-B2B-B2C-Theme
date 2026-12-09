@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Przekazana rozmowa
+
+{employee} przekazuje rozmowę z obsługi klienta.
+
+Komentarz
+
+{comment}
+
+Historia rozmowy
+
+{messages}

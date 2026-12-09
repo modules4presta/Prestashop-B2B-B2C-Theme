@@ -1,0 +1,16 @@
+<tr>
+  <td class="pad hd" dir="{{ direction }}">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td class="hd-l">
+          <a href="{shop_url}" target="_blank" style="display:inline-block;text-decoration:none;"><!--{m4p_logo_light}--><span class="logo-dark" style="display:inline-block;"><img src="{shop_logo}" width="160" height="32" alt="{shop_name}" style="display:block;width:160px;max-width:160px;height:auto;"></span></a>
+        </td>
+        {% if header_link ?? true %}
+        <td class="hd-r">
+          <a class="lk lk-pad" href="{my_account_url}" target="_blank">{{ 'Your account'|trans({}, 'Shop.Theme.Customeraccount', locale)|raw }}</a>
+        </td>
+        {% endif %}
+      </tr>
+    </table>
+  </td>
+</tr>

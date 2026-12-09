@@ -1,0 +1,42 @@
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td class="pad ft" dir="{{ direction }}">
+      {% if templateType == 'html' %}
+      {# m4p_core replaces the shop name with the company name: the first slot prints it and opens a hidden span around {shop_name}, the second closes it. #}
+      <p><a class="ft-n" href="{shop_url}" target="_blank"><!--{m4p_footer_name}-->{shop_name}<!--{m4p_footer_name_end}--></a></p>
+      {% if footer_contact ?? true %}<!--{m4p_footer_contact}-->{% endif %}
+      {% elseif footer_contact ?? true %}
+      <p>{m4p_footer_contact_txt}</p>
+      {% endif %}
+      {% set group = footer_group ?? '' %}
+      {% if group == 'account' %}
+        {% set reason = 'You are receiving this message because an account in the shop uses this e-mail address.'|trans({}, 'Emails.Body', locale) %}
+        {% set sent_to = 'Sent to {recipient_email}, the address of the shop account.'|trans({}, 'Emails.Body', locale) %}
+      {% elseif group == 'order' %}
+        {% set reason = 'You are receiving this message because an order was placed with this e-mail address.'|trans({}, 'Emails.Body', locale) %}
+        {% set sent_to = 'Sent to {recipient_email}, the address given with the order.'|trans({}, 'Emails.Body', locale) %}
+      {% elseif group == 'newsletter' %}
+        {% set reason = 'You are receiving this message because this e-mail address was signed up for the newsletter.'|trans({}, 'Emails.Body', locale) %}
+        {% set sent_to = 'Sent to {recipient_email}, the address subscribed to the newsletter.'|trans({}, 'Emails.Body', locale) %}
+      {% elseif group == 'contact' %}
+        {% set reason = 'You are receiving this message because a message was sent from the contact form with this e-mail address.'|trans({}, 'Emails.Body', locale) %}
+        {% set sent_to = 'Sent to {recipient_email}, the address given in the contact form.'|trans({}, 'Emails.Body', locale) %}
+      {% elseif group == 'alert' %}
+        {% set reason = 'You are receiving this message because this e-mail address was signed up for an availability alert for this product.'|trans({}, 'Emails.Body', locale) %}
+        {% set sent_to = 'Sent to {recipient_email}, the address given for the availability alert.'|trans({}, 'Emails.Body', locale) %}
+      {% elseif group == 'general' %}
+        {% set reason = '' %}
+        {% set sent_to = 'Sent to {recipient_email}.'|trans({}, 'Emails.Body', locale) %}
+      {% endif %}
+      {% if group %}
+      {% set reason = reason|replace({'e-mail': '<span style="white-space:nowrap;">e-mail</span>'}) %}
+      {% if templateType == 'html' %}
+      {# With the recipient from m4p_core the sentence naming the address shows and the general one is hidden, like the footer name. #}
+      <p class="ft-w"><!--{m4p_recipient_on}{{ sent_to|replace({'{recipient_email}': '<span style="color:inherit;text-decoration:none;white-space:nowrap;">{recipient_email}</span>'})|raw }}{m4p_recipient_on_end}--><!--{m4p_recipient_off}-->{{ reason|raw }}<!--{m4p_recipient_off_end}--></p>
+      {% elseif reason %}
+      <p>{{ reason|raw }}</p>
+      {% endif %}
+      {% endif %}
+    </td>
+  </tr>
+</table>

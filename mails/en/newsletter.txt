@@ -1,0 +1,7 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+{message}
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because this e-mail address was signed up for the newsletter.

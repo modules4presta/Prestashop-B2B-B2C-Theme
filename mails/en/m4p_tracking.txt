@@ -1,0 +1,3 @@
+{foreach $list.rows as $row}{$row.label nofilter}: {$row.value nofilter}
+{/foreach}{if $list.link}{$list.link_label nofilter}: {$list.link nofilter}
+{/if}

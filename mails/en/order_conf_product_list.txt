@@ -1,0 +1,11 @@
+{foreach $list as $product}
+{$product['name'] nofilter}
+{if $product['reference']}{l s='Reference' d='Emails.Body'} {$product['reference'] nofilter}
+{/if}
+{$product['quantity']}{if $product['unit_price']} × {$product['unit_price'] nofilter}{/if} | {$product['price'] nofilter}
+{foreach $product['customization'] as $customization}
+{$customization['customization_text']|strip_tags nofilter}{if count($product['customization']) > 1} × {$customization['customization_quantity']}{/if}
+
+{/foreach}
+
+{/foreach}

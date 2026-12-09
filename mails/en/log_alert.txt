@@ -1,0 +1,5 @@
+[{shop_name}]({shop_url})
+
+New log alert
+
+The alert is in the back office: Advanced Parameters > Logs.

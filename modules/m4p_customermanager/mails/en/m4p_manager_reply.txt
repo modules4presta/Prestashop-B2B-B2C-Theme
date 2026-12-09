@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})	[Your account]({my_account_url})
+
+The account manager replied
+
+{manager_name} replied to the message.
+
+{message}
+
+[Open the conversation]({chat_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Guest account turned into a customer account
+
+The account signs in with this e-mail address after a password is set.
+
+Email	{email}
+
+[Set a password]({url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

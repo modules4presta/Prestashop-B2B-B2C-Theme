@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Nowy kod rabatowy
+
+Kod rabatowy
+
+{voucher_num}
+
+Kod wpisuje się w koszyku.
+
+{m4p_footer_contact_txt}

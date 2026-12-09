@@ -1,0 +1,18 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Low stock coverage'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Low stock coverage'|trans({}, 'Emails.Body', locale),
+  '',
+  'Low stock'|trans({}, 'Emails.Body', locale),
+  'warn'
+) }}
+
+{{ ui.key_values([
+  ['Current stock coverage'|trans({}, 'Emails.Body', locale), '{current_coverage}'],
+  ['Minimum stock coverage'|trans({}, 'Emails.Body', locale), '{warning_coverage}'],
+]) }}
+{% endblock %}

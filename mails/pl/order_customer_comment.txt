@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+Wiadomość klienta o zamówieniu
+
+Zamówienie	{order_name}
+Klient	{firstname} {lastname}
+E-mail	{email}
+
+Wiadomość
+
+{message}

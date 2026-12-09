@@ -1,0 +1,38 @@
+Zamówienie {order_name} | {total_paid} | {payment}
+
+[{shop_name}]({shop_url})	[Twoje konto]({my_account_url})
+
+Zamówienie potwierdzone
+
+Dziękujemy za zamówienie.
+
+[Szczegóły zamówienia]({history_url})
+
+[Śledzenie zamówień gości]({guest_tracking_url})
+
+Numer zamówienia	{order_name}
+Data zamówienia	{date}
+Płatność	{payment}
+Dostawa	{carrier}
+
+Produkty
+
+{products_txt} {discounts_txt}
+
+Produkty	{total_products}
+Wysyłka	{total_shipping}
+{m4p_tax_added_txt}
+Suma (brutto)	{total_paid}
+{m4p_tax_included_txt}
+
+Adres dostawy
+
+{delivery_block_txt}
+
+Adres do faktury
+
+{invoice_block_txt}
+
+{m4p_footer_contact_txt}
+
+Otrzymujesz tę wiadomość, ponieważ na ten adres e-mail złożono zamówienie.

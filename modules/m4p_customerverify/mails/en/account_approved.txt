@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+Company account approved
+
+Company prices are visible after signing in.
+
+[Sign in]({login_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

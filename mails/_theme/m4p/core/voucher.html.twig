@@ -1,0 +1,13 @@
+{% extends '@MailThemes/m4p/components/order_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'A voucher has been created'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'A voucher has been created'|trans({}, 'Emails.Body', locale),
+  'It concerns order {order_name}.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.code_block('Voucher code'|trans({}, 'Emails.Body', locale), '{voucher_num}', 'Value: {voucher_amount}. Enter the code in the cart.'|trans({}, 'Emails.Body', locale)) }}
+{% endblock %}

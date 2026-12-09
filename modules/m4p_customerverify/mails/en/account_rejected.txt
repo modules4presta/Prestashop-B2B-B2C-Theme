@@ -1,0 +1,11 @@
+[{shop_name}]({shop_url})
+
+Company account request not approved
+
+The account stays active as a customer account with standard prices.
+
+[Sign in]({login_url})
+
+{m4p_footer_contact_txt}
+
+You are receiving this message because an account in the shop uses this e-mail address.

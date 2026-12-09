@@ -1,0 +1,11 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Test message'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Test message'|trans({}, 'Emails.Body', locale),
+  'The shop sent this message to test the e-mail settings.'|trans({}, 'Emails.Body', locale)
+) }}
+{% endblock %}

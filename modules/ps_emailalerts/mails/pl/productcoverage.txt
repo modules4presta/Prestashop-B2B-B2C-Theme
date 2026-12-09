@@ -1,0 +1,8 @@
+[{shop_name}]({shop_url})
+
+Niski stan
+
+Niskie pokrycie zapasu
+
+Obecne pokrycie zapasu	{current_coverage}
+Minimalne pokrycie zapasu	{warning_coverage}

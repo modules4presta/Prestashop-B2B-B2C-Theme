@@ -1,0 +1,13 @@
+[{shop_name}]({shop_url})
+
+Nowa wiadomość od klienta
+
+{m4p_rows_txt}
+
+Wiadomość
+
+{message}
+
+{admin_hint}
+
+Odpowiedź na tę wiadomość trafi do klienta.

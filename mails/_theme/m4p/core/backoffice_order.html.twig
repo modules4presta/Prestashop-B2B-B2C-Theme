@@ -1,0 +1,17 @@
+{% extends '@MailThemes/m4p/components/layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% set footer_group = 'account' %}
+
+{% block title %}{{ 'Complete the order'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block preheader %}{{ 'A cart has been prepared in the shop for this e-mail address.'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Complete the order'|trans({}, 'Emails.Body', locale),
+  'A cart has been prepared in the shop for this e-mail address.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{{ ui.buttons([{href: '{order_link}', label: 'Go to checkout'|trans({}, 'Emails.Body', locale)}]) }}
+{% endblock %}

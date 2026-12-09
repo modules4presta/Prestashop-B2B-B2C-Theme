@@ -1,0 +1,27 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'New Order'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'New Order'|trans({}, 'Emails.Body', locale),
+  'Order {order_name} was placed on {date}.'|trans({}, 'Emails.Body', locale)
+) }}
+
+{% if templateType == 'html' %}<!--{m4p_rows}-->{% else %}<p>{m4p_rows_txt}</p>{% endif %}
+
+{{ ui.items_table([['Reference'|trans({}, 'Emails.Body', locale), 'left'], ['Product'|trans({}, 'Emails.Body', locale), 'left'], ['Unit price'|trans({}, 'Emails.Body', locale), 'right'], ['Quantity'|trans({}, 'Emails.Body', locale), 'center'], ['Total price'|trans({}, 'Emails.Body', locale), 'right']], '{items}') }}
+
+{{ ui.totals(
+  [['Products'|trans({}, 'Emails.Body', locale), '{total_products}'], ['Discounts'|trans({}, 'Emails.Body', locale), '{total_discounts}'], ['Shipping'|trans({}, 'Emails.Body', locale), '{total_shipping}']],
+  ['Total (tax incl.)'|trans({}, 'Shop.Theme.Checkout', locale), '{total_paid}'],
+  templateType == 'html' ? '<!--{m4p_total_optional}-->' : '<tr><td colspan="2">{m4p_total_optional_txt}</td></tr>',
+  '',
+  templateType == 'html' ? '<tr><td class="tt-k" style="padding-top:4px;font-size:13px;">' ~ 'incl. VAT'|trans({}, 'Emails.Body', locale) ~ '</td><td class="tt-k" align="right" style="padding-top:4px;font-size:13px;text-align:right;">{total_tax_paid}</td></tr>' : '<tr><td colspan="2">' ~ 'incl. VAT'|trans({}, 'Emails.Body', locale) ~ ' | {total_tax_paid}</td></tr>'
+) }}
+
+{% if templateType == 'html' %}{{ ui.address_pair('Delivery address'|trans({}, 'Emails.Body', locale), '{delivery_block_html}', 'Billing address'|trans({}, 'Emails.Body', locale), '{invoice_block_html}') }}{% else %}<p>{{ 'Delivery address'|trans({}, 'Emails.Body', locale) }}</p>{delivery_block_txt}<p>{{ 'Billing address'|trans({}, 'Emails.Body', locale) }}</p>{invoice_block_txt}{% endif %}
+
+{% if templateType == 'html' %}<!--{m4p_panel}-->{% else %}<p>{m4p_panel_txt}</p>{% endif %}
+{% endblock %}

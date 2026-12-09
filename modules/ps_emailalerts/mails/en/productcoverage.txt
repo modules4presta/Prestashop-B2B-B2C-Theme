@@ -1,0 +1,8 @@
+[{shop_name}]({shop_url})
+
+Low stock
+
+Low stock coverage
+
+Current stock coverage	{current_coverage}
+Minimum stock coverage	{warning_coverage}

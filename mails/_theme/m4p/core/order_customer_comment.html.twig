@@ -1,0 +1,19 @@
+{% extends '@MailThemes/m4p/components/admin_layout.html.twig' %}
+{% import '@MailThemes/m4p/components/ui.html.twig' as ui %}
+
+{% block title %}{{ 'Message from a customer about an order'|trans({}, 'Emails.Body', locale) }}{% endblock %}
+
+{% block content %}
+{{ ui.title_block(
+  'Message from a customer about an order'|trans({}, 'Emails.Body', locale),
+  ''
+) }}
+
+{{ ui.key_values([
+  ['Order'|trans({}, 'Emails.Body', locale), '{order_name}'],
+  ['Customer'|trans({}, 'Emails.Body', locale), '{firstname} {lastname}'],
+  ['Email'|trans({}, 'Shop.Forms.Labels', locale), '{email}'],
+]) }}
+
+{{ ui.quote('Message'|trans({}, 'Emails.Body', locale), '{message}') }}
+{% endblock %}
