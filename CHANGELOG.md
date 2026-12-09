@@ -3,6 +3,15 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-09
+
+### Changed
+
+- Windows and side panels hold the page in place when they open: the room of the scrollbar stays reserved, so the
+  content does not move sideways.
+- Category row: the recommended product card stays in view while the category columns scroll.
+- Modules in the release zip: m4p_megamenu 2.4.1.
+
 ## [1.2.0] - 2026-12-07
 
 ### Changed
