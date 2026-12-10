@@ -13,6 +13,11 @@ All notable changes to this theme are documented in this file. The format follow
   beside the form; the module's shop texts in Polish. Details in `docs/one-page-checkout.md`.
 - Compatibility: PrestaShop 9.1 and 9.2.
 
+### Changed
+
+- Product page and quick view: a variant group of the select type opens as the theme's dropdown (`.m4p-select`) instead of
+  the browser's list; the native select stays in the form and carries the value.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

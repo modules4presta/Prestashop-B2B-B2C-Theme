@@ -299,13 +299,7 @@
 #product .product-variant__legend { font-size: var(--fs-13); font-weight: var(--fw-semibold); margin: 0; }
 #product .product-variant__selected { font-size: var(--fs-13); color: var(--text-2); }
 
-#product .product-variant .form-select {
-  height: 46px;
-  border-radius: var(--r-md);
-  border: 1.5px solid var(--border);
-  font-size: var(--fs-14);
-  max-width: 280px;
-}
+#product .product-variant .m4p-select { max-width: 280px; }
 
 #product .product-variant__radios { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
 

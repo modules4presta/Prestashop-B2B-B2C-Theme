@@ -24,6 +24,89 @@ textarea.form-control { padding-block: var(--spacing-3); }
   box-shadow: var(--focus-ring);
 }
 
+/* A select drawn as a dropdown: the native <select> stays in the form (visually hidden) and gets the value on pick */
+.m4p-select { position: relative; min-width: 0; }
+
+.m4p-select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0 var(--spacing-3) 0 var(--spacing-4);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-16);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.m4p-select__button:hover { border-color: var(--gray); }
+.m4p-select__button[aria-expanded="true"] { border-color: var(--accent); }
+.m4p-select__button:focus-visible { border-color: var(--accent); outline: 0; box-shadow: var(--focus-ring); }
+
+.m4p-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.m4p-select__chev {
+  flex: none;
+  color: var(--text-2);
+  transition: rotate var(--duration) var(--ease);
+}
+
+.m4p-select__button[aria-expanded="true"] .m4p-select__chev { rotate: 180deg; }
+
+.m4p-select__menu {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 320px;
+  margin-top: 6px;
+  padding: 6px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity 150ms var(--ease-out), translate 150ms var(--ease-out), display 150ms allow-discrete;
+}
+
+/* `translate`, not `transform`: Popper positions the menu with an inline transform. */
+.m4p-select__menu.show { opacity: 1; translate: 0 0; }
+
+@starting-style {
+  .m4p-select__menu.show { opacity: 0; translate: 0 -4px; }
+}
+
+.m4p-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  min-height: var(--control-h-sm);
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: var(--fs-15);
+  white-space: normal;
+}
+
+.m4p-select__option:hover,
+.m4p-select__option:focus-visible { background: var(--carousel-bg); color: var(--text); }
+.m4p-select__option.current { background: none; color: var(--accent); font-weight: var(--fw-semibold); }
+
+.m4p-select__check { flex: none; visibility: hidden; }
+.m4p-select__option.current .m4p-select__check { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4p-select__menu { translate: none; transition: none; }
+}
+
 .form-label,
 .form-control-label {
   margin-bottom: 6px;
