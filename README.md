@@ -46,7 +46,7 @@
 
 1. Download `m4p_theme-<version>.zip` from the [latest release](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest). The "Source code" archive is not an installable theme.
 2. Open **Design › Theme & Logo › Add new theme › Import from your computer**, choose the file and click **Save**. The modules the theme needs are copied to `modules/`.
-3. Click **Use this theme** and confirm. In about 30 seconds the theme installs its modules and disables the PrestaShop modules they replace, e.g. `ps_mainmenu` ([list](docs/modules.md#disabled-by-the-theme)).
+3. Click **Use this theme** and confirm. Within a minute the theme installs its modules and disables the PrestaShop modules they replace, e.g. `ps_mainmenu` ([list](docs/modules.md#disabled-by-the-theme)).
 4. Regenerate the images in **Design › Image Settings › Regenerate thumbnails**.
 5. Choose the sales model in **M4P › Shared settings › Sales model**. A new store runs in B2C mode.
 

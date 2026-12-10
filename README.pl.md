@@ -41,7 +41,7 @@
 
 1. Pobierz `m4p_theme-<wersja>.zip` z [najnowszego wydania](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest). Archiwum „Source code” nie instaluje się jako motyw.
 2. Otwórz **Wygląd › Motyw i Logo › Dodaj Szablon › Importuj ze swojego komputera**, wybierz plik i kliknij **Zapisz**. Moduły potrzebne motywowi trafią do `modules/`.
-3. Kliknij **Użyj tego szablonu** i potwierdź. W ok. 30 sekund motyw instaluje swoje moduły i wyłącza moduły PrestaShop, które zastępują, np. `ps_mainmenu` ([lista](docs/modules.md#disabled-by-the-theme)).
+3. Kliknij **Użyj tego szablonu** i potwierdź. W ciągu minuty motyw instaluje swoje moduły i wyłącza moduły PrestaShop, które zastępują, np. `ps_mainmenu` ([lista](docs/modules.md#disabled-by-the-theme)).
 4. Wygeneruj ponownie zdjęcia w **Wygląd › Zdjęcia › Wygeneruj ponownie miniatury**.
 5. Wybierz tryb w **M4P › Ustawienia wspólne › Model sprzedaży**. Nowy sklep działa w trybie B2C.
 
