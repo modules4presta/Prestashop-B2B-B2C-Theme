@@ -3,6 +3,21 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-11
+
+### Changed
+
+- Using the theme switches off PrestaShop's detection of the visitor's country from the browser language, so a
+  visitor sees the prices and taxes of the shop country until they give an address. It can be switched back on in
+  **M4P › Shared settings › Sales model** (m4p_core 1.33.0).
+- README, Updating: a backup first, where the module zips are, file owner, the page layouts to set again and the
+  settings an update does not apply.
+
+### Fixed
+
+- Step-by-step checkout: the tick and "edit" show on finished steps only, not on the step being filled in.
+- Adding a blog author in the back office saves the role and the bio (m4p_blog 1.5.1).
+
 ## [1.4.0] - 2026-12-10
 
 ### Added
