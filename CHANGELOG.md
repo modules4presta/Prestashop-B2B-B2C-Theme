@@ -23,6 +23,7 @@ All notable changes to this theme are documented in this file. The format follow
 - Step-by-step checkout: the discount code field in the order summary spans the full width of the card.
 - With the bar style of the menu the header is styled from the first paint, also on a first visit and after a hard reload.
 - Typing in the header search no longer scrolls the page up to the top.
+- On listing and search pages the sidebar card keeps the same gap above the footer as the pagination.
 
 ### Changed
 

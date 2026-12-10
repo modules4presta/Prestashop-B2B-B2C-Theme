@@ -7,6 +7,8 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) .columns-conta
   border: 1px solid var(--border-soft);
   border-radius: var(--r-card);
   background: var(--surface);
+  /* the same gap above the footer as the pagination of the centre column */
+  margin-bottom: var(--spacing-10);
 }
 
 /* The filters sit flush inside the sidebar card (the old panel chrome comes from the module wrapper). */
