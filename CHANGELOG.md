@@ -24,6 +24,7 @@ All notable changes to this theme are documented in this file. The format follow
 - With the bar style of the menu the header is styled from the first paint, also on a first visit and after a hard reload.
 - Typing in the header search no longer scrolls the page up to the top.
 - On listing and search pages the sidebar card keeps the same gap above the footer as the pagination.
+- With a window or a side panel open (e.g. the sign-in notice of reviews, the phone filters) the sticky header and the product's buy column stay in view.
 
 ### Changed
 

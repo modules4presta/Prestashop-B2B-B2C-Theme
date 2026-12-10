@@ -250,6 +250,11 @@ html.m4p-scroll-lock { overflow: hidden; scrollbar-gutter: stable; }
 /* The root gutter already keeps the scrollbar's room; Bootstrap modals and offcanvas would add it again as padding. */
 body { padding-right: 0 !important; }
 
+/* Bootstrap modals and offcanvas lock the page with an inline overflow: hidden on body, which turns body into a scroll
+   container: the sticky header and columns then stick to its unscrolled top and leave the screen. The lock moves to html. */
+html:has(> body[style*="overflow: hidden"]) { overflow: hidden; }
+body[style*="overflow: hidden"] { overflow: visible !important; }
+
 /* Phones: a breadcrumb link reaches a tap target's height; inline padding leaves the line where it is. */
 @media (max-width: 767px) {
   .breadcrumb .breadcrumb-link { padding-block: var(--spacing-3); }
