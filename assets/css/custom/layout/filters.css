@@ -26,6 +26,13 @@ body:is(#category,#search,#prices-drop,#best-sales,#new-products) #left-column #
   border-bottom: 1px solid var(--border-soft);
 }
 
+/* Lines divide the blocks of the card: the last one has none under it. */
+#left-column > .cat-tree:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+#left-column > #search_filters_wrapper:not(:has(~ .cat-tree)) .search-filters__group:last-of-type { border-bottom: 0; }
+
 .cat-tree__title {
   margin: 0 0 6px;
   font-size: var(--fs-14);
