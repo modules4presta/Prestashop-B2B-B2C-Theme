@@ -3,6 +3,17 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-10
+
+### Changed
+
+- **Use this theme** also disables `ps_mainmenu`, `ps_customtext` and `ps_banner`, whose place m4p_megamenu,
+  m4p_homeabout and m4p_homebanner take, so a fresh store does not show two menus.
+- The theme installs m4p_megamenu with the category row (`M4P_MEGAMENU_STYLE: row`), the look the header is built for.
+- m4p_megamenu 2.5.0: the menu starts with the top-level categories of the store; the menu bar look lines up with
+  the page content (or stands in the centre) and its categories reach the phone menu.
+- README shortened; performance results and the module lists moved to `docs/performance.md` and `docs/modules.md`.
+
 ## [1.3.1] - 2026-12-10
 
 ### Added
