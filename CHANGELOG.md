@@ -19,6 +19,7 @@ All notable changes to this theme are documented in this file. The format follow
 - PrestaShop 9.2: the price filter of the listing and search pages shows for customers who see prices, and the
   category filter is left out on category pages, as on 9.1.
 - Adding a blog author in the back office saves the role and the bio (m4p_blog 1.5.1).
+- Step-by-step checkout: the address, recycled packaging, gift and terms checkboxes look like the theme's other checkboxes, without a second tick, and the address step's "Continue" button sits on the right as in the other steps.
 
 ## [1.4.0] - 2026-12-10
 
