@@ -1444,13 +1444,14 @@ body#checkout .one-page-checkout #opc-form :is(.opc-checkbox-line, .opc-checkbox
 /* b2b-base.css indents the voucher inside .cart-grid-right; here it lines up with the summary rows */
 body#checkout .m4p-opc__aside :is(.block-promo, .cart-voucher) { padding: var(--spacing-2) 0 0; }
 body#checkout .m4p-opc__aside .promo-code { padding: 0; }
+body#checkout .m4p-opc__aside .cart-summary { border-radius: var(--r-card); }
 @media (min-width: 992px) {
   .m4p-opc { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--spacing-7); }
   .m4p-opc__aside { position: sticky; top: var(--spacing-4); }
 }
 
 body#checkout .m4p-opc .opc-express-checkout { padding: var(--spacing-5) var(--spacing-5) 0; }
-body#checkout .m4p-opc .one-page-checkout__section { margin: 0; padding: var(--spacing-5) var(--spacing-5) var(--spacing-6); border-top: 1px solid var(--border-soft); }
+body#checkout .m4p-opc .one-page-checkout__section { margin: 0; padding: var(--spacing-5); border-top: 1px solid var(--border-soft); }
 body#checkout .m4p-opc .js-opc-contact-section > .one-page-checkout__section:first-child { border-top: 0; }
 body#checkout .m4p-opc #opc-form { margin: 0; padding: 0; max-width: none; }
 body#checkout .m4p-opc .one-page-checkout__title {
@@ -1487,7 +1488,7 @@ body#checkout .m4p-opc .step__account { display: grid; gap: var(--spacing-1); fo
 body#checkout .m4p-opc .step__account p { margin: 0; }
 body#checkout .m4p-opc .step__account a { font-weight: var(--fw-semibold); color: var(--accent); }
 body#checkout .m4p-opc .step__account .text-danger { color: var(--danger-strong) !important; }
-body#checkout .m4p-opc .step__account small { font-size: var(--fs-13); }
+body#checkout .m4p-opc .step__account small { display: block; font-size: var(--fs-13); line-height: var(--lh-snug); }
 body#checkout .m4p-opc .one-page-checkout__links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--spacing-2) var(--spacing-5); margin: 0 0 var(--spacing-4); font-size: var(--fs-14); }
 body#checkout .m4p-opc .one-page-checkout__link { font-weight: var(--fw-semibold); color: var(--accent); text-underline-offset: 3px; }
 body#checkout .m4p-opc .one-page-checkout__field + .one-page-checkout__field { margin-top: var(--spacing-3); }
@@ -1568,6 +1569,8 @@ body#checkout .m4p-opc .delivery-option__price { grid-column: 2; grid-row: 1 / s
 body#checkout .m4p-opc .delivery-option__extra { padding: 0; }
 body#checkout .m4p-opc .delivery-option__extra:has(.delivery-option__extra-content) { padding: 0 10px var(--spacing-3) 38px; }
 body#checkout .m4p-opc .order-options { margin-top: var(--spacing-5) !important; }
+/* Bootstrap's layered !important .mb-3 under the notes field cannot be overridden; the section gives up that much of its bottom padding */
+body#checkout .m4p-opc .one-page-checkout__section:has(> .order-options > .mb-3:last-child) { padding-bottom: var(--spacing-1); }
 body#checkout .m4p-opc .order-options .form-label { margin-bottom: 6px; font-size: var(--fs-14); font-weight: var(--fw-semibold); }
 body#checkout .m4p-opc .order-options textarea.form-control { max-width: 50%; min-height: 72px; resize: vertical; }
 
@@ -1598,7 +1601,8 @@ body#checkout .m4p-opc .one-page-checkout__placeholder > .alert { margin: 0; }
 body#checkout .m4p-opc #opc-pay-amount { margin: 0; white-space: nowrap; }
 
 @media (max-width: 719px) {
-  body#checkout .m4p-opc .one-page-checkout__section { padding: var(--spacing-4) var(--spacing-4) var(--spacing-5); }
+  body#checkout .m4p-opc .one-page-checkout__section { padding: var(--spacing-4); }
+  body#checkout .m4p-opc .one-page-checkout__section:has(> .order-options > .mb-3:last-child) { padding-bottom: 0; }
   body#checkout .m4p-opc .one-page-checkout__footer { padding: var(--spacing-4); }
   body#checkout .m4p-opc .opc-express-checkout { padding: var(--spacing-4) var(--spacing-4) 0; }
   .m4p-opc-addr,
