@@ -63,6 +63,18 @@
   box-shadow: none;
 }
 
+/* Step-by-step checkout (without ps_onepagecheckout): the steps read as one card with lines between them, as the one-page checkout. */
+:is(#checkout, #order) .checkout-step + .checkout-step {
+  margin-top: -1px;
+  border-top-color: var(--border-soft);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+:is(#checkout, #order) .checkout-step:has(+ .checkout-step) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
 /* Step Title / Header */
 :is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .step-title,
 :is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-header {
@@ -1351,6 +1363,7 @@ body#checkout .one-page-checkout .opc-ordsum { gap: var(--spacing-4); }
 .opc-ordsum__summary,
 .opc-ordsum__products { display: grid; gap: var(--spacing-2); min-width: 0; }
 .opc-ordsum__summary .m4p-ordsum__items { margin-top: var(--spacing-1); }
+.cart-grid-right .opc-ordsum__summary .cart-voucher { padding-inline: 0; }
 .opc-ordsum__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-2) var(--spacing-4); }
 .opc-ordsum__link {
   min-height: 28px;

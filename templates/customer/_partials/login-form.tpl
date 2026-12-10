@@ -3,6 +3,8 @@
  * file that was distributed with this source code.
  *}
 {block name='login_form'}
+  {block name='login_form_start'}{/block}
+
   {block name='login_form_errors'}
     {capture assign='authFailedError'}{l s='Authentication failed.' d='Shop.Notifications.Error'}{/capture}
     {if $errors['']|count === 1 && $errors[''][0] === $authFailedError}
@@ -54,4 +56,6 @@
       {hook h='displayM4pRecaptcha' action='login'}
     {/block}
   </form>
+
+  {block name='login_form_end'}{/block}
 {/block}

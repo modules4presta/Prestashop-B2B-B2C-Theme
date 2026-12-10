@@ -3,6 +3,38 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-10
+
+### Added
+
+- A fresh store starts with content in Polish and English: two slides, the home intro, four order steps, a banner
+  with two tiles, the section about the store, two blog posts, the newsletter photo, the sales desk hours and Polish
+  names in the footer. The modules add it on install only and leave a store that already has content alone:
+  m4p_core 1.32.0, m4p_heroslider 1.3.0, m4p_homeintro 1.3.0, m4p_homefeatures 2.2.0, m4p_homebanner 2.2.0,
+  m4p_homeabout 1.3.0, m4p_blog 1.5.0.
+
+### Fixed
+
+- The home page blog section without an intro gives the posts the full width instead of the narrow intro column.
+- The home page banner fades into its picture over a long eased gradient, as in the slider, instead of ending in a visible edge.
+- The last block of the listing sidebar (category tree or filter group) has no line under it; the card closes it.
+- The step-by-step checkout (without ps_onepagecheckout) shows its steps as one card with lines between them, as the one-page checkout.
+- Step-by-step checkout: the login form stays folded under "Sign in!" until opened, the "Forgot your password?" link sits under the password field and the sign-in button on its own row, as on the login page.
+- Step-by-step checkout: the discount code field in the order summary spans the full width of the card.
+- With the bar style of the menu the header is styled from the first paint, also on a first visit and after a hard reload.
+- Typing in the header search no longer scrolls the page up to the top.
+- On listing and search pages the sidebar card keeps the same gap above the footer as the pagination.
+- With a window or a side panel open (e.g. the sign-in notice of reviews, the phone filters) the sticky header and the product's buy column stay in view.
+
+### Changed
+
+- **Use this theme** also disables `ps_mainmenu`, `ps_customtext` and `ps_banner`, whose place m4p_megamenu,
+  m4p_homeabout and m4p_homebanner take, so a fresh store does not show two menus.
+- The theme installs m4p_megamenu with the category row (`M4P_MEGAMENU_STYLE: row`), the look the header is built for.
+- m4p_megamenu 2.5.0: the menu starts with the top-level categories of the store; the menu bar look lines up with
+  the page content (or stands in the centre) and its categories reach the phone menu.
+- README shortened; performance results and the module lists moved to `docs/performance.md` and `docs/modules.md`.
+
 ## [1.3.1] - 2026-12-10
 
 ### Added

@@ -38,6 +38,10 @@
   {else}
     {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-home.css') nofilter}
   {/if}
+  {* The page files are built with the row menu; the bar style of m4p_megamenu brings its own rules. *}
+  {if Configuration::get('M4P_MEGAMENU_MODE') == 'menu' && Configuration::get('M4P_MEGAMENU_STYLE') != 'row'}
+    {file_get_contents(_PS_THEME_DIR_|cat:'assets/css/critical-menu-bar.css') nofilter}
+  {/if}
 </style>
 
 {* Pages with a generated critical stylesheet (tools/critical-css) get the rest after the first paint:

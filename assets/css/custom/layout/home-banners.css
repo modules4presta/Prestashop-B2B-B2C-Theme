@@ -44,9 +44,10 @@
   & img { object-fit: cover; }
 }
 
-/* Solid part and fade in one gradient; the text sits only on the solid part. */
+/* Solid under the text, then a long eased fade as in the slider: a short fade reads as an edge. */
 .m4p-hb__caption {
-  --scrim: rgb(var(--scrim-rgb) / var(--scrim-a));
+  --solid: calc(var(--spacing-12) + 24rem);
+  --fade: 28rem;
   position: relative;
   display: grid;
   align-content: end;
@@ -54,13 +55,19 @@
   gap: var(--spacing-3);
   padding: var(--spacing-12);
   background: linear-gradient(90deg,
-    var(--scrim) 0, var(--scrim) 54%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.738)) 57.8%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.541)) 61.7%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.382)) 65.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.278)) 69.3%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.194)) 73.2%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.126)) 77%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.075)) 80.8%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.042)) 84.7%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.021)) 88.5%, rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.008)) 92.3%,
-    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.002)) 96.2%, rgb(var(--scrim-rgb) / 0) 100%);
+    rgb(var(--scrim-rgb) / var(--scrim-a)) 0, rgb(var(--scrim-rgb) / var(--scrim-a)) var(--solid),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.738)) calc(var(--solid) + var(--fade) * 0.19),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.541)) calc(var(--solid) + var(--fade) * 0.34),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.382)) calc(var(--solid) + var(--fade) * 0.47),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.278)) calc(var(--solid) + var(--fade) * 0.565),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.194)) calc(var(--solid) + var(--fade) * 0.65),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.126)) calc(var(--solid) + var(--fade) * 0.73),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.075)) calc(var(--solid) + var(--fade) * 0.802),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.042)) calc(var(--solid) + var(--fade) * 0.861),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.021)) calc(var(--solid) + var(--fade) * 0.91),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.008)) calc(var(--solid) + var(--fade) * 0.952),
+    rgb(var(--scrim-rgb) / calc(var(--scrim-a) * 0.002)) calc(var(--solid) + var(--fade) * 0.982),
+    rgb(var(--scrim-rgb) / 0) calc(var(--solid) + var(--fade)));
 
   & > * { max-width: 30rem; }
 }

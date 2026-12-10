@@ -12,6 +12,8 @@
   gap: var(--spacing-6);
 }
 
+.m4p-blog-home__layout--posts { grid-template-columns: minmax(0, 1fr); }
+
 .m4p-blog-home__posts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-6);
