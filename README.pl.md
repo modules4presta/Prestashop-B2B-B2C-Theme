@@ -45,7 +45,7 @@
 4. Wygeneruj ponownie zdjęcia w **Wygląd › Zdjęcia › Wygeneruj ponownie miniatury**.
 5. Wybierz tryb w **M4P › Ustawienia wspólne › Model sprzedaży**. Nowy sklep działa w trybie B2C.
 
-Menu startuje z kategoriami najwyższego poziomu; zmienia się je w **Wygląd › Mega menu**. Zdjęcie, tytuł i tekst newslettera ustawia się w **M4P Core**.
+Sklep startuje z przykładową treścią: menu z kategoriami najwyższego poziomu, slajdy, sekcje strony głównej i dwa wpisy na blogu, po polsku i angielsku. Treść zmienia się w konfiguracji każdego modułu i w **Wygląd › Mega menu**.
 
 > **Uwaga:** w sklepie, który ma już któryś z modułów motywu, wgranie paczki zastąpi jego pliki, a **Użyj tego szablonu** go nie zaktualizuje. Tam motyw aktualizuje się według sekcji [Aktualizacja](#aktualizacja).
 

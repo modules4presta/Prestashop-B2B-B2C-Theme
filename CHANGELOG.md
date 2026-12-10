@@ -5,6 +5,18 @@ All notable changes to this theme are documented in this file. The format follow
 
 ## [1.4.0] - 2026-12-10
 
+### Added
+
+- A fresh store starts with content in Polish and English: two slides, the home intro, four order steps, a banner
+  with two tiles, the section about the store, two blog posts, the newsletter photo, the sales desk hours and Polish
+  names in the footer. The modules add it on install only and leave a store that already has content alone:
+  m4p_core 1.32.0, m4p_heroslider 1.3.0, m4p_homeintro 1.3.0, m4p_homefeatures 2.2.0, m4p_homebanner 2.2.0,
+  m4p_homeabout 1.3.0, m4p_blog 1.5.0.
+
+### Fixed
+
+- The home page blog section without an intro gives the posts the full width instead of the narrow intro column.
+
 ### Changed
 
 - **Use this theme** also disables `ps_mainmenu`, `ps_customtext` and `ps_banner`, whose place m4p_megamenu,

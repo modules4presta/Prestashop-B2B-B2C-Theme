@@ -1,17 +1,17 @@
 # Modules bundled in the release zip (dependencies/modules/): one repository of github.com/modules4presta and the
 # tag of its release per line. The workflow takes the zip of exactly that release, so a theme tag always builds the
 # same package; raising a version here is a change of the theme, noted in CHANGELOG.md.
-m4p_core v1.31.1
+m4p_core v1.32.0
 m4p_megamenu v2.5.0
 m4p_searchsuggest v1.0.1
-m4p_heroslider v1.2.2
-m4p_homeintro v1.2.0
-m4p_homefeatures v2.1.0
+m4p_heroslider v1.3.0
+m4p_homeintro v1.3.0
+m4p_homefeatures v2.2.0
 m4p_homecategories v2.0.4
 m4p_dealofday v1.1.3
-m4p_homebanner v2.1.0
+m4p_homebanner v2.2.0
 m4p_homebrands v2.0.0
-m4p_homeabout v1.2.0
-m4p_blog v1.4.0
+m4p_homeabout v1.3.0
+m4p_blog v1.5.0
 m4p_contactwidget v3.5.2
 m4p_cookies v1.2.0

@@ -50,7 +50,7 @@
 4. Regenerate the images in **Design › Image Settings › Regenerate thumbnails**.
 5. Choose the sales model in **M4P › Shared settings › Sales model**. A new store runs in B2C mode.
 
-The menu starts with the top-level categories of the store; edit it in **Design › Mega menu**. The newsletter photo, title and text are set in **M4P Core**.
+The store starts with sample content: the menu from the top-level categories, slides, home sections and two blog posts, all in Polish and English. Replace it in each module's configuration and in **Design › Mega menu**.
 
 > **Warning:** on a store that already has one of the theme's modules, the upload replaces its files and **Use this theme** does not upgrade it. Follow [Updating](#updating) there.
 
