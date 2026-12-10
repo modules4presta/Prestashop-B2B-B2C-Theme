@@ -18,6 +18,7 @@ All notable changes to this theme are documented in this file. The format follow
 - The home page blog section without an intro gives the posts the full width instead of the narrow intro column.
 - The home page banner fades into its picture over a long eased gradient, as in the slider, instead of ending in a visible edge.
 - The last block of the listing sidebar (category tree or filter group) has no line under it; the card closes it.
+- The step-by-step checkout (without ps_onepagecheckout) shows its steps as one card with lines between them, as the one-page checkout.
 
 ### Changed
 

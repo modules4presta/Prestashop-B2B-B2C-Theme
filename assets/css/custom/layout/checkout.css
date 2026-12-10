@@ -63,6 +63,18 @@
   box-shadow: none;
 }
 
+/* Step-by-step checkout (without ps_onepagecheckout): the steps read as one card with lines between them, as the one-page checkout. */
+:is(#checkout, #order) .checkout-step + .checkout-step {
+  margin-top: -1px;
+  border-top-color: var(--border-soft);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+:is(#checkout, #order) .checkout-step:has(+ .checkout-step) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
 /* Step Title / Header */
 :is(#checkout, #module-ps_onepagecheckout-order, #order) .checkout-step .step-title,
 :is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-header {
