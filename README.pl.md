@@ -116,9 +116,9 @@ Motywu o tej samej nazwie nie da się wgrać drugi raz, a aktywnego nie da się 
 3. Usuń `config/themes/m4p_theme/shop<id>.json`, potem kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**. Przycisk czyści też `themes/m4p_theme/assets/cache/` i zmienia nazwy paczek CSS i JS, więc przeglądarki i CDN pobiorą nowe; `bin/console cache:clear` tego nie robi.
 4. Własne zmiany trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
 
-Wersje modułów w paczce: [README.md](README.md#modules-in-release-130).
+Wersje modułów w paczce: [README.md](README.md#modules-in-release-131).
 
-Wymagania: PrestaShop 9.1.x, PHP zgodne z PrestaShop 9.1, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.31.1 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
+Wymagania: PrestaShop 9.1.x albo 9.2.x, PHP zgodne z tą wersją PrestaShop, moduł [m4p_core](https://github.com/modules4presta/m4p_core) 1.31.1 lub nowszy (jest w paczce). Lista modułów sekcji i instrukcja dla programistów: [README.md](README.md#modules).
 
 ## Licencja
 
