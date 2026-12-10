@@ -36,8 +36,16 @@
     {/block}
 
     {* Active filters are chips in the listing toolbar (active-filters.tpl). *}
-    {$facetPage = $page.page_name|default:''}
-    {$facetGuest = !$customer.is_logged && !($m4p_shop.b2c|default:false)}
+    {* ps_facetedsearch 5 (PrestaShop 9.2) renders the facets before the page variables ($page, $customer, $m4p_shop) are assigned. *}
+    {$facetContext = Context::getContext()}
+    {$facetPage = $page.page_name|default:$facetContext->controller->php_self|default:''}
+    {if isset($m4p_shop.prices)}
+      {$facetGuest = !$m4p_shop.prices}
+    {elseif Module::isEnabled('m4p_core') && Module::getInstanceByName('m4p_core')}
+      {$facetGuest = !M4pCoreShopMode::showsPrices($facetContext)}
+    {else}
+      {$facetGuest = !$facetContext->customer->isLogged()}
+    {/if}
     {$facetDay = $m4p_header.delivery_day_short|default:''}
 
     <div class="{$componentName}__groups">

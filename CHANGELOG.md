@@ -15,7 +15,9 @@ All notable changes to this theme are documented in this file. The format follow
 
 ### Fixed
 
-- Step-by-step checkout: the tick and "edit" show on finished steps only, not on the step being filled in.
+- Step-by-step checkout: only the current step shows its form, and the tick and "edit" show on finished steps only.
+- PrestaShop 9.2: the price filter of the listing and search pages shows for customers who see prices, and the
+  category filter is left out on category pages, as on 9.1.
 - Adding a blog author in the back office saves the role and the bio (m4p_blog 1.5.1).
 
 ## [1.4.0] - 2026-12-10
