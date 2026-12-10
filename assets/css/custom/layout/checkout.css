@@ -1487,7 +1487,7 @@ body#checkout .m4p-opc .one-page-checkout__title::before {
 body#checkout .m4p-opc .step__account { display: grid; gap: var(--spacing-1); font-size: var(--fs-15); line-height: var(--lh-relaxed); color: var(--text-2); }
 body#checkout .m4p-opc .step__account p { margin: 0; }
 body#checkout .m4p-opc .step__account a { font-weight: var(--fw-semibold); color: var(--accent); }
-body#checkout .m4p-opc .step__account .text-danger { color: var(--danger-strong) !important; }
+body#checkout .m4p-opc .step__account .text-danger { --bs-danger-rgb: var(--accent-rgb); }
 body#checkout .m4p-opc .step__account small { display: block; font-size: var(--fs-13); line-height: var(--lh-snug); }
 body#checkout .m4p-opc .one-page-checkout__links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--spacing-2) var(--spacing-5); margin: 0 0 var(--spacing-4); font-size: var(--fs-14); }
 body#checkout .m4p-opc .one-page-checkout__link { font-weight: var(--fw-semibold); color: var(--accent); text-underline-offset: 3px; }
