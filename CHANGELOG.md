@@ -16,6 +16,7 @@ All notable changes to this theme are documented in this file. The format follow
 ### Fixed
 
 - The home page blog section without an intro gives the posts the full width instead of the narrow intro column.
+- The home page banner fades into its picture over a long eased gradient, as in the slider, instead of ending in a visible edge.
 
 ### Changed
 
