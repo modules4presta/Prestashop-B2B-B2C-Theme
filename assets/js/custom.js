@@ -2303,3 +2303,30 @@ document.addEventListener('click', function (event) {
   }
   (body.closest('details') || body).scrollIntoView({ block: 'nearest' });
 });
+
+/**
+ * .m4p-select: a pick in the dropdown sets the hidden native <select> and fires its change event,
+ * which the core listens to (variant refresh). The core redraws the variants after the refresh.
+ */
+(function () {
+  'use strict';
+
+  document.addEventListener('click', function (e) {
+    var option = e.target.closest('.js-m4p-select-option');
+    if (!option) { return; }
+    var root = option.closest('.m4p-select');
+    var select = root && root.querySelector('.js-m4p-select-native');
+    if (!select) { return; }
+
+    root.querySelectorAll('.js-m4p-select-option').forEach(function (item) {
+      var picked = item === option;
+      item.classList.toggle('current', picked);
+      item.setAttribute('aria-checked', picked ? 'true' : 'false');
+    });
+    root.querySelector('.m4p-select__value').textContent = option.textContent.trim();
+    root.querySelector('.m4p-select__button').focus();
+    if (select.value === option.dataset.value) { return; }
+    select.value = option.dataset.value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+})();

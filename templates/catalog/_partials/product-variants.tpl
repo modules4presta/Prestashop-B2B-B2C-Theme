@@ -31,16 +31,44 @@
           </div>
 
           {if $group.group_type == 'select'}
-            <select
-              class="form-select"
-              id="{$inputId}"
-              aria-labelledby="{$legendId}"
-              data-product-attribute="{$id_attribute_group}"
-              name="group[{$id_attribute_group}]">
-              {foreach from=$group.attributes key=id_attribute item=group_attribute}
-                <option value="{$id_attribute}" {if $group_attribute.selected} selected="selected"{/if}>{$group_attribute.name}</option>
-              {/foreach}
-            </select>
+            <div class="m4p-select">
+              <select
+                class="visually-hidden js-m4p-select-native"
+                id="{$inputId}"
+                tabindex="-1"
+                aria-hidden="true"
+                data-product-attribute="{$id_attribute_group}"
+                name="group[{$id_attribute_group}]">
+                {foreach from=$group.attributes key=id_attribute item=group_attribute}
+                  <option value="{$id_attribute}" {if $group_attribute.selected} selected="selected"{/if}>{$group_attribute.name}</option>
+                {/foreach}
+              </select>
+              <button
+                class="m4p-select__button"
+                type="button"
+                id="{$inputId}_button"
+                data-bs-toggle="dropdown"
+                data-bs-display="static"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-labelledby="{$legendId} {$inputId}_button">
+                <span class="m4p-select__value">{$selected_attr_name}</span>
+                {include file='_partials/icon.tpl' icon='chevron-down' icon_size=16 icon_class='m4p-select__chev'}
+              </button>
+              <div class="dropdown-menu m4p-select__menu" role="menu" aria-labelledby="{$legendId}">
+                {foreach from=$group.attributes key=id_attribute item=group_attribute}
+                  <button
+                    type="button"
+                    class="dropdown-item m4p-select__option js-m4p-select-option{if $group_attribute.selected} current{/if}"
+                    role="menuitemradio"
+                    aria-checked="{if $group_attribute.selected}true{else}false{/if}"
+                    data-value="{$id_attribute}">
+                    {$group_attribute.name}
+                    {include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='m4p-select__check'}
+                  </button>
+                {/foreach}
+              </div>
+            </div>
           {elseif $group.group_type == 'color'}
             <div id="{$groupId}" class="product-variant__colors" role="radiogroup" aria-labelledby="{$legendId}">
               {foreach from=$group.attributes key=id_attribute item=group_attribute}

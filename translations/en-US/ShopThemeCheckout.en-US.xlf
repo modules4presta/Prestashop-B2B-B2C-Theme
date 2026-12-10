@@ -558,6 +558,10 @@
         <source>Delivery address</source>
         <target>Delivery address</target>
       </trans-unit>
+      <trans-unit id="639c2b6428bac31629fe5d0619be0a8c">
+        <source>Add a billing address</source>
+        <target>Add a billing address</target>
+      </trans-unit>
       <trans-unit id="d1baf0c5534044b8bd6e3fe68b51f2e6">
         <source>Add a delivery address</source>
         <target>Add a delivery address</target>

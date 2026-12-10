@@ -3,6 +3,21 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-10
+
+### Added
+
+- PrestaShop 9.2: the one-page checkout of `ps_onepagecheckout` 0.6 in the look of the theme – the checkout header
+  and footer, the steps as numbered sections of one card, saved addresses as tiles with edit and delete buttons
+  (icons of the theme set), delivery and payment as rows with the chosen one on a tint, the theme's order summary
+  beside the form; the module's shop texts in Polish. Details in `docs/one-page-checkout.md`.
+- Compatibility: PrestaShop 9.1 and 9.2.
+
+### Changed
+
+- Product page and quick view: a variant group of the select type opens as the theme's dropdown (`.m4p-select`) instead of
+  the browser's list; the native select stays in the form and carries the value.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

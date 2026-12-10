@@ -1,6 +1,6 @@
 # M4P – PrestaShop B2B & B2C Theme
 
-[![PrestaShop 9.1](https://img.shields.io/badge/PrestaShop-9.1-df0067)](https://www.prestashop-project.org/)
+[![PrestaShop 9.1 | 9.2](https://img.shields.io/badge/PrestaShop-9.1%20%7C%209.2-df0067)](https://www.prestashop-project.org/)
 [![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952b3)](https://getbootstrap.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/modules4presta/Prestashop-B2B-B2C-Theme)](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest)
@@ -132,7 +132,7 @@ A theme with the same name cannot be uploaded again, and the active theme cannot
 3. Delete `config/themes/m4p_theme/shop<id>.json`, then click **Advanced Parameters › Performance › Clear cache**. The button also empties `themes/m4p_theme/assets/cache/` and renames the CSS and JS bundles, so browsers and CDNs fetch the new ones; `bin/console cache:clear` does not do this.
 4. Keep your own changes in a child theme, so an update does not overwrite them.
 
-### Modules in release 1.3.0
+### Modules in release 1.3.1
 
 | Module | Version | Module | Version |
 |---|---|---|---|
@@ -150,8 +150,8 @@ The list for each release is in `.github/dependencies.txt`.
 
 | | |
 |---|---|
-| PrestaShop | 9.1.x |
-| PHP | as required by PrestaShop 9.1 |
+| PrestaShop | 9.1.x or 9.2.x |
+| PHP | as required by the PrestaShop version |
 | Required module | [m4p_core](https://github.com/modules4presta/m4p_core) 1.31.1 or newer (in the release zip) |
 | Node.js | 20 or newer, only to rebuild the JavaScript |
 
