@@ -100,19 +100,18 @@
         {foreach from=$conditions_to_approve item="condition" key="condition_name"}
           <li>
 
-              <span class="custom-checkbox">
+              <div class="form-check">
                 <input  id    = "conditions_to_approve[{$condition_name}]"
                         name  = "conditions_to_approve[{$condition_name}]"
                         required
                         type  = "checkbox"
                         value = "1"
-                        class = "ps-shown-by-js"
+                        class = "form-check-input ps-shown-by-js"
                 >
-                <span>{include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='checkbox-checked'}</span>
-                  <label class="js-terms" for="conditions_to_approve[{$condition_name}]">
-                {$condition nofilter}
-              </label>
-              </span>
+                <label class="form-check-label js-terms" for="conditions_to_approve[{$condition_name}]">
+                  {$condition nofilter}
+                </label>
+              </div>
           </li>
         {/foreach}
       </ul>

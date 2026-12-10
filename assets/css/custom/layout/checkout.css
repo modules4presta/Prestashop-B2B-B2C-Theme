@@ -92,6 +92,22 @@
   padding: 0;
 }
 
+/* Only the current step shows its form; the others are their title row. The tick and "edit" belong to a finished
+   step only, never to the one being filled in. */
+:is(#checkout, #order) .checkout-step:not(.-current) > .content { display: none; }
+:is(#checkout, #order) .checkout-step:not(.-current) .step-title { margin-bottom: 0; }
+:is(#checkout, #order) .checkout-step .step-title :is(.done, .step-edit) { display: none; }
+:is(#checkout, #order) .checkout-step.-complete:not(.-current) .step-title .done { display: inline-flex; color: var(--success); }
+:is(#checkout, #order) .checkout-step.-complete.-reachable:not(.-current) .step-title .step-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-left: auto;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
 :is(#checkout, #module-ps_onepagecheckout-order, #order) .one-page-checkout .opc-step-body {
   padding: 0;
 }

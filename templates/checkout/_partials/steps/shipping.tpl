@@ -93,21 +93,19 @@
 
             {if $recyclablePackAllowed}
               <div class="mt-3">
-                <span class="custom-checkbox">
-                  <input type="checkbox" id="input_recyclable" name="recyclable" value="1" {if $recyclable}checked{/if}>
-                  <span>{include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='checkbox-checked'}</span>
-                  <label for="input_recyclable">{l s='I would like to receive my order in recycled packaging.' d='Shop.Theme.Checkout'}</label>
-                </span>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="input_recyclable" name="recyclable" value="1" {if $recyclable}checked{/if}>
+                  <label class="form-check-label" for="input_recyclable">{l s='I would like to receive my order in recycled packaging.' d='Shop.Theme.Checkout'}</label>
+                </div>
               </div>
             {/if}
 
             {if $gift.allowed}
               <div class="mt-3">
-                <span class="custom-checkbox">
-                  <input class="js-gift-checkbox" id="input_gift" name="gift" type="checkbox" value="1" {if $gift.isGift}checked="checked"{/if}>
-                  <span>{include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='checkbox-checked'}</span>
-                  <label for="input_gift">{$gift.label}</label>
-                </span>
+                <div class="form-check">
+                  <input class="form-check-input js-gift-checkbox" id="input_gift" name="gift" type="checkbox" value="1" {if $gift.isGift}checked="checked"{/if}>
+                  <label class="form-check-label" for="input_gift">{$gift.label}</label>
+                </div>
                 <div id="gift" class="collapse{if $gift.isGift} in show{/if} mt-2">
                   <label for="gift_message" class="text-muted">{l s='If you\'d like, you can add a note to the gift:' d='Shop.Theme.Checkout'}</label>
                   <textarea rows="2" cols="120" id="gift_message" class="form-control" name="gift_message">{$gift.message}</textarea>

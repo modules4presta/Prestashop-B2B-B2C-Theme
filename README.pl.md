@@ -51,12 +51,13 @@ Sklep startuje z przykładową treścią: menu z kategoriami najwyższego poziom
 
 ## Aktualizacja
 
-Motywu o tej samej nazwie nie da się wgrać drugi raz, więc aktualizacja jest ręczna:
+Motywu o tej samej nazwie nie da się wgrać drugi raz, więc aktualizacja jest ręczna. Własne zmiany szablonów i CSS trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
 
-1. Zaktualizuj moduły, najpierw m4p_core: wgraj paczkę z wydania każdego modułu, którego wersja w `.github/dependencies.txt` jest nowsza niż Twoja, w **Moduły › Menedżer modułów › Załaduj moduł**. Ze starszymi modułami karta produktu i koszyk przestaną działać.
-2. Skopiuj pliki z nowej paczki do `themes/m4p_theme/`, bez katalogu `dependencies/`.
-3. Usuń `config/themes/m4p_theme/shop<id>.json` i kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**; przycisk zmienia też nazwy paczek CSS i JS dla przeglądarek i CDN.
-4. Własne zmiany trzymaj w motywie potomnym, żeby aktualizacja ich nie nadpisała.
+1. Zrób kopię bazy, `themes/m4p_theme/` i katalogów `modules/m4p_*`.
+2. Zaktualizuj moduły, najpierw m4p_core. Moduły wydania i ich wersje są w `.github/dependencies.txt` jego [tagu](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/tags); paczka każdego modułu jest na jego stronie wydań, `https://github.com/modules4presta/<moduł>/releases`. Wgraj każdy moduł nowszy niż wersja w **Moduły › Menedżer modułów** przez **Załaduj moduł**; jego ustawienia i treści zostają. Ze starszymi modułami karta produktu i koszyk przestaną działać.
+3. Rozpakuj paczkę motywu (nie ma katalogu nadrzędnego) i skopiuj wszystko oprócz `dependencies/` do `themes/m4p_theme/`, zastępując pliki. Pliki należą do użytkownika, jako który działa PHP, jak reszta sklepu.
+4. Zapisz układy stron zmienione w **Wygląd › Szablon i logo › Wybierz układy**. Usuń `config/themes/m4p_theme/shop<id>.json` (po jednym na sklep w multistore) i kliknij **Zaawansowane › Wydajność › Wyczyść pamięć podręczną**; przycisk zmienia też nazwy paczek CSS i JS dla przeglądarek i CDN. Układy stron wracają do ustawień motywu – ustaw swoje ponownie.
+5. Aktualizacja nie wprowadza ustawień, które przy nowej instalacji robi **Użyj tego szablonu** (opisanych w `CHANGELOG.md`); te, które chcesz, ustaw ręcznie.
 
 ## Wymagania
 

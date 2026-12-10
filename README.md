@@ -56,12 +56,13 @@ The store starts with sample content: the menu from the top-level categories, sl
 
 ## Updating
 
-A theme with the same name cannot be uploaded again, so an update is done by hand:
+A theme with the same name cannot be uploaded again, so an update is done by hand. Keep your own template and CSS changes in a child theme, so an update does not overwrite them.
 
-1. Update the modules, m4p_core first: upload the release zip of each module whose version in `.github/dependencies.txt` is newer than yours in **Modules › Module Manager › Upload a module**. With older modules the product page and the cart stop working.
-2. Copy the files from the new zip to `themes/m4p_theme/`, without the `dependencies/` folder.
-3. Delete `config/themes/m4p_theme/shop<id>.json` and click **Advanced Parameters › Performance › Clear cache**, which also renames the CSS and JS bundles for browsers and CDNs.
-4. Keep your own changes in a child theme, so an update does not overwrite them.
+1. Back up the database, `themes/m4p_theme/` and the `modules/m4p_*` folders.
+2. Update the modules, m4p_core first. The modules of a release and their versions are in `.github/dependencies.txt` of its [tag](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/tags); the zip of each module is on its releases page, `https://github.com/modules4presta/<module>/releases`. Upload each module newer than the version in **Modules › Module Manager** with **Upload a module**; its settings and content stay. With older modules the product page and the cart stop working.
+3. Unpack the theme zip (it has no top folder) and copy everything except `dependencies/` over `themes/m4p_theme/`, replacing the files. The files belong to the user PHP runs as, like the rest of the shop.
+4. Note the page layouts you changed in **Design › Theme & Logo › Choose layouts**. Delete `config/themes/m4p_theme/shop<id>.json` (one per shop in a multistore) and click **Advanced Parameters › Performance › Clear cache**, which also renames the CSS and JS bundles for browsers and CDNs. The page layouts are back to the theme's; set yours again.
+5. An update does not apply the settings **Use this theme** makes on a fresh install (listed in `CHANGELOG.md`); set the ones you want by hand.
 
 ## Requirements
 

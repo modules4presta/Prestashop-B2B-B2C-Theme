@@ -1,6 +1,6 @@
 name: m4p_theme
 display_name: "M4P B2B & B2C Theme"
-version: 1.4.0
+version: 1.4.1
 author:
   name: "Nice Code sp. z o.o. (Modules4Presta)"
   email: "contact@modules4presta.io"
@@ -290,6 +290,7 @@ global_settings:
     PSR_TEXT_COLOR: "#212529"
     PS_CSS_THEME_CACHE: 1
     PS_JS_THEME_CACHE: 1
+    PS_DETECT_COUNTRY: 0
     M4P_MEGAMENU_STYLE: row
   modules:
     to_enable:

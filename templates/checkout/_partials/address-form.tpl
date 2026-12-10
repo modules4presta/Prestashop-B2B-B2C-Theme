@@ -28,11 +28,10 @@
   {if $type === "delivery"}
     <div class="form-group row">
       <div class="col-md-9 col-md-offset-3">
-        <span class="custom-checkbox">
-            <input name="use_same_address" id="use_same_address" type="checkbox" value="1" {if $use_same_address} checked {/if}>
-            <span>{include file='_partials/icon.tpl' icon='check' icon_size=16 icon_class='checkbox-checked'}</span>
-            <label for="use_same_address">{l s='Use this address for invoice too' d='Shop.Theme.Checkout'}</label>
-        </span>
+        <div class="form-check">
+          <input class="form-check-input" name="use_same_address" id="use_same_address" type="checkbox" value="1" {if $use_same_address} checked {/if}>
+          <label class="form-check-label" for="use_same_address">{l s='Use this address for invoice too' d='Shop.Theme.Checkout'}</label>
+        </div>
       </div>
     </div>
   {/if}
@@ -43,13 +42,13 @@
     <button type="submit" class="btn btn-primary pull-xs-right">{l s='Save' d='Shop.Theme.Actions'}</button>
     <a class="js-cancel-address cancel-address pull-xs-right" href="?cancelAddress={$type}">{l s='Cancel' d='Shop.Theme.Actions'}</a>
   {else}
-    <form>
-      <button type="submit" class="continue btn btn-primary btn-block btn-lg" name="confirm-addresses" value="1">
+    <footer class="buttons-wrapper buttons-wrapper--end">
+      {if $customer.addresses|count > 0}
+        <a class="js-cancel-address cancel-address" href="?cancelAddress={$type}">{l s='Cancel' d='Shop.Theme.Actions'}</a>
+      {/if}
+      <button type="submit" class="continue btn btn-primary" name="confirm-addresses" value="1">
           {l s='Continue' d='Shop.Theme.Actions'}
       </button>
-      {if $customer.addresses|count > 0}
-        <a class="js-cancel-address cancel-address pull-xs-right" href="?cancelAddress={$type}">{l s='Cancel' d='Shop.Theme.Actions'}</a>
-      {/if}
-    </form>
+    </footer>
   {/if}
 {/block}
