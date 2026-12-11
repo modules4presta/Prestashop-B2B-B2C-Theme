@@ -470,6 +470,14 @@
         <source>Change language</source>
         <target state="final">Zmień język</target>
       </trans-unit>
+      <trans-unit id="94d49fa8e0e23c06377cc8aef7b2e69f">
+        <source>Currency: %currency%</source>
+        <target state="final">Waluta: %currency%</target>
+      </trans-unit>
+      <trans-unit id="d694c11f096d5d666dde9ab8f9d9ba29">
+        <source>Change currency</source>
+        <target state="final">Zmień walutę</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

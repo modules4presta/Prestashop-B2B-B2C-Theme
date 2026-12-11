@@ -489,19 +489,6 @@
   margin: 0;
 }
 
-.m4p-register .m4p-recaptcha-note {
-  margin: var(--spacing-3) 0 0;
-  font-size: var(--fs-12);
-  color: var(--text-2);
-  text-align: center;
-}
-
-.m4p-register .m4p-recaptcha-note a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 @media (max-width: 575px) {
   .m4p-register__pair,
   .m4p-register .m4p-gus__row {

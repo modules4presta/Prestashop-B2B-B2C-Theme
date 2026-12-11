@@ -180,3 +180,18 @@ textarea.form-control { padding-block: var(--spacing-3); }
   --bs-progress-height: var(--bar-h);
   --bs-progress-border-radius: var(--r-xs);
 }
+
+/* m4p_recaptcha attribution under the submit button of login, registration, contact and review forms. */
+.m4p-recaptcha-note {
+  margin: var(--spacing-3) 0 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-relaxed);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.m4p-recaptcha-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
