@@ -36,7 +36,7 @@
               <span>{l s='Sales department' d='Shop.Theme.Global'}</span> {$hd.phone|escape:'html':'UTF-8'}
             </a>
           {/if}
-          {widget name='ps_languageselector'}
+          <div class="hd-loc">{widget name='ps_languageselector'}{widget name='ps_currencyselector'}</div>
         </div>
         <div class="hd-cut-m">
           <div class="hd-cut-row">
@@ -54,7 +54,7 @@
             {/if}
             {include file='_partials/icon.tpl' icon='chevron-down' icon_size=18 icon_class='hd-cut-c'}
           </button>
-          {widget name='ps_languageselector'}
+          <div class="hd-loc">{widget name='ps_languageselector'}{widget name='ps_currencyselector'}</div>
           </div>
           <div class="hd-cut-p" id="m4p-cut-p" hidden>
             <p>

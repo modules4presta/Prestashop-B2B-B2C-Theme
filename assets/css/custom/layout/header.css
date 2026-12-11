@@ -66,7 +66,12 @@ body:has([data-m4p-sales-contact]) .hd .hd-tel { display: none; }
 
 /* language switch at the end of the strip; the strip stays above the header row and the megamenu under the list */
 .hd-cut { position: relative; z-index: 6; }
-.hd-lang { flex: none; display: inline-flex; margin-left: var(--spacing-4); padding-left: var(--spacing-3); border-left: 1px solid rgba(255, 255, 255, .22); }
+/* Language and currency at the right end; the line before them only separates the phone link. */
+.hd-loc { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-1); margin-left: auto; }
+.hd-loc:not(:has(.hd-pop)) { display: none; }
+.hd-tel ~ .hd-loc { margin-left: var(--spacing-4); padding-left: var(--spacing-3); border-left: 1px solid rgba(255, 255, 255, .22); }
+body:has([data-m4p-sales-contact]) .hd-tel ~ .hd-loc { margin-left: auto; padding-left: 0; border-left: 0; }
+.hd-lang { flex: none; display: inline-flex; }
 .hd .hd-lang-b { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-block: -4px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--white); font: var(--fw-semibold) 13.5px var(--font-body); cursor: pointer; }
 .hd .hd-lang-b:hover, .hd .hd-lang-b[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
 .hd .hd-lang-b:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
@@ -286,7 +291,7 @@ body:has([data-m4p-sales-contact]) .hd .hd-tel { display: none; }
   .hd-cut-row { display: flex; align-items: center; }
   .hd-cut-row .hd-cut-t { flex: 1; min-width: 0; }
   /* 44 px target at the end of the 36 px line; the negative margins keep the line from growing. */
-  .hd-cut-row .hd-lang { margin: 0 var(--spacing-1) 0 0; padding-left: var(--spacing-1); }
+  .hd-cut-row .hd-loc { gap: 0; margin: 0 var(--spacing-1) 0 0; }
   .hd .hd-cut-row .hd-lang-b { min-width: var(--tap); min-height: var(--tap); margin-block: -4px; padding: 0 var(--spacing-2); justify-content: center; font-size: var(--fs-14); }
   .hd-cut-row .hd-lgd { top: calc(100% - 4px); right: var(--spacing-1); }
   .hd-cut-t { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; padding: var(--spacing-2) var(--spacing-3); border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; white-space: nowrap; cursor: pointer; }
