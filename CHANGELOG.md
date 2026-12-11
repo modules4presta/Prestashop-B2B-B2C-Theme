@@ -3,7 +3,7 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.2] - 2026-12-11
 
 ### Added
 
@@ -16,6 +16,7 @@ All notable changes to this theme are documented in this file. The format follow
   when the sales phone stands before them.
 - The reCAPTCHA note (m4p_recaptcha) is small and centred under the login, registration and contact forms, and sits
   in the footer of the review window under the moderation note.
+- m4p_homebrands 2.0.1: with few producers the logo strip loops without an empty stretch.
 
 ## [1.4.1] - 2026-12-11
 
