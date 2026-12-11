@@ -118,9 +118,11 @@
         </div>
       </div>
 
-      {hook h='displayM4pRecaptcha' action='review'}
       <div class="rv-w2__foot">
-        <p class="rv-w2__note">{if $moderation_active}{l s='The review will appear once approved.' d='Shop.Theme.Catalog'}{/if}</p>
+        <div class="rv-w2__info">
+          <p class="rv-w2__note">{if $moderation_active}{l s='The review will appear once approved.' d='Shop.Theme.Catalog'}{/if}</p>
+          {hook h='displayM4pRecaptcha' action='review'}
+        </div>
         <div class="rv-w2__btns">
           <button type="button" class="btn rv-w2__cancel" data-bs-dismiss="modal">{l s='Cancel' d='Shop.Theme.Actions'}</button>
           <button type="submit" class="btn btn-primary" data-ps-action="form-validation-submit">{l s='Send review' d='Shop.Theme.Catalog'}</button>
