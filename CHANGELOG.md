@@ -3,6 +3,15 @@
 All notable changes to this theme are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the theme uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.3] - 2026-12-30
+
+### Security
+
+- Texts typed by visitors, customers and employees are always printed as plain text: the search phrase in the
+  results heading, the order history search, e-mail addresses in the password, contact and stock alert messages,
+  names and amounts in the cart, the header delivery notes and account details, product features, blog note and
+  FAQ blocks, the featured tile and the account manager notes and messages. Update recommended for every shop.
+
 ## [1.4.2] - 2026-12-11
 
 ### Added

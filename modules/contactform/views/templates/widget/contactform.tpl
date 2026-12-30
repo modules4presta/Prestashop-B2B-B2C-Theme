@@ -22,7 +22,7 @@
         <div class="m4p-msg__body">
           <p class="m4p-msg__title">{l s='Message sent' d='Shop.Theme.Global'}</p>
           {if $contact.email}
-            <p class="m4p-msg__text">{l s='We will reply to %email%.' sprintf=['%email%' => $contact.email] d='Shop.Theme.Global'}</p>
+            <p class="m4p-msg__text">{l s='We will reply to %email%.' sprintf=['%email%' => $contact.email|htmlspecialchars] d='Shop.Theme.Global'}</p>
           {/if}
         </div>
       </div>

@@ -54,7 +54,7 @@
             <div class="hd-qty" data-update-url="{$product.update_quantity_url}" data-remove-url="{$product.remove_from_cart_url}" data-qty="{$product.quantity|intval}"
               data-id-product="{$product.id_product|intval}" data-id-product-attribute="{$product.id_product_attribute|intval}" data-id-customization="{$product.id_customization|intval}">
               <button type="button" data-step="-1" aria-label="{l s='Less' d='Shop.Theme.Global'}" title="{l s='Less' d='Shop.Theme.Global'}">{include file='_partials/icon.tpl' icon='minus' icon_size=18}</button>
-              <input type="text" inputmode="numeric" value="{$product.quantity|intval}" aria-label="{l s='Quantity: %product%' sprintf=['%product%' => $product.name|escape:'html':'UTF-8'] d='Shop.Theme.Global'}">
+              <input type="text" inputmode="numeric" value="{$product.quantity|intval}" aria-label="{l s='Quantity: %product%' sprintf=['%product%' => $product.name|htmlspecialchars] d='Shop.Theme.Global'}">
               <button type="button" data-step="1" aria-label="{l s='More' d='Shop.Theme.Global'}" title="{l s='More' d='Shop.Theme.Global'}">{include file='_partials/icon.tpl' icon='plus' icon_size=18}</button>
             </div>
             <span class="hd-mc-p">{$line.total|default:$product.total|escape:'html':'UTF-8'}</span>
@@ -67,15 +67,15 @@
           <div class="hd-bar{if !$mc.missing} is-ok{/if}" style="--hd-progress: {$mc.progress|intval}%"><i></i></div>
           <p class="hd-mc-m">
             {if $mc.missing}
-              {l s='%amount% missing to the minimum order of %minimum%' sprintf=['%amount%' => '<b>'|cat:($mc.missing|escape:'html':'UTF-8')|cat:'</b>', '%minimum%' => $mc.minimum|escape:'html':'UTF-8'] d='Shop.Theme.Global'}
+              {l s='%amount% missing to the minimum order of %minimum%' sprintf=['%amount%' => '<b>'|cat:($mc.missing|htmlspecialchars)|cat:'</b>', '%minimum%' => $mc.minimum|htmlspecialchars] d='Shop.Theme.Global'}
             {else}
-              {l s='Minimum order of %minimum% reached' sprintf=['%minimum%' => $mc.minimum|escape:'html':'UTF-8'] d='Shop.Theme.Global'}
+              {l s='Minimum order of %minimum% reached' sprintf=['%minimum%' => $mc.minimum|htmlspecialchars] d='Shop.Theme.Global'}
             {/if}
           </p>
         {/if}
         <p class="hd-mc-d">
           {include file='_partials/icon.tpl' icon='truck' icon_size=18}
-          <span>{l s='Delivery %day% when ordered by %cutoff%' sprintf=['%day%' => '<b>'|cat:($m4p_header.delivery_day_short|escape:'html':'UTF-8')|cat:'</b>', '%cutoff%' => $m4p_header.cutoff|escape:'html':'UTF-8'] d='Shop.Theme.Global'}</span>
+          <span>{l s='Delivery %day% when ordered by %cutoff%' sprintf=['%day%' => '<b>'|cat:($m4p_header.delivery_day_short|htmlspecialchars)|cat:'</b>', '%cutoff%' => $m4p_header.cutoff|htmlspecialchars] d='Shop.Theme.Global'}</span>
         </p>
         <div class="hd-mc-b">
           <a class="hd-btn hd-btn--ghost" href="{$cart_url}" rel="nofollow">{l s='Go to cart' d='Shop.Theme.Global'}</a>

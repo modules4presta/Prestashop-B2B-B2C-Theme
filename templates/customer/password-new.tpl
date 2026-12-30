@@ -23,7 +23,7 @@
       </div>
     {/if}
 
-    <p class="m4p-pw__lead">{l s='Account: [1]%email%[/1]' sprintf=['%email%' => stripslashes($customer_email)|escape:'html':'UTF-8', '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</p>
+    <p class="m4p-pw__lead">{l s='Account: [1]%email%[/1]' sprintf=['%email%' => stripslashes($customer_email)|htmlspecialchars, '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</p>
 
     <div class="mb-3" data-ps-ref="password-field">
       <label class="form-label" for="field-passwd">{l s='New password' d='Shop.Theme.Customeraccount'}</label>

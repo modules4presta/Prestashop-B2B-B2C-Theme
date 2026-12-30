@@ -41,7 +41,7 @@
           {foreach from=$m4p_messages item=m}
             <li class="m4p-chat__msg{if $m.from_customer} is-mine{/if}">
               <span class="m4p-chat__meta">{if $m.from_customer}{l s='You' d='Shop.Theme.Customeraccount'}{else}{$m.author|escape:'html':'UTF-8'}{/if} – {$m.date_add|m4p_date:'time'}</span>
-              <p class="m4p-chat__text">{$m.message|escape:'html':'UTF-8'|nl2br nofilter}</p>
+              <p class="m4p-chat__text">{$m.message|htmlspecialchars|nl2br nofilter}</p>
             </li>
           {/foreach}
         </ol>

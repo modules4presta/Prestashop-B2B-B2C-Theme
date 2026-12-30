@@ -18,7 +18,7 @@
     <div class="columns-container container category-head-band">
       <div id="js-product-list-header">
         <div class="category-head category-head--search">
-          <h1 class="category-head__title">{l s='Results for "%search_term%"' sprintf=['%search_term%' => $search_string] d='Shop.Theme.Catalog'}</h1>
+          <h1 class="category-head__title">{l s='Results for "%search_term%"' sprintf=['%search_term%' => $search_string|htmlspecialchars] d='Shop.Theme.Catalog'}</h1>
           <p class="category-head__count">{include file='_partials/product-count.tpl' count=$listing.pagination.total_items}</p>
         </div>
       </div>

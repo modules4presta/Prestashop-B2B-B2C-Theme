@@ -22,7 +22,7 @@
         {include file='_partials/message-icon.tpl' type='success'}
         <div class="m4p-msg__body">
           <p class="m4p-msg__title">{l s='Link sent' d='Shop.Theme.Customeraccount'}</p>
-          <p class="m4p-msg__text">{l s='If an account with the address [1]%email%[/1] exists, we have sent a link to change the password to it. The link works for %hours%.' sprintf=['%email%' => $pwEmail|escape:'html':'UTF-8', '%hours%' => $pwLinkHours, '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</p>
+          <p class="m4p-msg__text">{l s='If an account with the address [1]%email%[/1] exists, we have sent a link to change the password to it. The link works for %hours%.' sprintf=['%email%' => $pwEmail|htmlspecialchars, '%hours%' => $pwLinkHours, '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</p>
         </div>
       </div>
       <p class="m4p-pw__note">{l s='Cannot see the message? Check the spam folder. Another link can be sent %after%.' sprintf=['%after%' => $pwNextHours] d='Shop.Theme.Customeraccount'}</p>
