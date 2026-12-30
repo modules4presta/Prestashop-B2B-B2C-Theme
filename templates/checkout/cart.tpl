@@ -83,7 +83,7 @@
             {include file='_partials/icon.tpl' icon='truck' icon_size=20}
             {if $customer.is_logged && !empty($hd.delivery_day)}
               <span>
-                {l s='Delivery' d='Shop.Theme.Global'} <strong>{$hd.delivery_day|escape:'html':'UTF-8'}</strong> – {l s='orders until %cutoff%,' sprintf=['%cutoff%' => $hd.cutoff|escape:'html':'UTF-8'] d='Shop.Theme.Global'}
+                {l s='Delivery' d='Shop.Theme.Global'} <strong>{$hd.delivery_day|escape:'html':'UTF-8'}</strong> – {l s='orders until %cutoff%,' sprintf=['%cutoff%' => $hd.cutoff|htmlspecialchars] d='Shop.Theme.Global'}
                 <span class="hd-timer" data-m4p-deadline="{$hd.deadline|intval}" data-m4p-now="{$smarty.now|intval}"
                   data-m4p-left-hm="{l s='[1]%hours% h %minutes% min[/1] left' d='Shop.Theme.Global'}"
                   data-m4p-left-m="{l s='[1]%minutes% min[/1] left' d='Shop.Theme.Global'}">{if $hd.hours_left > 0}{l s='[1]%hours% h %minutes% min[/1] left' sprintf=['%hours%' => $hd.hours_left|intval, '%minutes%' => $hd.minutes_left|intval, '[1]' => '<b class="m4p-countdown__time">', '[/1]' => '</b>'] d='Shop.Theme.Global'}{else}{l s='[1]%minutes% min[/1] left' sprintf=['%minutes%' => $hd.minutes_left|intval, '[1]' => '<b class="m4p-countdown__time">', '[/1]' => '</b>'] d='Shop.Theme.Global'}{/if}</span>

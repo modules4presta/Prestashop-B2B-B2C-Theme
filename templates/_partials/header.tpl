@@ -19,7 +19,7 @@
           {if $hdLogged}
             <span class="hd-msg">
               {include file='_partials/icon.tpl' icon='clock' icon_size=18}
-              {l s='Delivery' d='Shop.Theme.Global'} <strong>{$hd.delivery_day|escape:'html':'UTF-8'}</strong> – {l s='orders until %cutoff%,' sprintf=['%cutoff%' => $hd.cutoff|escape:'html':'UTF-8'] d='Shop.Theme.Global'}
+              {l s='Delivery' d='Shop.Theme.Global'} <strong>{$hd.delivery_day|escape:'html':'UTF-8'}</strong> – {l s='orders until %cutoff%,' sprintf=['%cutoff%' => $hd.cutoff|htmlspecialchars] d='Shop.Theme.Global'}
               <span class="hd-timer" data-m4p-deadline="{$hd.deadline|intval}" data-m4p-now="{$smarty.now|intval}"
                 data-m4p-left-hm="{l s='[1]%hours% h %minutes% min[/1] left' d='Shop.Theme.Global'}"
                 data-m4p-left-m="{l s='[1]%minutes% min[/1] left' d='Shop.Theme.Global'}">{if $hd.hours_left > 0}{l s='[1]%hours% h %minutes% min[/1] left' sprintf=['%hours%' => $hd.hours_left|intval, '%minutes%' => $hd.minutes_left|intval, '[1]' => '<b class="m4p-countdown__time">', '[/1]' => '</b>'] d='Shop.Theme.Global'}{else}{l s='[1]%minutes% min[/1] left' sprintf=['%minutes%' => $hd.minutes_left|intval, '[1]' => '<b class="m4p-countdown__time">', '[/1]' => '</b>'] d='Shop.Theme.Global'}{/if}</span>
@@ -50,7 +50,7 @@
               </span>
             {else}
               {include file='_partials/icon.tpl' icon='truck' icon_size=18}
-              <span class="hd-cut-s">{l s='Orders until %cutoff% – next-day delivery' sprintf=['%cutoff%' => $hd.cutoff|escape:'html':'UTF-8'] d='Shop.Theme.Global'}</span>
+              <span class="hd-cut-s">{l s='Orders until %cutoff% – next-day delivery' sprintf=['%cutoff%' => $hd.cutoff|htmlspecialchars] d='Shop.Theme.Global'}</span>
             {/if}
             {include file='_partials/icon.tpl' icon='chevron-down' icon_size=18 icon_class='hd-cut-c'}
           </button>
@@ -59,7 +59,7 @@
           <div class="hd-cut-p" id="m4p-cut-p" hidden>
             <p>
               {if $hdLogged}
-                {l s='Delivery %day% for orders placed by %cutoff%.' sprintf=['%day%' => $hd.delivery_day|escape:'html':'UTF-8', '%cutoff%' => $hd.cutoff|escape:'html':'UTF-8'] d='Shop.Theme.Global'}
+                {l s='Delivery %day% for orders placed by %cutoff%.' sprintf=['%day%' => $hd.delivery_day|htmlspecialchars, '%cutoff%' => $hd.cutoff|htmlspecialchars] d='Shop.Theme.Global'}
               {else}
                 {$hd.strip_guest|escape:'html':'UTF-8'}
               {/if}
@@ -144,9 +144,9 @@
                   <b>{$hd.account.company|escape:'html':'UTF-8'}</b>
                   {if $hd.account.nip || $hd.account.company != $hd.account.name}
                     <small>
-                      {if $hd.account.nip}{l s='Tax ID %nip%' sprintf=['%nip%' => $hd.account.nip|escape:'html':'UTF-8'] d='Shop.Theme.Global'}{/if}
+                      {if $hd.account.nip}{l s='Tax ID %nip%' sprintf=['%nip%' => $hd.account.nip|htmlspecialchars] d='Shop.Theme.Global'}{/if}
                       {if $hd.account.nip && $hd.account.company != $hd.account.name} | {/if}
-                      {if $hd.account.company != $hd.account.name}{l s='logged in: %name%' sprintf=['%name%' => $hd.account.name|escape:'html':'UTF-8'] d='Shop.Theme.Global'}{/if}
+                      {if $hd.account.company != $hd.account.name}{l s='logged in: %name%' sprintf=['%name%' => $hd.account.name|htmlspecialchars] d='Shop.Theme.Global'}{/if}
                     </small>
                   {/if}
                 </div>

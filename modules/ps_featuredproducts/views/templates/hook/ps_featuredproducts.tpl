@@ -21,7 +21,7 @@
         <div class="product-tile__text">
           {if $fTile.kicker}<p class="product-tile__kicker">{$fTile.kicker|escape:'html':'UTF-8'}</p>{/if}
           {if $fTile.title}<p class="product-tile__title">{$fTile.title|escape:'html':'UTF-8'}</p>{/if}
-          {if $fTile.text}<p class="product-tile__desc">{$fTile.text|escape:'html':'UTF-8'|nl2br nofilter}</p>{/if}
+          {if $fTile.text}<p class="product-tile__desc">{$fTile.text|htmlspecialchars|nl2br nofilter}</p>{/if}
         </div>
         {if $fTile.link_text}
           <a class="product-tile__link" href="{$fTile.link_url|default:$allProductsLink|escape:'html':'UTF-8'}">

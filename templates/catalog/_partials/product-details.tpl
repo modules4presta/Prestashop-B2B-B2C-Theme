@@ -33,7 +33,7 @@
             </div>
 
             <div class="details__right">
-              <span>{$feature.value|escape:'htmlall'|nl2br nofilter}</span>
+              <span>{$feature.value|htmlspecialchars|nl2br nofilter}</span>
             </div>
           </li>
         {/foreach}

@@ -31,7 +31,7 @@
       <a class="m4p-mgr__line" data-cta-channel="phone" href="tel:{$mgrPhone|escape:'html':'UTF-8'}">{include file='_partials/icon.tpl' icon='phone' icon_size=16}<span>{$m4p_manager.phone|escape:'html':'UTF-8'}</span></a>
     {/if}
     {if $m4p_note}
-      <p class="m4p-mgr__note">{$m4p_note|escape:'html':'UTF-8'|nl2br nofilter}</p>
+      <p class="m4p-mgr__note">{$m4p_note|htmlspecialchars|nl2br nofilter}</p>
     {/if}
 
     {if !empty($m4p_manager_chat_url)}

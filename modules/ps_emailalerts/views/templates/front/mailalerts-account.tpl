@@ -15,7 +15,7 @@
 {block name='page_content'}
   {if $mailAlerts}
     <section class="m4p-dash__panel m4p-acc-list" data-ps-ref="emailalerts-product-list" aria-label="{l s='Stock alerts' d='Shop.Theme.Customeraccount'}">
-      <p class="m4p-al__lead">{include file='_partials/icon.tpl' icon='mail' icon_size=16}<span>{l s='When a product is back in stock, we send one message to [1]%email%[/1].' sprintf=['%email%' => $customer.email|escape:'html':'UTF-8', '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</span></p>
+      <p class="m4p-al__lead">{include file='_partials/icon.tpl' icon='mail' icon_size=16}<span>{l s='When a product is back in stock, we send one message to [1]%email%[/1].' sprintf=['%email%' => $customer.email|htmlspecialchars, '[1]' => '<b>', '[/1]' => '</b>'] d='Shop.Theme.Customeraccount'}</span></p>
       <ul class="m4p-acc-list__rows">
         {foreach from=$mailAlerts item=mailAlert}
           {include 'module:ps_emailalerts/views/templates/front/mailalerts-account-line.tpl' mailAlert=$mailAlert}

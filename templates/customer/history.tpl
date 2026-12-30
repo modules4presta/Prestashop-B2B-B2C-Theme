@@ -50,7 +50,7 @@
         data-text-progress="{l s='No orders in progress.' d='Shop.Theme.Customeraccount'}"
         data-text-search="{$smarty.capture.histNoneSearch|escape:'html':'UTF-8'}"{if $hist.matching} hidden{/if}>
         <p class="m4p-orders__none-text" data-orders-none-text>
-          {if $hist.query}{l s='No orders match "%query%".' sprintf=['%query%' => $hist.query] d='Shop.Theme.Customeraccount'}{elseif $hist.status == 'pay'}{l s='No orders to pay.' d='Shop.Theme.Customeraccount'}{elseif $hist.status == 'progress'}{l s='No orders in progress.' d='Shop.Theme.Customeraccount'}{/if}
+          {if $hist.query}{l s='No orders match "%query%".' sprintf=['%query%' => $hist.query|htmlspecialchars] d='Shop.Theme.Customeraccount'}{elseif $hist.status == 'pay'}{l s='No orders to pay.' d='Shop.Theme.Customeraccount'}{elseif $hist.status == 'progress'}{l s='No orders in progress.' d='Shop.Theme.Customeraccount'}{/if}
         </p>
         <a class="btn btn-outline-primary btn-sm" href="{$histBase}" data-orders-clear>{l s='Show all orders' d='Shop.Theme.Customeraccount'}</a>
       </div>
